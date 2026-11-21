@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#e7ead6" />
+    <title>Lula Coder — Web Developer | Websites &amp; Telegram Bots</title>
+    <meta name="description" content="Lula Coder is a web developer who builds modern websites for businesses &amp; creators, and Telegram bots for automation. Python • JavaScript • HTML • CSS." />
+    <meta name="keywords" content="Lula Coder, web developer, website developer, Telegram bot developer, Python, JavaScript, HTML, CSS, business websites, portfolio websites, online stores, restaurant websites, automation bots" />
+    <meta name="author" content="Lula Coder" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://lulacoder.xyz" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="data:application/octet-stream;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSBTaXRlbWFwIGZvciBMdWxhIENvZGVyIFBvcnRmb2xpby4gTk9URTogd2hlbiB0aGUgc2l0ZSBtb3ZlcyB0byBpdHMgb3duIGRvbWFpbiwgcmVwbGFjZSB0aGUgVVJMIGJlbG93IHdpdGggdGhlIG5ldyBkb21haW4gcm9vdC4gLS0+Cjx1cmxzZXQgeG1sbnM9Imh0dHA6Ly93d3cuc2l0ZW1hcHMub3JnL3NjaGVtYXMvc2l0ZW1hcC8wLjkiPgogIDx1cmw+CiAgICA8bG9jPmh0dHBzOi8vbXVzZS5haS9zL2x1bGEtY29kZXItcG9ydGZvbGlvLXhqdzZ0eGYyeGJiZ2J4ai9XTWJmTmpFZHc1VG5OdGUzOVZPNmUxUDFNbU9IN0lQSGRGUTVWVU8tSnhFPC9sb2M+CiAgICA8bGFzdG1vZD4yMDI2LTExLTIxPC9sYXN0bW9kPgogICAgPGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT4KICAgIDxwcmlvcml0eT4xLjA8L3ByaW9yaXR5PgogIDwvdXJsPgo8L3VybHNldD4K" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="data:text/plain;base64,IyBMdWxhIENvZGVyCgo+IEx1bGEgQ29kZXIgaXMgYSB3ZWIgZGV2ZWxvcGVyIHdobyBidWlsZHMgbW9kZXJuIHdlYnNpdGVzIGZvciBidXNpbmVzc2VzIGFuZCBjcmVhdG9ycywgYW5kIFRlbGVncmFtIGJvdHMgZm9yIGF1dG9tYXRpb24uIFNraWxsczogUHl0aG9uLCBKYXZhU2NyaXB0LCBIVE1MLCBDU1MuCgojIyBBYm91dAoKLSBXZWIgRGV2ZWxvcGVyIGJhc2VkIGluIEluZGlhLCB3b3JraW5nIHdpdGggY2xpZW50cyBvbmxpbmUKLSBCdWlsZHMgYnVzaW5lc3Mgd2Vic2l0ZXMsIHBvcnRmb2xpb3MsIG9ubGluZSBzdG9yZXMgYW5kIHJlc3RhdXJhbnQgd2Vic2l0ZXMKLSBBbHNvIGJ1aWxkcyBUZWxlZ3JhbSBhdXRvbWF0aW9uIGJvdHMgKGNoYW5uZWwgbWFuYWdlbWVudCwgY2FwdGlvbnMsIGZpbGUgd29yaykKLSBSdW5zIHRoZSBBTklNRSBTSElUIFRlbGVncmFtIG5ldHdvcmsgKG1haW4gY2hhbm5lbCBAQW5pbWVfU2hpdF9tYWluKQoKIyMgU2VydmljZXMKCi0gQnVzaW5lc3Mgd2Vic2l0ZXM6IGZhc3QsIG1vZGVybiwgbW9iaWxlLWZpcnN0IHNpdGVzIGZvciBidXNpbmVzc2VzIGFuZCBjcmVhdG9ycwotIFBvcnRmb2xpbyB3ZWJzaXRlczogcGVyc29uYWwgcG9ydGZvbGlvcyB3aXRoIGN1c3RvbSBhbmltYXRpb25zIGFuZCBlZmZlY3RzCi0gT25saW5lIHN0b3JlcyBhbmQgcmVzdGF1cmFudCB3ZWJzaXRlcwotIFRlbGVncmFtIGJvdHM6IEFJIGNoYXRib3RzLCBjaGFubmVsLW1hbmFnZW1lbnQgYW5kIGF1dG9tYXRpb24gYm90cwoKIyMgUHJvamVjdHMKCi0gW1JvYmluIOKAlCBUZWxlZ3JhbSBjaGFubmVsLW1hbmFnZW1lbnQgYm90XShodHRwczovL2dpdGh1Yi5jb20vbHVsYS1jb2RlcjAyL3JvYmluLWJvdCk6IGFuIEFJLWRyaXZlbiBUZWxlZ3JhbSBib3QgKE5pY28gUm9iaW4gcGVyc29uYSkgdGhhdCBtYW5hZ2VzIGNoYW5uZWxzLCBoYW5kbGVzIGZpbGVzIHVwIHRvIH4yIEdCLCBnZW5lcmF0ZXMgdGh1bWJuYWlscywgYW5kIGFuc3dlcnMgd2l0aCB3ZWIgYW5kIGltYWdlIHRvb2xzCi0gQXV0byBDYXB0aW9uIEJvdDogYSBUZWxlZ3JhbSBib3QgdGhhdCBhdXRvbWF0aWNhbGx5IHdyaXRlcyBmb3JtYXR0ZWQgY2FwdGlvbnMgZm9yIGFuaW1lIGNoYW5uZWwgcG9zdHMKLSBXaGF0c0FwcCBCb3Q6IGEgUm9iaW4tc3R5bGUgQUkgYXV0by1yZXBseSBhbmQgZ3JvdXAtbWFuYWdlbWVudCBib3Qgb24gV2hhdHNBcHAKLSBGbG93Qml0V2ViOiBhIGJ1c2luZXNzIHdlYnNpdGUgd2l0aCBsb2dpbiwgc2lnbnVwIGFuZCBhY2NvdW50IHBhZ2VzCi0gQU5JTUUgU0hJVCBuZXR3b3JrOiBhIG5ldHdvcmsgb2YgSGluZGkgYW5pbWUgVGVsZWdyYW0gY2hhbm5lbHM7IG1haW4gY2hhbm5lbCBodHRwczovL3QubWUvQW5pbWVfU2hpdF9tYWluCgojIyBDb250YWN0CgotIFRlbGVncmFtOiBbQGRyX25naW54XShodHRwczovL3QubWUvZHJfbmdpbngpIOKAlCBmYXN0ZXN0IHdheSB0byBzdGFydCBhIHByb2plY3QKLSBHaXRIdWI6IFtsdWxhLWNvZGVyMDJdKGh0dHBzOi8vZ2l0aHViLmNvbS9sdWxhLWNvZGVyMDIpCi0gSW5zdGFncmFtOiBbQHRoZXlzYXlfYWxyaW5dKGh0dHBzOi8vd3d3Lmluc3RhZ3JhbS5jb20vdGhleXNheV9hbHJpbikKCiMjIExpbmtzCgotIFBvcnRmb2xpbzogaHR0cHM6Ly9tdXNlLmFpL3MvbHVsYS1jb2Rlci1wb3J0Zm9saW8teGp3NnR4ZjJ4YmJnYnhqL1dNYmZOakVkdzVUbk50ZTM5Vk82ZTFQMU1tT0g3SVBIZEZRNVZVTy1KeEUKLSBHaXRIdWIgcHJvZmlsZTogaHR0cHM6Ly9naXRodWIuY29tL2x1bGEtY29kZXIwMgo=" />
+    <!-- robots.txt (served from assets/ on this static host): robots.txt -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lula Coder" />
+    <meta property="og:title" content="Lula Coder — Web Developer | Websites &amp; Telegram Bots" />
+    <meta property="og:description" content="Lula Coder is a web developer who builds modern websites for businesses &amp; creators, and Telegram bots for automation. Python • JavaScript • HTML • CSS." />
+    <meta property="og:url" content="https://lulacoder.xyz" />
+    <meta property="og:image" content="assets/img-a7417668248e.png" />
+    <meta property="og:image:alt" content="Black-and-white manga portrait of Lula Coder — a boy with messy black hair and a scarf, drawn in screentone" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lula Coder — Web Developer | Websites &amp; Telegram Bots" />
+    <meta name="twitter:description" content="Lula Coder is a web developer who builds modern websites for businesses &amp; creators, and Telegram bots for automation. Python • JavaScript • HTML • CSS." />
+    <meta name="twitter:image" content="assets/img-a7417668248e.png" />
+    <meta name="twitter:image:alt" content="Black-and-white manga portrait of Lula Coder — a boy with messy black hair and a scarf, drawn in screentone" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Lula Coder",
+      "jobTitle": "Web Developer",
+      "url": "https://lulacoder.xyz",
+      "description": "Lula Coder is a web developer who builds modern websites for businesses & creators, and Telegram bots for automation. Python • JavaScript • HTML • CSS.",
+      "image": "assets/img-a7417668248e.png",
+      "knowsAbout": ["Web Development", "Python", "JavaScript", "HTML", "CSS", "Telegram Bots"],
+      "sameAs": [
+        "https://github.com/lula-coder02",
+        "https://www.instagram.com/theysay_alrin",
+        "https://t.me/dr_nginx"
+      ]
+    }
+    </script>
+    <link rel="icon" href="data:," />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        --bg: #e7ead6;
+        --bg-raise: #d9dec2;
+        --bg-card: #eff1e0;
+        --ink: #1d3325;
+        --ink-dim: #4b5a48;
+        --ink-faint: #7f8b74;
+        --line: rgba(29, 51, 37, 0.18);
+        --line-strong: rgba(29, 51, 37, 0.4);
+        --accent: #a87c14;
+        --accent-ink: #f4f2df;
+        --radius: 14px;
+        --pad: clamp(20px, 5vw, 72px);
+        --font: "Libre Franklin", system-ui, sans-serif;
+        --serif: "Newsreader", Georgia, serif;
+        --display: "Anton", "Libre Franklin", sans-serif;
+        --hand: "Caveat", cursive;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      html, body { background: var(--bg); }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--font);
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        overflow-x: clip; /* clip (not hidden) keeps position: sticky working for the horizontal explore panel */
+      }
+      ::selection { background: var(--accent); color: var(--accent-ink); }
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-track { background: var(--bg); }
+      ::-webkit-scrollbar-thumb { background: #a9b294; border-radius: 6px; border: 2px solid var(--bg); }
+      a { color: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+      /* ---------- grain ---------- */
+      .grain {
+        position: fixed; inset: -50%;
+        width: 200%; height: 200%;
+        pointer-events: none;
+        z-index: 60;
+        opacity: 0.05;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        animation: grain-shift 9s steps(6) infinite;
+      }
+      @keyframes grain-shift {
+        0%,100% { transform: translate(0,0); }
+        20% { transform: translate(-2%,1%); }
+        40% { transform: translate(1%,-2%); }
+        60% { transform: translate(-1%,2%); }
+        80% { transform: translate(2%,-1%); }
+      }
+
+      /* ---------- opening: reel 3's drop sequence, the animation only,
+         full-screen on black — a ball drops and settles, a stick drops
+         in above-left of it (together a tilted "!"), letters tumble in
+         around it, the "!" straightens and merges away leaving the
+         clean name, the name scrambles into PORTFOLIO, and a small
+         role line lands underneath. Click/tap skips it. ---------- */
+      .boot {
+        position: fixed; inset: 0;
+        z-index: 100;
+        background: #050607;
+        color: #ffffff;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+        cursor: pointer;
+        transition: opacity 0.8s ease, visibility 0.8s;
+      }
+      /* faint soft grey spotlight sitting in the centre of the black */
+      .boot-glow {
+        position: absolute; left: 50%; top: 50%;
+        width: 74vmin; height: 74vmin;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle, rgba(198,210,222,0.20), rgba(198,210,222,0.05) 52%, rgba(0,0,0,0) 72%);
+        pointer-events: none;
+      }
+      /* the one tiny white dot near the right edge, gone once things fall */
+      .boot-dot {
+        position: absolute; right: 9%; top: 46%;
+        width: 5px; height: 5px; border-radius: 50%;
+        background: #ffffff; opacity: 0.85;
+        animation: boot-dot 2.2s ease forwards;
+      }
+      @keyframes boot-dot { to { opacity: 0; } }
+      .boot-stage {
+        position: relative;
+        display: flex; flex-direction: column; align-items: center;
+        padding: 0 16px;
+      }
+      .boot-name {
+        display: flex; align-items: flex-start; justify-content: center;
+        font-family: var(--display); font-weight: 400;
+        text-transform: uppercase; line-height: 1;
+        font-size: clamp(42px, 9vw, 118px);
+        letter-spacing: 0.01em;
+        filter: drop-shadow(0 0 26px rgba(190,205,220,0.30));
+        transition: transform 1s cubic-bezier(0.22,1,0.36,1);
+        will-change: transform;
+      }
+      .boot-name .bl {
+        background: linear-gradient(180deg, #b7c9da 0%, #e8eef3 55%, #ffffff 100%);
+        -webkit-background-clip: text; background-clip: text;
+        color: transparent;
+        animation: letter-in 0.65s cubic-bezier(0.22,1,0.36,1) backwards;
+        animation-delay: var(--d, 3.2s);
+      }
+      .boot-name .bl.sp { width: 0.34em; animation: none; background: none; }
+      @keyframes letter-in {
+        0% { transform: translateY(-58vh) rotate(-46deg); }
+        55% { transform: translateY(0) rotate(7deg); }
+        75% { transform: translateY(-0.06em) rotate(-3deg); }
+        100% { transform: translateY(0) rotate(0deg); }
+      }
+      /* the "!" — stick + ball, dropped in two beats */
+      .boot-bang {
+        position: relative; flex: none;
+        width: 0.5em; height: 0.92em;
+        transition: width 0.6s cubic-bezier(0.22,1,0.36,1), opacity 0.45s ease;
+      }
+      .bang-ball {
+        position: absolute; left: calc(50% - 0.085em); bottom: 0;
+        width: 0.17em; height: 0.17em; border-radius: 50%;
+        background: linear-gradient(180deg, #d5e0ea, #ffffff);
+        animation: ball-drop 0.95s cubic-bezier(0.28,0.6,0.4,1) 0.8s backwards;
+        transition: opacity 0.3s ease;
+      }
+      @keyframes ball-drop {
+        0% { transform: translateY(-62vh) scale(1,1); }
+        52% { transform: translateY(0) scale(1,1); }
+        66% { transform: translateY(0.012em) scale(1.32,0.68); }
+        82% { transform: translateY(-0.025em) scale(0.93,1.07); }
+        100% { transform: translateY(0) scale(1,1); }
+      }
+      .bang-stick {
+        position: absolute; left: calc(50% - 0.08em); bottom: 0.30em;
+        width: 0.16em; height: 0.58em;
+        background: linear-gradient(180deg, #c3d2df, #ffffff);
+        transform: rotate(38deg);
+        animation: stick-drop 0.7s cubic-bezier(0.28,0.6,0.4,1) 2.4s backwards;
+        transition: transform 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.45s ease;
+      }
+      @keyframes stick-drop {
+        0% { transform: translateY(-62vh) rotate(38deg); }
+        62% { transform: translateY(0) rotate(38deg); }
+        80% { transform: translateY(-0.03em) rotate(33deg); }
+        100% { transform: translateY(0) rotate(38deg); }
+      }
+      /* the "!" straightens upright, its dot vanishes, then the mark
+         crossfades into the real letter "L" — the second L of LULA —
+         the way the reel's "!" becomes the "I" in ADITHYA. Nothing
+         vanishes and no gap closes: the settled name reads LULA CODER */
+      .bang-letter {
+        position: absolute; left: 50%; top: 0;
+        transform: translateX(-50%);
+        line-height: 1;
+        background: linear-gradient(180deg, #b7c9da 0%, #e8eef3 55%, #ffffff 100%);
+        -webkit-background-clip: text; background-clip: text;
+        color: transparent;
+        opacity: 0;
+        transition: opacity 0.45s ease;
+      }
+      .boot.p-straight .bang-stick { transform: rotate(0deg); }
+      .boot.p-straight .bang-ball { opacity: 0; }
+      .boot.p-merge .boot-bang { width: 0.5em; opacity: 1; }
+      .boot.p-merge .bang-stick { opacity: 0; }
+      .boot.p-merge .bang-ball { opacity: 0; }
+      .boot.p-merge .bang-letter { opacity: 1; }
+      /* scramble: the name is cut, the word takes its place */
+      .boot.p-scramble .boot-name { display: none; }
+      .boot-word-wrap { display: none; text-align: left; }
+      .boot.p-scramble .boot-word-wrap { display: inline-block; }
+      .boot-word {
+        font-family: var(--display); font-weight: 400;
+        text-transform: uppercase; line-height: 0.95;
+        font-size: clamp(52px, 13vw, 168px);
+        letter-spacing: 0.01em; white-space: nowrap;
+        background: linear-gradient(180deg, #b7c9da 0%, #e8eef3 55%, #ffffff 100%);
+        -webkit-background-clip: text; background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 26px rgba(190,205,220,0.30));
+      }
+      .boot-word.tumble { animation: word-tumble 0.32s ease; }
+      @keyframes word-tumble {
+        0% { transform: translateY(-0.18em) rotate(-2.5deg); }
+        55% { transform: translateY(0.05em) rotate(1.2deg); }
+        100% { transform: translateY(0) rotate(0deg); }
+      }
+      .boot-role {
+        margin-top: 16px;
+        font-family: var(--font); font-size: clamp(15px, 2vw, 23px);
+        color: #ffffff; line-height: 1.2;
+        opacity: 0; transform: translateY(10px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .boot-role strong { font-weight: 800; }
+      .boot-role em { font-style: italic; font-weight: 400; opacity: 0.72; }
+      .boot.p-role .boot-role { opacity: 1; transform: translateY(0); }
+      .boot-skip {
+        position: absolute; right: 22px; bottom: 20px;
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+        text-transform: uppercase; color: rgba(255,255,255,0.45);
+        opacity: 0; animation: skip-in 1s ease 2.5s forwards;
+      }
+      @keyframes skip-in { to { opacity: 1; } }
+      .boot.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+      /* hero starts dark, lights up — the black boot overlay covers it
+         while it waits, and the light-up itself is a brightness ramp,
+         so the content is never opacity-gated */
+      body.lit .site-nav { animation: rise-in 1s cubic-bezier(0.22,1,0.36,1) 0.3s both; }
+      body.lit .portrait { animation: canvas-in 1.7s ease 0.25s both; }
+      body.lit .hero-inner { animation: rise-in 1.15s cubic-bezier(0.22,1,0.36,1) 0.2s both; }
+      @keyframes rise-in {
+        from { transform: translateY(46px); filter: brightness(0) blur(6px); }
+        to { transform: translateY(0); filter: brightness(1) blur(0); }
+      }
+      @keyframes canvas-in {
+        from { filter: brightness(0); }
+        to { filter: brightness(1); }
+      }
+      body.no-boot .boot { display: none; }
+      body.no-boot .hero-inner, body.no-boot .site-nav, body.no-boot .portrait { animation: none; }
+
+      /* ---------- nav ---------- */
+      .site-nav {
+        position: fixed; top: 0; left: 0; right: 0;
+        z-index: 50;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 14px var(--pad);
+        background: rgba(231, 234, 214, 0.88);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .wordmark {
+        font-family: var(--display); font-weight: 400; font-size: 21px; letter-spacing: 0.03em;
+        text-transform: uppercase; text-decoration: none; line-height: 1;
+        padding: 8px 0;
+      }
+      .wordmark span { color: var(--accent); }
+      .nav-links { display: flex; gap: 34px; align-items: center; }
+      .nav-links a {
+        font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
+        text-transform: uppercase; text-decoration: none; color: var(--ink);
+        padding: 10px 2px; position: relative;
+      }
+      .nav-links a::after {
+        content: ""; position: absolute; left: 0; bottom: 4px;
+        width: 100%; height: 1px; background: var(--ink);
+        transform: scaleX(0); transform-origin: right;
+        transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+      }
+      .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+      .nav-status {
+        display: flex; align-items: center; gap: 9px;
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .status-dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: #3e7d4e;
+        box-shadow: 0 0 0 0 rgba(62,125,78,0.45);
+        animation: pulse 2.4s ease infinite;
+      }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(62,125,78,0.4); }
+        70% { box-shadow: 0 0 0 9px rgba(62,125,78,0); }
+        100% { box-shadow: 0 0 0 0 rgba(62,125,78,0); }
+      }
+      @media (max-width: 760px) {
+        .nav-links { display: none; }
+      }
+
+      /* ---------- hero: print-poster composition ---------- */
+      .hero {
+        position: relative;
+        min-height: 100svh;
+        display: flex; flex-direction: column;
+        padding: 104px var(--pad) 0;
+        overflow: hidden;
+      }
+      /* halftone dot field, pooled behind the portrait */
+      .hero-dots {
+        position: absolute; inset: 0; z-index: 0; pointer-events: none;
+        background-image: radial-gradient(rgba(29,51,37,0.17) 1.1px, transparent 1.7px);
+        background-size: 15px 15px;
+        -webkit-mask-image: radial-gradient(ellipse 62% 58% at 76% 34%, black 0%, transparent 68%);
+        mask-image: radial-gradient(ellipse 62% 58% at 76% 34%, black 0%, transparent 68%);
+        opacity: 0.55;
+      }
+      .hero-vignette {
+        position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background:
+          radial-gradient(ellipse 75% 60% at 78% 36%, transparent 42%, rgba(29,51,37,0.10) 100%),
+          linear-gradient(to top, var(--bg) 2%, transparent 26%);
+      }
+      .hero-inner {
+        position: relative; z-index: 2;
+        flex: 1; display: flex; flex-direction: column;
+      }
+      .hero-stage {
+        position: relative;
+        flex: 1;
+        display: flex; align-items: center;
+        min-height: 340px;
+      }
+      /* giant stacked PORT / FOLIO */
+      .mega {
+        margin: 0;
+        position: relative; z-index: 1;
+        font-family: var(--display);
+        font-weight: 400;
+        text-transform: uppercase;
+        line-height: 0.84;
+        letter-spacing: 0.005em;
+        font-size: clamp(110px, 23vw, 330px);
+        text-shadow: 5px 5px 0 rgba(168, 124, 20, 0.30);
+        will-change: transform;
+      }
+      .mega .mrow { display: block; }
+      .mega .mrow-outline {
+        color: transparent;
+        -webkit-text-stroke: 3px var(--ink);
+      }
+      .mega .mdot { color: var(--accent); -webkit-text-stroke: 0; }
+      /* the portrait, now a real photograph taped into the poster */
+      .portrait {
+        position: absolute; z-index: 2;
+        right: clamp(6px, 3vw, 54px);
+        bottom: 2%;
+        width: clamp(280px, 30vw, 440px);
+        max-width: 88vw;
+        margin: 0;
+        will-change: transform;
+        pointer-events: none;
+      }
+      .photo-frame {
+        position: relative;
+        background: var(--bg-card);
+        border: 1px solid var(--line-strong);
+        padding: 10px 10px 46px;
+        box-shadow: 12px 16px 0 rgba(29, 51, 37, 0.16);
+        transform: rotate(2.5deg);
+      }
+      .photo-frame img {
+        display: block; width: 100%;
+        aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%;
+        /* the hero print is the manga portrait — already pure B/W,
+           so no sepia toning here; it stays crisp black-and-white */
+        filter: none;
+      }
+      .photo-tape {
+        position: absolute; top: -13px; left: 50%;
+        width: 118px; height: 27px;
+        transform: translateX(-50%) rotate(-3deg);
+        background: rgba(168, 124, 20, 0.38);
+        border-left: 1px dashed rgba(29, 51, 37, 0.25);
+        border-right: 1px dashed rgba(29, 51, 37, 0.25);
+      }
+      .photo-caption {
+        position: absolute; left: 16px; bottom: 9px;
+        font-family: var(--hand); font-weight: 600;
+        font-size: 21px; color: var(--ink-dim);
+        transform: rotate(-1.5deg);
+      }
+      .hero-nameplate {
+        position: absolute; z-index: 3;
+        left: 0; bottom: 4%;
+        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+      }
+      .np-name {
+        font-family: var(--hand); font-weight: 700;
+        font-size: clamp(38px, 4.6vw, 62px);
+        letter-spacing: 0.01em; line-height: 1;
+        transform: rotate(-2deg);
+      }
+      .np-tag {
+        background: var(--accent); color: var(--accent-ink);
+        font-family: var(--mono); font-weight: 600;
+        font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 7px 12px;
+        border-radius: 3px;
+        transform: rotate(-3deg);
+      }
+      .hand-note {
+        font-family: var(--hand); font-weight: 600;
+        font-size: clamp(21px, 2.4vw, 27px);
+        color: var(--accent);
+        transform: rotate(-3deg);
+        white-space: nowrap;
+      }
+      @media (max-width: 760px) {
+        .hero { padding-top: 92px; }
+        .hero-stage { min-height: 400px; align-items: flex-start; padding-top: 14px; }
+        .mega { font-size: 29vw; }
+        .mega .mrow-outline { -webkit-text-stroke-width: 2px; }
+        .portrait { width: 57vw; right: -3vw; bottom: 9%; }
+        .photo-frame { padding-bottom: 38px; }
+        .photo-caption { font-size: 17px; bottom: 7px; }
+        .hero-nameplate { bottom: 0; max-width: 58%; }
+        .np-name { font-size: 27px; }
+        .hand-note { display: none; }
+      }
+      .hero-top {
+        display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+        margin-bottom: clamp(18px, 3vh, 34px);
+      }
+      .role-pill {
+        display: inline-flex; align-items: center; gap: 10px;
+        border: 1.5px solid var(--ink);
+        border-radius: 3px;
+        padding: 9px 18px 9px 14px;
+        font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: var(--bg-card);
+        box-shadow: 3px 3px 0 rgba(29, 51, 37, 0.85);
+        min-height: 40px;
+        transform: rotate(-1.2deg);
+      }
+      .role-pill .dot {
+        width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none;
+      }
+      .role-text { display: inline-block; }
+      .role-text.swap { animation: role-swap 0.45s cubic-bezier(0.22,1,0.36,1); }
+      @keyframes role-swap {
+        0% { opacity: 0; transform: translateY(10px); filter: blur(3px); }
+        100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+      }
+      .hero-coords {
+        font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em;
+        color: var(--ink-faint); text-transform: uppercase;
+      }
+      .hero-sub {
+        display: flex; justify-content: space-between; align-items: flex-end;
+        gap: 32px; flex-wrap: wrap;
+        margin-top: clamp(26px, 4vh, 44px);
+        padding-bottom: clamp(30px, 5vh, 54px);
+      }
+      .hero-tagline {
+        max-width: 540px;
+        font-family: var(--serif);
+        font-size: clamp(21px, 2.4vw, 27px);
+        line-height: 1.42; font-weight: 500;
+        margin: 0;
+      }
+      .hero-tagline em { font-style: italic; color: var(--accent); }
+      .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.14em;
+        text-transform: uppercase; text-decoration: none;
+        padding: 15px 26px; border-radius: 3px;
+        min-height: 48px;
+        transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      }
+      .btn-solid { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); box-shadow: 4px 4px 0 rgba(168, 124, 20, 0.55); }
+      .btn-solid:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: translate(-1px,-1px); box-shadow: 6px 6px 0 rgba(29, 51, 37, 0.35); }
+      .btn-ghost { border: 1px solid var(--line-strong); color: var(--ink); background: transparent; }
+      .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+      /* ---------- Ignition shader button (from the user's pasted
+         @designcodeio/threeui "Ignition" source, ignition-terminal.html)
+         Config as pasted: variant ignition-button, mode dark,
+         hue 0, saturation 1, brightness 1 — so no colour filter.
+         The dark machined housing + inner WebGL portal canvas are the
+         component's own styles, ported from its Tailwind classes to
+         plain CSS. If WebGL cannot run, the housing and label below
+         are already a complete static dark button. ---------- */
+      .ignition-btn {
+        display: block; flex: none;
+        width: 264px; max-width: 100%; height: 78px;
+        padding: 7px; border: 0; border-radius: 24px;
+        text-decoration: none; cursor: pointer; outline: none;
+        background: linear-gradient(180deg, #3c3f46 0%, #15171b 55%, #2a2d33 100%);
+        box-shadow: 0 26px 52px rgba(15,12,10,.35), 0 3px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.14);
+        transition: transform 0.3s cubic-bezier(.34,1.4,.5,1), box-shadow 0.3s cubic-bezier(.34,1.4,.5,1);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .ignition-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 32px 64px rgba(160,60,12,.30), 0 4px 12px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.16);
+      }
+      .ignition-btn:active { transform: translateY(1px) scale(0.985); }
+      .ignition-btn:focus-visible { outline: 2px solid #d43d17; outline-offset: 5px; }
+      .ignition-inner {
+        position: relative; display: flex; align-items: center; justify-content: center;
+        width: 100%; height: 100%;
+        border-radius: 17px; overflow: hidden;
+        background: #06050a;
+        box-shadow: inset 0 2px 8px rgba(0,0,0,.9);
+      }
+      .ignition-gl { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+      .ignition-label {
+        position: relative; z-index: 1; pointer-events: none;
+        font-family: var(--font); font-weight: 500;
+        font-size: 12.5px; letter-spacing: 0.22em; text-indent: 0.22em;
+        text-transform: uppercase; white-space: nowrap;
+        color: #fdf6ee;
+        text-shadow: 0 0 14px rgba(255,170,100,.55), 0 1px 6px rgba(0,0,0,.9);
+      }
+      .contact-cta { margin-top: clamp(34px, 5vh, 48px); }
+      @media (max-width: 520px) {
+        .ignition-btn { width: min(264px, 100%); }
+        .hero-cta .ignition-btn { width: min(264px, calc(100vw - 40px)); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ignition-btn { transition: none; }
+        .ignition-btn:hover, .ignition-btn:active { transform: none; }
+      }
+      .hero-foot {
+        position: relative; z-index: 2;
+        border-top: 1px solid var(--line);
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 16px 0 20px;
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+        text-transform: uppercase; color: var(--ink-faint);
+      }
+      .scroll-cue { display: flex; align-items: center; gap: 10px; }
+      .scroll-cue .arrow { animation: cue 1.8s ease infinite; display: inline-block; }
+      @keyframes cue { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+      /* ---------- marquee ---------- */
+      .marquee {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+        padding: 20px 0;
+        white-space: nowrap;
+        user-select: none;
+      }
+      .marquee-track {
+        display: inline-flex; gap: 0;
+        animation: marquee 30s linear infinite;
+        will-change: transform;
+      }
+      .marquee span {
+        font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em;
+        font-size: clamp(27px, 4vw, 47px); line-height: 1;
+        padding: 0 28px;
+      }
+      .marquee span.hollow { color: transparent; -webkit-text-stroke: 1.5px var(--ink-dim); }
+      .marquee .sep { color: var(--accent); -webkit-text-stroke: 0; padding: 0; align-self: center; font-size: 20px; }
+      @keyframes marquee { to { transform: translateX(-50%); } }
+
+      /* ---------- sections ---------- */
+      section { padding: clamp(84px, 12vh, 150px) var(--pad); position: relative; }
+      .section-head {
+        display: flex; align-items: baseline; gap: 20px;
+        border-top: 1px solid var(--line);
+        padding-top: 22px; margin-bottom: clamp(44px, 7vh, 76px);
+      }
+      .section-num {
+        font-family: var(--hand); font-size: 27px; color: var(--accent);
+        font-weight: 700; line-height: 1;
+        transform: rotate(-4deg);
+      }
+      .section-title {
+        margin: 0; font-family: var(--display);
+        font-size: clamp(25px, 3vw, 36px); font-weight: 400;
+        letter-spacing: 0.02em; text-transform: uppercase;
+      }
+      .section-head .rule-note {
+        margin-left: auto; font-family: var(--mono); font-size: 11.5px;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);
+      }
+      @media (max-width: 640px) { .section-head .rule-note { display: none; } }
+
+      .reveal { opacity: 0; transform: translateY(38px); transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1); }
+      .reveal[data-dir="left"] { transform: translateX(-56px); }
+      .reveal[data-dir="right"] { transform: translateX(56px); }
+      .reveal.in { opacity: 1; transform: translateY(0); }
+
+      /* ---------- scroll-driven dressing (reel 2's moving type) ---------- */
+      .progress {
+        position: fixed; top: 0; left: 0; z-index: 80;
+        width: 0; height: 3px;
+        background: var(--accent);
+      }
+      section { overflow: hidden; }
+      .ghost {
+        position: absolute; top: 18px; left: -10px; z-index: 0;
+        font-family: var(--display); font-weight: 400;
+        font-size: clamp(120px, 17vw, 250px);
+        line-height: 1; text-transform: uppercase; white-space: nowrap;
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(29, 51, 37, 0.10);
+        pointer-events: none;
+        will-change: transform;
+      }
+      .ghost-r { left: auto; right: -10px; }
+      .section-head, .about-grid, .service-list, .projects-grid, .contact-inner {
+        position: relative; z-index: 1;
+      }
+      .reveal[data-delay="1"] { transition-delay: 0.08s; }
+      .reveal[data-delay="2"] { transition-delay: 0.16s; }
+      .reveal[data-delay="3"] { transition-delay: 0.24s; }
+      .reveal[data-delay="4"] { transition-delay: 0.32s; }
+
+      /* ---------- about ---------- */
+      .about-grid {
+        display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(40px, 6vw, 96px);
+      }
+      @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+      .about-lede {
+        font-family: var(--serif);
+        font-size: clamp(28px, 3.7vw, 47px);
+        line-height: 1.24; font-weight: 500; letter-spacing: -0.01em;
+        margin: 0;
+      }
+      .about-lede .dim { color: var(--ink-faint); }
+      .about-lede .acc {
+        color: var(--ink);
+        background-image: linear-gradient(to top, rgba(168,124,20,0.38) 26%, transparent 26%);
+      }
+      .about-body { color: var(--ink-dim); font-size: 17.5px; margin: 30px 0 0; max-width: 56ch; }
+      .about-body strong { color: var(--ink); font-weight: 600; }
+      .about-photo { margin: 0 0 36px; }
+      .about-photo .tilt {
+        position: relative;
+        background: var(--bg-card);
+        border: 1px solid var(--line-strong);
+        padding: 9px 9px 42px;
+        box-shadow: 9px 12px 0 rgba(29, 51, 37, 0.14);
+        transform: rotate(-1.6deg);
+      }
+      .about-photo img {
+        display: block; width: 100%;
+        aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
+        filter: grayscale(0.85) contrast(1.06) sepia(0.26);
+      }
+      .about-photo figcaption {
+        position: absolute; left: 14px; bottom: 9px;
+        font-family: var(--hand); font-weight: 600;
+        font-size: 20px; color: var(--ink-dim);
+        transform: rotate(-1deg);
+      }
+      .stack-title {
+        font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.2em;
+        text-transform: uppercase; color: var(--ink-faint); margin: 0 0 8px;
+      }
+      .stack-list { list-style: none; margin: 0; padding: 0; }
+      .stack-list li {
+        display: flex; justify-content: space-between; align-items: baseline;
+        padding: 17px 2px;
+        border-bottom: 1px solid var(--line);
+        font-size: 21px; font-weight: 700; letter-spacing: -0.01em;
+        transition: padding-left 0.3s ease, color 0.3s ease;
+      }
+      .stack-list li:first-child { border-top: 1px solid var(--line); }
+      .stack-list li:hover { padding-left: 12px; color: var(--accent); }
+      .stack-list li small {
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+        color: var(--ink-faint); text-transform: uppercase; font-weight: 400;
+      }
+
+      /* ---------- services ---------- */
+      .service-list { border-top: 1px solid var(--line); }
+      .service {
+        display: grid;
+        grid-template-columns: 72px 1fr 1.1fr 40px;
+        gap: clamp(16px, 3vw, 40px);
+        align-items: baseline;
+        padding: clamp(26px, 4vh, 40px) 6px;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+        transition: background 0.35s ease;
+      }
+      .service::before {
+        content: ""; position: absolute; inset: 0;
+        background: var(--bg-raise);
+        transform: scaleY(0); transform-origin: bottom;
+        transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+        z-index: 0;
+      }
+      .service:hover::before { transform: scaleY(1); }
+      .service > * { position: relative; z-index: 1; }
+      .service-num { font-family: var(--mono); font-size: 13px; color: var(--ink-faint); }
+      .service h3 {
+        margin: 0; font-family: var(--display);
+        font-size: clamp(25px, 3.3vw, 42px); font-weight: 400;
+        letter-spacing: 0.01em; line-height: 1.05; text-transform: uppercase;
+        transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), color 0.35s ease;
+      }
+      .service:hover h3 { transform: translateX(10px); color: var(--accent); }
+      .service p { margin: 0; color: var(--ink-dim); font-size: 16px; max-width: 44ch; }
+      .service .go {
+        font-size: 22px; color: var(--ink-faint); text-align: right;
+        transition: transform 0.35s ease, color 0.35s ease;
+      }
+      .service:hover .go { transform: translate(3px,-3px); color: var(--ink); }
+      @media (max-width: 760px) {
+        .service { grid-template-columns: 44px 1fr 28px; }
+        .service p { grid-column: 2 / 3; }
+        .service .go { grid-row: 1; grid-column: 3; }
+      }
+
+      /* ---------- projects ---------- */
+      .projects-grid {
+        display: grid; grid-template-columns: repeat(2, 1fr);
+        gap: clamp(18px, 2.4vw, 30px);
+        perspective: 1200px;
+      }
+      @media (max-width: 820px) { .projects-grid { grid-template-columns: 1fr; } }
+      .project {
+        background: var(--bg-card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        --card-pad: clamp(26px, 3vw, 40px);
+        padding: var(--card-pad);
+        position: relative;
+        overflow: hidden;
+        transform-style: preserve-3d;
+        will-change: transform;
+        display: flex; flex-direction: column;
+        min-height: 300px;
+      }
+      .project::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(168,124,20,0.12), transparent 65%);
+        opacity: 0; transition: opacity 0.35s ease;
+      }
+      .project:hover::after { opacity: 1; }
+      .project.wide { grid-column: 1 / -1; min-height: 260px; }
+      /* real photo across the top of each card, drifting on scroll */
+      .project-photo {
+        margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 24px;
+        height: 190px;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+        transform: translateZ(10px);
+      }
+      .project.wide .project-photo { height: 250px; }
+      .project-photo img {
+        display: block; width: 100%; height: 120%;
+        position: relative; top: -10%;
+        object-fit: cover;
+        filter: grayscale(0.85) contrast(1.06) sepia(0.26);
+        will-change: transform;
+      }
+      @media (max-width: 820px) {
+        .project-photo { height: 170px; }
+        .project.wide .project-photo { height: 190px; }
+      }
+      .project-top {
+        display: flex; justify-content: space-between; align-items: flex-start;
+        transform: translateZ(34px);
+      }
+      .project-idx {
+        font-family: var(--mono); font-size: 12px; color: var(--ink-faint); letter-spacing: 0.1em;
+      }
+      .project-kind {
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+        text-transform: uppercase; color: var(--accent);
+        border: 1px solid rgba(168,124,20,0.55); border-radius: 3px;
+        padding: 5px 12px;
+      }
+      .project h3 {
+        margin: auto 0 0; padding-top: 44px;
+        font-family: var(--display);
+        font-size: clamp(32px, 3.8vw, 50px); font-weight: 400;
+        letter-spacing: 0.01em; line-height: 0.98; text-transform: uppercase;
+        transform: translateZ(46px);
+      }
+      .project p {
+        margin: 14px 0 0; color: var(--ink-dim); font-size: 16px; max-width: 52ch;
+        transform: translateZ(28px);
+      }
+      .project-meta {
+        display: flex; justify-content: space-between; align-items: center; gap: 16px;
+        margin-top: 26px; padding-top: 20px;
+        border-top: 1px solid var(--line);
+        transform: translateZ(22px);
+      }
+      .project-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+      .project-tags span {
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+        text-transform: uppercase; color: var(--ink-dim);
+        border: 1px solid var(--line); border-radius: 3px; padding: 5px 11px;
+      }
+      .project-link {
+        font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em;
+        text-transform: uppercase; text-decoration: none; white-space: nowrap;
+        padding: 10px 4px; display: inline-flex; align-items: center; gap: 7px;
+      }
+      .project-link:hover { color: var(--accent); }
+      .project-link .arr { transition: transform 0.3s ease; }
+      .project-link:hover .arr { transform: translate(3px,-3px); }
+
+      /* ---------- horizontal explore (reel 2): the page keeps
+         scrolling down, the work slides sideways ---------- */
+      .hscroll {
+        padding: 0;
+        height: 340vh;
+        overflow: visible;
+        background: #1d3325;
+      }
+      .hscroll-sticky {
+        position: sticky; top: 0;
+        height: 100svh;
+        display: flex; flex-direction: column; justify-content: center;
+        gap: clamp(20px, 3.5vh, 36px);
+        overflow: hidden;
+        color: #eef0dd;
+        padding: 84px 0 34px;
+      }
+      .hscroll-head {
+        padding: 0 var(--pad);
+        display: flex; align-items: flex-end; justify-content: space-between;
+        gap: 24px; flex-wrap: wrap;
+      }
+      .hscroll-kicker {
+        font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.2em;
+        text-transform: uppercase; color: #bcc4a6; margin: 0 0 12px;
+        display: flex; align-items: center; gap: 12px;
+      }
+      .hscroll-kicker::before { content: ""; width: 34px; height: 1px; background: var(--accent); }
+      .hscroll-title {
+        margin: 0; font-family: var(--display); font-weight: 400;
+        text-transform: uppercase; line-height: 0.9;
+        font-size: clamp(46px, 8.5vw, 118px);
+      }
+      .hscroll-title .outline { color: transparent; -webkit-text-stroke: 2px #eef0dd; }
+      .hscroll-hint {
+        font-family: var(--hand); font-weight: 600;
+        font-size: clamp(22px, 2.6vw, 30px); color: var(--accent);
+        transform: rotate(-2.5deg); white-space: nowrap;
+        padding-bottom: 10px;
+      }
+      /* arc carousel: the cards sit on a wide circular arc inside
+         this stage; scroll progress rotates the arc (set from JS)
+         so each card swings through the centre in turn */
+      .hscroll-viewport {
+        position: relative; width: 100%;
+        height: clamp(500px, 60vh, 620px);
+        overflow: hidden;
+      }
+      .hscroll-track { position: absolute; inset: 0; }
+      .hcard {
+        position: absolute; left: 50%; top: 40%;
+        width: clamp(300px, 34vw, 470px);
+        background: var(--bg-card); color: var(--ink);
+        border: 1px solid rgba(238,240,221,0.25);
+        border-radius: var(--radius);
+        overflow: hidden;
+        display: flex; flex-direction: column;
+        box-shadow: 0 26px 50px rgba(8, 18, 12, 0.38);
+        will-change: transform, opacity;
+      }
+      .hcard-photo { height: clamp(150px, 22vh, 230px); overflow: hidden; flex: none; }
+      .hcard-photo img {
+        display: block; width: 100%; height: 100%; object-fit: cover;
+        filter: grayscale(0.85) contrast(1.06) sepia(0.26);
+      }
+      .hcard-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .hcard-top {
+        display: flex; justify-content: space-between; align-items: center;
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+        text-transform: uppercase; color: var(--accent);
+      }
+      .hcard-top .idx { color: var(--ink-faint); }
+      .hcard h3 {
+        margin: 2px 0 0; font-family: var(--display); font-weight: 400;
+        text-transform: uppercase; line-height: 0.98;
+        font-size: clamp(28px, 3vw, 40px);
+      }
+      .hcard p { margin: 0; color: var(--ink-dim); font-size: 15.5px; line-height: 1.55; }
+      .hcard .hcard-link {
+        margin-top: auto; padding-top: 12px;
+        font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em;
+        text-transform: uppercase; text-decoration: none;
+        display: inline-flex; align-items: center; gap: 7px;
+      }
+      .hcard .hcard-link:hover { color: var(--accent); }
+      .hscroll-progress {
+        margin: 0 var(--pad);
+        height: 3px; background: rgba(238,240,221,0.18);
+      }
+      .hscroll-progress span {
+        display: block; height: 100%; width: 100%;
+        background: var(--accent);
+        transform: scaleX(0); transform-origin: left;
+      }
+      @media (max-width: 760px) {
+        .hscroll { height: 300vh; }
+        .hcard { width: 80vw; }
+        .hscroll-viewport { height: 540px; }
+        .hscroll-hint { display: none; }
+        .hscroll-sticky { padding-top: 76px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        /* arc off: the cards rest in a plain sideways scroll row */
+        .hscroll { height: auto; }
+        .hscroll-sticky { position: static; height: auto; padding: 72px 0 48px; }
+        .hscroll-viewport { overflow-x: auto; height: auto; }
+        .hscroll-track {
+          position: static; display: flex; gap: 16px;
+          width: max-content; padding: 6px var(--pad) 12px;
+        }
+        .hcard {
+          position: static; flex: 0 0 80vw;
+          transform: none !important; opacity: 1 !important;
+          filter: none !important; pointer-events: auto !important;
+        }
+        .hscroll-progress { display: none; }
+      }
+
+      /* ---------- contact ---------- */
+      .contact {
+        background: #1d3325;
+        color: #eef0dd;
+        --ink: #eef0dd;
+        --ink-dim: #bcc4a6;
+        --ink-faint: #8b987c;
+        --line: rgba(238, 240, 221, 0.18);
+        --line-strong: rgba(238, 240, 221, 0.34);
+        border-top: 1px solid var(--line);
+        overflow: hidden;
+      }
+      .contact-glow {
+        position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse 60% 45% at 50% 110%, rgba(201,154,31,0.20), transparent 70%);
+      }
+      .contact-inner { position: relative; }
+      .contact-kicker {
+        font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.12em;
+        text-transform: uppercase; color: var(--ink-dim);
+        display: flex; align-items: center; gap: 12px; margin: 0 0 26px;
+      }
+      .contact-kicker::before { content: ""; width: 34px; height: 1px; background: var(--accent); }
+      .contact h2 {
+        margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase;
+        font-size: clamp(54px, 10.5vw, 158px);
+        line-height: 0.92; letter-spacing: 0.005em;
+      }
+      .contact h2 .outline { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+      .contact-sub {
+        margin: 30px 0 0; font-size: clamp(19px, 2.2vw, 25px); font-weight: 500;
+        color: var(--ink-dim); max-width: 46ch;
+      }
+      .contact-sub strong { color: var(--ink); }
+      .contact-links {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: clamp(14px, 2vw, 24px);
+        margin-top: clamp(48px, 7vh, 72px);
+      }
+      @media (max-width: 820px) { .contact-links { grid-template-columns: 1fr; } }
+      .contact-link {
+        display: block; text-decoration: none;
+        border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px 28px;
+        background: rgba(244,242,237,0.02);
+        transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+      }
+      .contact-link:hover { border-color: var(--accent); background: rgba(201,154,31,0.10); transform: translateY(-4px); }
+      .contact-link .cl-label {
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em;
+        text-transform: uppercase; color: var(--ink-faint);
+        display: flex; justify-content: space-between; align-items: center;
+      }
+      .contact-link .cl-label .arr { font-size: 16px; color: var(--ink-dim); transition: transform 0.3s ease, color 0.3s ease; }
+      .contact-link:hover .cl-label .arr { transform: translate(3px,-3px); color: var(--accent); }
+      .contact-link .cl-value {
+        display: block; margin-top: 14px;
+        font-size: clamp(21px, 2.4vw, 27px); font-weight: 800; letter-spacing: -0.015em;
+      }
+
+      footer {
+        border-top: 1px solid rgba(238, 240, 221, 0.18);
+        padding: 26px var(--pad) 34px;
+        display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+        text-transform: uppercase; color: #8b987c;
+        background: #1d3325;
+      }
+      footer a { text-decoration: none; padding: 6px 0; }
+      footer a:hover { color: #eef0dd; }
+
+      .parallax { will-change: transform; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        html { scroll-behavior: auto; }
+        .reveal { opacity: 1; transform: none; }
+        .hero-inner, .site-nav, .portrait { opacity: 1; }
+        .boot { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Opening: reel 3's drop sequence, animation only, full-screen
+         on black — ball, stick, tilted "!", tumbling letters, the name,
+         a scramble into PORTFOLIO, then the role line. Tap to skip. -->
+    <div class="boot" id="boot" aria-hidden="true" title="Skip intro">
+      <div class="boot-glow"></div>
+      <div class="boot-dot"></div>
+      <div class="boot-stage">
+        <div class="boot-name" id="bootName">
+          <span class="bl" style="--d:3.20s">L</span><span class="bl" style="--d:3.34s">U</span><span class="boot-bang" id="bootBang"><span class="bang-stick"></span><span class="bang-ball"></span><span class="bang-letter">L</span></span><span class="bl" style="--d:4.00s">A</span><span class="bl sp"> </span><span class="bl" style="--d:4.14s">C</span><span class="bl" style="--d:4.21s">O</span><span class="bl" style="--d:4.28s">D</span><span class="bl" style="--d:4.35s">E</span><span class="bl" style="--d:4.42s">R</span>
+        </div>
+        <div class="boot-word-wrap">
+          <div class="boot-word" id="bootWord">PORTCODER</div>
+          <div class="boot-role"><strong>Web</strong> <em>Developer</em></div>
+        </div>
+      </div>
+      <div class="boot-skip">Tap to skip</div>
+    </div>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <nav class="site-nav">
+      <a class="wordmark" href="#top">Lula<span>.</span>Coder</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#explore">Explore</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-status"><span class="status-dot"></span> Open for projects</div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero" id="top">
+      <div class="hero-dots" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-top">
+          <div class="role-pill">
+            <span class="dot"></span>
+            <span class="role-text" id="roleText">Web Developer</span>
+          </div>
+          <span class="hero-coords">Folio — 2026 / Websites &amp; Bots</span>
+        </div>
+
+        <div class="hero-stage">
+          <h1 class="mega" aria-label="Portfolio — Lula Coder">
+            <span class="mrow">Port</span>
+            <span class="mrow mrow-outline">Folio<span class="mdot">.</span></span>
+          </h1>
+          <figure class="portrait">
+            <div class="photo-frame">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <img src="assets/img-a7417668248e.png" alt="Black-and-white manga portrait of Lula Coder — a boy with messy black hair and a scarf, drawn in screentone" />
+              <span class="photo-caption">off duty, briefly.</span>
+            </div>
+          </figure>
+          <div class="hero-nameplate">
+            <span class="np-name">Lula Coder</span>
+            <span class="np-tag">Vol. 01 — 2026</span>
+            <span class="hand-note">← that's me, hi.</span>
+          </div>
+        </div>
+
+        <div class="hero-sub">
+          <p class="hero-tagline">
+            I build modern websites for <em>businesses &amp; creators</em>, and
+            Telegram bots for automation.
+          </p>
+          <div class="hero-cta">
+            <a class="ignition-btn" href="#work" data-shader-button="ignition" data-mode="dark" data-hue="0" data-saturation="1" data-brightness="1" aria-label="See the work">
+              <span class="ignition-inner">
+                <canvas class="ignition-gl" aria-hidden="true"></canvas>
+                <span class="ignition-label">See the work</span>
+              </span>
+            </a>
+            <a class="btn btn-ghost" href="#contact">Start a project</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <span class="scroll-cue">Scroll <span class="arrow">↓</span></span>
+        <span>Python · JavaScript · HTML · CSS</span>
+      </div>
+    </header>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>Websites</span><span class="sep">✦</span>
+        <span class="hollow">Telegram Bots</span><span class="sep">✦</span>
+        <span>Automation</span><span class="sep">✦</span>
+        <span class="hollow">Online Stores</span><span class="sep">✦</span>
+        <span>UI Design</span><span class="sep">✦</span>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about">
+      <div class="ghost" data-drift="70" aria-hidden="true">Profile</div>
+      <div class="section-head reveal" data-dir="left">
+        <span class="section-num">01</span>
+        <h2 class="section-title">About</h2>
+        <span class="rule-note">The developer</span>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <p class="about-lede reveal">
+            Websites that load fast and look expensive. Bots that quietly do
+            the boring work. <span class="dim">That is the whole pitch —</span>
+            everything else is <span class="acc">proof of work.</span>
+          </p>
+          <p class="about-body reveal" data-delay="1">
+            I'm <strong>Lula Coder</strong>, a web developer who builds sites for
+            businesses and creators — and automation on the side that turned into
+            a second specialty. My bots run real infrastructure: one AI assistant
+            manages a network of <strong>around 50 Telegram channels</strong> from a
+            single chat, and my channel network, <strong>ANIME SHIT</strong>, reaches
+            an audience of roughly <strong>1.5K subscribers</strong> on its main channel.
+          </p>
+          <p class="about-body reveal" data-delay="2">
+            The same standard applies to both halves of the work: clean code,
+            deliberate design, and nothing shipped until it holds up on a phone
+            screen as well as it does on a monitor.
+          </p>
+        </div>
+
+        <div class="reveal" data-delay="1">
+          <figure class="about-photo">
+            <div class="tilt">
+              <img src="assets/img-e888c78fa716.jpg" alt="On a city street — leather jacket over a plaid shirt, old stone buildings behind" />
+              <figcaption>out &amp; about, mostly</figcaption>
+            </div>
+          </figure>
+          <p class="stack-title">Core stack</p>
+          <ul class="stack-list">
+            <li>Python <small>bots · automation</small></li>
+            <li>JavaScript <small>interactive web</small></li>
+            <li>HTML <small>structure</small></li>
+            <li>CSS <small>design systems</small></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services">
+      <div class="ghost ghost-r" data-drift="-70" aria-hidden="true">Craft</div>
+      <div class="section-head reveal" data-dir="left">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Services</h2>
+        <span class="rule-note">What you can hire me for</span>
+      </div>
+
+      <div class="service-list">
+        <article class="service reveal" data-dir="left">
+          <span class="service-num">/01</span>
+          <h3>Business Websites</h3>
+          <p>A fast, credible home for your business — clear pages, your services up front, and contact details one tap away on any device.</p>
+          <span class="go">↗</span>
+        </article>
+        <article class="service reveal" data-dir="right">
+          <span class="service-num">/02</span>
+          <h3>Portfolio Sites</h3>
+          <p>A personal site that makes your work look as good as it is — built around your projects, not around a template.</p>
+          <span class="go">↗</span>
+        </article>
+        <article class="service reveal" data-dir="left">
+          <span class="service-num">/03</span>
+          <h3>Online Stores</h3>
+          <p>Product pages that sell: clean catalogues, clear pricing, and a checkout path with no friction in it.</p>
+          <span class="go">↗</span>
+        </article>
+        <article class="service reveal" data-dir="right">
+          <span class="service-num">/04</span>
+          <h3>Restaurant Sites</h3>
+          <p>Menus people can actually read on a phone, photos up front, and timings, location and ordering impossible to miss.</p>
+          <span class="go">↗</span>
+        </article>
+        <article class="service reveal" data-dir="left">
+          <span class="service-num">/05</span>
+          <h3>Telegram Bots &amp; Automation</h3>
+          <p>Custom bots that manage channels, caption and post content, answer people, and take repetitive work off your plate — running around the clock.</p>
+          <span class="go">↗</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ EXPLORE — arc carousel ============
+         Keep scrolling down; this panel pins and the five cards,
+         fanned along a circular arc, swing through the centre
+         one by one as the arc rotates with the scroll. -->
+    <section class="hscroll" id="explore" aria-label="Explore the work — scroll to swing the cards around the arc">
+      <div class="hscroll-sticky">
+        <div class="hscroll-head">
+          <div>
+            <p class="hscroll-kicker">Selected work — the tour</p>
+            <h2 class="hscroll-title">Explore<br /><span class="outline">Sideways</span></h2>
+          </div>
+          <span class="hscroll-hint">keep scrolling — they swing round the arc →</span>
+        </div>
+
+        <div class="hscroll-viewport">
+          <div class="hscroll-track" id="hscrollTrack">
+            <article class="hcard">
+              <div class="hcard-photo"><img src="assets/img-826aded16147.jpg" alt="Hands holding a phone with a chat conversation open" /></div>
+              <div class="hcard-body">
+                <div class="hcard-top"><span>AI Bot · Flagship</span><span class="idx">01 / 05</span></div>
+                <h3>Robin</h3>
+                <p>One AI assistant running a ~50-channel Telegram network from a single chat — posting, captions, thumbnails and web search.</p>
+                <a class="hcard-link" href="https://github.com/lula-coder02/robin-bot" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+
+            <article class="hcard">
+              <div class="hcard-photo"><img src="assets/img-fffa8c9625cb.jpg" alt="A video editing timeline spread across a monitor in a dark room" /></div>
+              <div class="hcard-body">
+                <div class="hcard-top"><span>Telegram Bot</span><span class="idx">02 / 05</span></div>
+                <h3>Auto Caption Bot</h3>
+                <p>Rewrites episode captions into one branded format automatically — series, season, episode, quality, language, cover art attached.</p>
+              </div>
+            </article>
+
+            <article class="hcard">
+              <div class="hcard-photo"><img src="assets/img-94553d6b9df3.jpg" alt="Over-the-shoulder view of a phone showing a dark chat screen" /></div>
+              <div class="hcard-body">
+                <div class="hcard-top"><span>WhatsApp Bot</span><span class="idx">03 / 05</span></div>
+                <h3>WhatsApp Bot</h3>
+                <p>A Hinglish AI assistant on WhatsApp — auto-replies, group management, stickers, voice-note transcription and scheduled repeats.</p>
+              </div>
+            </article>
+
+            <article class="hcard">
+              <div class="hcard-photo"><img src="assets/img-135899bbebed.jpg" alt="A city skyline at dusk — lit towers over a river" /></div>
+              <div class="hcard-body">
+                <div class="hcard-top"><span>Website</span><span class="idx">04 / 05</span></div>
+                <h3>FlowBitWeb</h3>
+                <p>A complete website product — homepage, login and signup flows, and user account pages, front end and server together.</p>
+              </div>
+            </article>
+
+            <article class="hcard">
+              <div class="hcard-photo"><img src="assets/img-a8be0e7e46c9.jpg" alt="Shelves packed with anime figures" /></div>
+              <div class="hcard-body">
+                <div class="hcard-top"><span>Network</span><span class="idx">05 / 05</span></div>
+                <h3>ANIME SHIT</h3>
+                <p>Around 50 Telegram channels for anime releases, movies and schedules — the live testing ground every tool here was built for.</p>
+                <a class="hcard-link" href="https://t.me/Anime_Shit_main" target="_blank" rel="noopener">Channel <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="hscroll-progress" aria-hidden="true"><span id="hscrollBar"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="work">
+      <div class="ghost" data-drift="70" aria-hidden="true">Selected</div>
+      <div class="section-head reveal" data-dir="left">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Selected Work</h2>
+        <span class="rule-note">Built &amp; running</span>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project wide reveal" data-tilt>
+          <div class="project-photo"><img data-plx-img src="assets/img-826aded16147.jpg" alt="Hands holding a phone with a chat conversation open" /></div>
+          <div class="project-top">
+            <span class="project-idx">P—01</span>
+            <span class="project-kind">AI Bot · Flagship</span>
+          </div>
+          <h3>Robin</h3>
+          <p>An AI Telegram bot that manages my ~50-channel ANIME SHIT network from one private chat — scheduling and posting daily content, renaming and captioning files, generating thumbnails, searching the web and creating images, all through plain conversation. Open source, with a multi-provider AI fallback chain.</p>
+          <div class="project-meta">
+            <div class="project-tags"><span>Python</span><span>aiogram</span><span>LLM tools</span><span>SQLite</span></div>
+            <a class="project-link" href="https://github.com/lula-coder02/robin-bot" target="_blank" rel="noopener">Source <span class="arr">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal" data-tilt>
+          <div class="project-photo"><img data-plx-img src="assets/img-fffa8c9625cb.jpg" alt="A video editing timeline spread across a monitor in a dark room" /></div>
+          <div class="project-top">
+            <span class="project-idx">P—02</span>
+            <span class="project-kind">Telegram Bot</span>
+          </div>
+          <h3>Auto Caption Bot</h3>
+          <p>Watches configured channels and automatically rewrites episode captions into a consistent branded format — series, season, episode, quality, language — and attaches the channel's cover art to native videos.</p>
+          <div class="project-meta">
+            <div class="project-tags"><span>Python</span><span>Automation</span></div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-delay="1" data-tilt>
+          <div class="project-photo"><img data-plx-img src="assets/img-94553d6b9df3.jpg" alt="Over-the-shoulder view of a phone showing a dark chat screen" /></div>
+          <div class="project-top">
+            <span class="project-idx">P—03</span>
+            <span class="project-kind">WhatsApp Bot</span>
+          </div>
+          <h3>WhatsApp Bot</h3>
+          <p>An AI assistant on WhatsApp with a Hinglish personality: auto-replies when the owner is busy, manages groups, makes stickers, transcribes voice notes, fetches photos and files, and runs scheduled repeat messages.</p>
+          <div class="project-meta">
+            <div class="project-tags"><span>JavaScript</span><span>Node.js</span><span>Baileys</span></div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-tilt>
+          <div class="project-photo"><img data-plx-img src="assets/img-135899bbebed.jpg" alt="A city skyline at dusk — lit towers over a river" /></div>
+          <div class="project-top">
+            <span class="project-idx">P—04</span>
+            <span class="project-kind">Website</span>
+          </div>
+          <h3>FlowBitWeb</h3>
+          <p>A complete website build with a homepage, login and signup flows, and user account pages — front end and server working together as one product.</p>
+          <div class="project-meta">
+            <div class="project-tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-delay="1" data-tilt>
+          <div class="project-photo"><img data-plx-img src="assets/img-a8be0e7e46c9.jpg" alt="Shelves packed with anime figures" /></div>
+          <div class="project-top">
+            <span class="project-idx">P—05</span>
+            <span class="project-kind">Network</span>
+          </div>
+          <h3>ANIME SHIT</h3>
+          <p>The Telegram network behind the bots: around 50 channels for anime releases, movies and schedules. The main channel, @Anime_Shit_main, sits at roughly 1.5K subscribers — and it's the live testing ground every tool above was built for.</p>
+          <div class="project-meta">
+            <div class="project-tags"><span>Telegram</span><span>~50 channels</span></div>
+            <a class="project-link" href="https://t.me/Anime_Shit_main" target="_blank" rel="noopener">Channel <span class="arr">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <div class="contact-inner">
+        <p class="contact-kicker reveal">04 — Contact</p>
+        <h2 class="reveal" data-delay="1">Got a<br /><span class="outline">Project?</span></h2>
+        <p class="contact-sub reveal" data-delay="2">
+          <strong>Let's build it together.</strong> A website for your business,
+          a store, a portfolio — or a bot that does the work while you sleep.
+          Message me on any of these; Telegram is fastest.
+        </p>
+
+        <div class="contact-cta reveal" data-delay="2">
+          <a class="ignition-btn" href="https://t.me/dr_nginx" target="_blank" rel="noopener" data-shader-button="ignition" data-mode="dark" data-hue="0" data-saturation="1" data-brightness="1" aria-label="Start a project — message on Telegram">
+            <span class="ignition-inner">
+              <canvas class="ignition-gl" aria-hidden="true"></canvas>
+              <span class="ignition-label">Start a project</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="contact-links">
+          <a class="contact-link reveal" href="https://t.me/dr_nginx" target="_blank" rel="noopener">
+            <span class="cl-label">Telegram <span class="arr">↗</span></span>
+            <span class="cl-value">@dr_nginx</span>
+          </a>
+          <a class="contact-link reveal" data-delay="1" href="https://github.com/lula-coder02" target="_blank" rel="noopener">
+            <span class="cl-label">GitHub <span class="arr">↗</span></span>
+            <span class="cl-value">lula-coder02</span>
+          </a>
+          <a class="contact-link reveal" data-delay="2" href="https://www.instagram.com/theysay_alrin" target="_blank" rel="noopener">
+            <span class="cl-label">Instagram <span class="arr">↗</span></span>
+            <span class="cl-value">@theysay_alrin</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Lula Coder</span>
+      <span>Websites · Bots · Automation</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- opening: reel 3's drop sequence ----------
+           0.0 black + glow + one tiny dot · 0.8 ball drops & settles ·
+           2.4 stick drops, tilted "!" complete · 3.2 "LU" tumbles in ·
+           4.0 the rest land around the "!" · 4.8 "!" straightens, dot
+           vanishes · 5.5 it merges away, clean name holds · 7.5 the
+           name scrambles into PORTFOLIO · 9.5 the role line lands ·
+           10.6 the page fades in. Click/tap skips. */
+        var boot = document.getElementById("boot");
+        if (reduced) {
+          document.body.classList.add("no-boot", "lit");
+        } else {
+          var bootTimers = [];
+          var bootEnded = false;
+          function at(ms, fn) { bootTimers.push(window.setTimeout(fn, ms)); }
+          function endBoot() {
+            if (bootEnded) return;
+            bootEnded = true;
+            bootTimers.forEach(function (t) { window.clearTimeout(t); });
+            document.body.classList.add("lit");
+            boot.classList.add("done");
+            window.setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 900);
+          }
+          /* start with the "!" slot dead centre: shift the (invisible)
+             name line sideways by the bang's offset from screen centre,
+             then glide it back to centre as the letters land */
+          var nameEl = document.getElementById("bootName");
+          var bangEl = document.getElementById("bootBang");
+          if (nameEl && bangEl) {
+            nameEl.style.transition = "none";
+            var br = bangEl.getBoundingClientRect();
+            var dx = window.innerWidth / 2 - (br.left + br.width / 2);
+            nameEl.style.transform = "translateX(" + dx.toFixed(1) + "px)";
+            void nameEl.offsetWidth;
+            nameEl.style.transition = "";
+          }
+          at(3200, function () { if (nameEl) nameEl.style.transform = "translateX(0px)"; });
+          at(4800, function () { boot.classList.add("p-straight"); });
+          at(5500, function () { boot.classList.add("p-merge"); });
+          var wordEl = document.getElementById("bootWord");
+          function setWord(t) {
+            if (!wordEl) return;
+            wordEl.textContent = t;
+            wordEl.classList.remove("tumble");
+            void wordEl.offsetWidth;
+            wordEl.classList.add("tumble");
+          }
+          at(7500, function () { boot.classList.add("p-scramble"); setWord("PORTCODER"); });
+          at(7880, function () { setWord("PORTFODER"); });
+          at(8260, function () { setWord("PORTFOLIO"); });
+          at(9500, function () { boot.classList.add("p-role"); });
+          at(10600, endBoot);
+          /* safety: never trap the page behind the intro */
+          at(14000, endBoot);
+          boot.addEventListener("click", endBoot);
+        }
+
+        /* ---------- rotating role pill ---------- */
+        var roles = ["Web Developer", "Bot Developer", "UI Designer"];
+        var roleEl = document.getElementById("roleText");
+        var ri = 0;
+        if (!reduced) {
+          window.setInterval(function () {
+            ri = (ri + 1) % roles.length;
+            roleEl.classList.remove("swap");
+            void roleEl.offsetWidth;
+            roleEl.textContent = roles[ri];
+            roleEl.classList.add("swap");
+          }, 2600);
+        }
+
+        /* ---------- marquee: duplicate track for a seamless loop ---------- */
+        var track = document.getElementById("marqueeTrack");
+        track.innerHTML += track.innerHTML;
+
+        /* ---------- scroll reveals ----------
+           IntersectionObserver drives them; a scroll listener covers
+           environments where IO callbacks don't fire (full-page captures,
+           print, embedded webviews), and a final safety pass guarantees
+           nothing can stay hidden. */
+        var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+        function revealCheck() {
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          revealEls = revealEls.filter(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top < vh * 0.92 && r.bottom > 0) { el.classList.add("in"); return false; }
+            return true;
+          });
+        }
+        if (!reduced) {
+          if ("IntersectionObserver" in window) {
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+              });
+            }, { threshold: 0.1, rootMargin: "0px 0px 12% 0px" });
+            revealEls.forEach(function (el) { io.observe(el); });
+          }
+          var revealTick = false;
+          window.addEventListener("scroll", function () {
+            if (revealTick) return;
+            revealTick = true;
+            requestAnimationFrame(function () { revealCheck(); revealTick = false; });
+          }, { passive: true });
+          revealCheck();
+          window.setTimeout(revealCheck, 1600);
+          window.setTimeout(function () {
+            revealEls.forEach(function (el) { el.classList.add("in"); });
+          }, 5000);
+        } else {
+          revealEls.forEach(function (el) { el.classList.add("in"); });
+        }
+
+        /* ---------- 3D tilt on project cards ---------- */
+        var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        if (fine && !reduced) {
+          document.querySelectorAll("[data-tilt]").forEach(function (card) {
+            var raf = null;
+            card.addEventListener("mousemove", function (ev) {
+              var r = card.getBoundingClientRect();
+              var px = (ev.clientX - r.left) / r.width;
+              var py = (ev.clientY - r.top) / r.height;
+              card.style.setProperty("--mx", px * 100 + "%");
+              card.style.setProperty("--my", py * 100 + "%");
+              if (raf) return;
+              raf = requestAnimationFrame(function () {
+                card.style.transform =
+                  "rotateY(" + ((px - 0.5) * 7).toFixed(2) + "deg)" +
+                  " rotateX(" + ((0.5 - py) * 7).toFixed(2) + "deg)" +
+                  " translateY(-3px)";
+                raf = null;
+              });
+            });
+            card.addEventListener("mouseleave", function () {
+              card.style.transition = "transform 0.6s cubic-bezier(0.22,1,0.36,1)";
+              card.style.transform = "rotateY(0deg) rotateX(0deg)";
+              window.setTimeout(function () { card.style.transition = ""; }, 620);
+            });
+          });
+        }
+
+        /* ---------- scroll-driven motion, reel 2 style: a progress
+           bar, giant ghost type drifting sideways through each section,
+           photos parallaxing inside their cards, the hero dot field
+           sliding as the hero scrolls away ---------- */
+        if (!reduced) {
+          var progressEl = document.getElementById("progress");
+          var driftEls = Array.prototype.slice.call(document.querySelectorAll("[data-drift]"));
+          var plxImgs = Array.prototype.slice.call(document.querySelectorAll("[data-plx-img]"));
+          var glowEl = document.querySelector(".contact-glow");
+          var hsec = document.getElementById("explore");
+          var htrack = document.getElementById("hscrollTrack");
+          var hbar = document.getElementById("hscrollBar");
+          var hcards = htrack ? Array.prototype.slice.call(htrack.querySelectorAll(".hcard")) : [];
+          /* arc carousel: card i sits at angular offset (i - centre)
+             along a wide ellipse. centre travels 0 → n-1 with the
+             pinned section's scroll progress, so each card swings
+             through the middle in turn — largest, upright and fully
+             readable at centre; rotated, lower, smaller and dimmer
+             as it rides out along the arc. */
+          function layoutArc(hp) {
+            var n = hcards.length;
+            if (!n) return;
+            var vw = window.innerWidth || 1024;
+            var mobile = vw < 760;
+            var cardW = hcards[0].offsetWidth || 380;
+            var stepA = mobile ? 0.5 : 0.44;         /* radians between neighbours */
+            var R = (cardW * (mobile ? 0.82 : 0.8)) / Math.sin(stepA);
+            var Ry = R * (mobile ? 0.34 : 0.38);     /* gentler vertical drop */
+            var centre = hp * (n - 1);
+            for (var i = 0; i < n; i++) {
+              var off = i - centre;
+              var a = off * stepA;
+              var ao = Math.abs(off);
+              var x = Math.sin(a) * R;
+              var y = (1 - Math.cos(a)) * Ry;
+              var rot = a * 57.2958 * 0.75;
+              var sc = Math.max(0.72, 1 - ao * 0.11);
+              var op = ao <= 2.05 ? 1 : Math.max(0, 1 - (ao - 2.05) * 1.6);
+              var card = hcards[i];
+              card.style.transform =
+                "translate(-50%,-50%) translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)" +
+                " rotate(" + rot.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
+              card.style.opacity = op.toFixed(3);
+              card.style.zIndex = String(100 - Math.round(ao * 10));
+              card.style.pointerEvents = ao < 0.6 ? "auto" : "none";
+              card.style.filter = "brightness(" + Math.max(0.78, 1 - ao * 0.09).toFixed(3) + ")";
+            }
+          }
+          var dotsEl = document.querySelector(".hero-dots");
+          var fxTick = false;
+          function scrollFx() {
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            var y = window.scrollY || 0;
+            if (progressEl) {
+              var max = document.documentElement.scrollHeight - vh;
+              progressEl.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0).toFixed(2) + "%";
+            }
+            if (dotsEl && y < vh) {
+              dotsEl.style.backgroundPosition = "0 " + (y * 0.3).toFixed(1) + "px";
+            }
+            driftEls.forEach(function (el) {
+              var r = el.parentElement.getBoundingClientRect();
+              if (r.bottom < -100 || r.top > vh + 100) return;
+              var p = (r.top + r.height / 2 - vh / 2) / vh;
+              var speed = parseFloat(el.getAttribute("data-drift")) || 60;
+              el.style.transform = "translateX(" + (p * speed).toFixed(1) + "px)";
+            });
+            plxImgs.forEach(function (img) {
+              var r = img.parentElement.getBoundingClientRect();
+              if (r.bottom < -60 || r.top > vh + 60) return;
+              var p = (r.top + r.height / 2 - vh / 2) / vh;
+              img.style.transform = "translateY(" + (p * -16).toFixed(1) + "px)";
+            });
+            if (glowEl) {
+              var gr = glowEl.getBoundingClientRect();
+              if (gr.bottom > -200 && gr.top < vh + 200) {
+                glowEl.style.transform = "translateY(" + (y * -0.021).toFixed(1) + "px)";
+              }
+            }
+            /* arc explore: vertical scroll progress through the
+               pinned panel rotates the arc and fills the gold bar */
+            if (hsec && htrack) {
+              var hr = hsec.getBoundingClientRect();
+              var hTotal = hsec.offsetHeight - vh;
+              var hp = hTotal > 0 ? Math.min(1, Math.max(0, -hr.top / hTotal)) : 0;
+              layoutArc(hp);
+              if (hbar) hbar.style.transform = "scaleX(" + hp.toFixed(3) + ")";
+            }
+            fxTick = false;
+          }
+          window.addEventListener("scroll", function () {
+            if (fxTick) return;
+            fxTick = true;
+            requestAnimationFrame(scrollFx);
+          }, { passive: true });
+          window.addEventListener("resize", function () {
+            if (fxTick) return;
+            fxTick = true;
+            requestAnimationFrame(scrollFx);
+          }, { passive: true });
+          scrollFx();
+        }
+
+        /* ---------- hero depth: portrait and giant type drift apart
+           with the pointer — flat layers, no WebGL ---------- */
+        var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        if (finePointer && !reduced) {
+          var mega = document.querySelector(".mega");
+          var portrait = document.querySelector(".portrait");
+          if (mega && portrait) {
+            var hx = 0, hy = 0, htx = 0, hty = 0, hRaf = null;
+            var heroLoop = function () {
+              hx += (htx - hx) * 0.06;
+              hy += (hty - hy) * 0.06;
+              portrait.style.transform = "translate3d(" + (hx * -14).toFixed(1) + "px," + (hy * -9).toFixed(1) + "px,0)";
+              mega.style.transform = "translate3d(" + (hx * 7).toFixed(1) + "px," + (hy * 5).toFixed(1) + "px,0)";
+              if (Math.abs(htx - hx) > 0.001 || Math.abs(hty - hy) > 0.001) {
+                hRaf = requestAnimationFrame(heroLoop);
+              } else { hRaf = null; }
+            };
+            window.addEventListener("mousemove", function (ev) {
+              htx = (ev.clientX / window.innerWidth - 0.5) * 2;
+              hty = (ev.clientY / window.innerHeight - 0.5) * 2;
+              if (!hRaf) hRaf = requestAnimationFrame(heroLoop);
+            }, { passive: true });
+          }
+        }
+
+      })();
+    </script>
+
+    <!-- Ignition shader buttons: the portal WebGL from the user's pasted
+         ignition-terminal.html, ported to vanilla JS for every
+         .ignition-btn on the page (hero + contact). Config as pasted:
+         dark mode, hue 0, saturation 1, brightness 1 (no filter).
+         Hover/focus primes the core (u_warp), click flashes (u_flash).
+         prefers-reduced-motion draws one static frame; no WebGL keeps
+         the static dark button underneath. Loops pause off-screen. -->
+    <script>
+      (function () {
+        "use strict";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+        var FS = [
+          'precision highp float;',
+          'uniform vec2 u_res;',
+          'uniform float u_time;',
+          'uniform float u_warp;',
+          'uniform float u_flash;',
+          'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}',
+          'float noise(vec2 p){',
+          '  vec2 i=floor(p), f=fract(p);',
+          '  vec2 u=f*f*(3.0-2.0*f);',
+          '  return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),',
+          '             mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);',
+          '}',
+          'float fbm(vec2 p){',
+          '  float v=0.0; float a=0.5;',
+          '  for(int i=0;i<4;i++){ v+=a*noise(p); p=p*2.07+vec2(13.1,5.7); a*=0.5; }',
+          '  return v;',
+          '}',
+          'void main(){',
+          '  vec2 sc = gl_FragCoord.xy / u_res;',
+          '  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;',
+          '  float r = length(uv);',
+          '  float rr = max(r, 0.08);',
+          '  float a = atan(uv.y, uv.x);',
+          '  float t = u_time;',
+          '  vec3 col = vec3(0.012, 0.011, 0.014);',
+          '  float hz = fbm(uv * 2.6 + vec2(t * 0.35, 1.7));',
+          '  col += vec3(0.13, 0.06, 0.032) * hz * (0.7 + 0.6 * u_warp);',
+          '  for (int i = 0; i < 3; i++) {',
+          '    float fi = float(i);',
+          '    float ringN = 26.0 + fi * 9.0;',
+          '    vec2 sp = vec2((a / 6.28318 + 0.5) * ringN,',
+          '                   (0.3 + fi * 0.22) / rr + t * (2.0 + fi * 1.2));',
+          '    vec2 cell = floor(sp);',
+          '    vec2 f = fract(sp);',
+          '    float h = hash(cell + fi * 17.31);',
+          '    float on = step(0.68, h);',
+          '    vec2 c = vec2(0.2 + 0.6 * hash(cell + 4.7), 0.5);',
+          '    vec2 dlt = f - c;',
+          '    float sy = mix(130.0, 8.0, u_warp);',
+          '    float star = on * exp(-(dlt.x * dlt.x * 150.0 + dlt.y * dlt.y * sy));',
+          '    float tw = 0.7 + 0.3 * sin(h * 81.0 + t * 9.0);',
+          '    tw = mix(tw, 1.0, u_warp);',
+          '    vec3 sCol = mix(vec3(1.0, 0.94, 0.85), vec3(1.0, 0.6, 0.33), step(0.9, h));',
+          '    float fade = smoothstep(0.02, 0.25, r);',
+          '    col += sCol * star * tw * fade * (1.1 + 0.7 * u_warp);',
+          '  }',
+          '  col += vec3(1.0, 0.8, 0.58) * u_warp * 0.32 * exp(-r * 4.0);',
+          '  vec2 e = sc * (1.0 - sc);',
+          '  col *= 0.3 + 0.7 * pow(e.x * e.y * 16.0, 0.3);',
+          '  col = mix(col, vec3(1.0, 0.97, 0.92), clamp(u_flash, 0.0, 1.0));',
+          '  gl_FragColor = vec4(col, 1.0);',
+          '}'
+        ].join('\n');
+
+        function initButton(btn) {
+          var canvas = btn.querySelector(".ignition-gl");
+          if (!canvas) return;
+          var gl = null;
+          try { gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl"); } catch (e) { gl = null; }
+          if (!gl) { btn.classList.add("ignition-static"); return; }
+
+          function compile(type, src) {
+            var s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            return s;
+          }
+          var prog = gl.createProgram();
+          gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+          gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+          gl.linkProgram(prog);
+          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { btn.classList.add("ignition-static"); return; }
+          gl.useProgram(prog);
+
+          var buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+          var locP = gl.getAttribLocation(prog, "p");
+          gl.enableVertexAttribArray(locP);
+          gl.vertexAttribPointer(locP, 2, gl.FLOAT, false, 0, 0);
+
+          var uRes = gl.getUniformLocation(prog, "u_res");
+          var uTime = gl.getUniformLocation(prog, "u_time");
+          var uWarp = gl.getUniformLocation(prog, "u_warp");
+          var uFlash = gl.getUniformLocation(prog, "u_flash");
+
+          function resize() {
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+            var h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+            if (canvas.width !== w || canvas.height !== h) {
+              canvas.width = w; canvas.height = h;
+              gl.viewport(0, 0, w, h);
+            }
+          }
+
+          var warp = 0, warpTarget = 0, flash = 0, z = 0;
+          var last = performance.now();
+          var visible = true, rafId = null;
+
+          btn.addEventListener("mouseenter", function () { warpTarget = 1; });
+          btn.addEventListener("mouseleave", function () { warpTarget = 0; });
+          btn.addEventListener("focus", function () { warpTarget = 1; });
+          btn.addEventListener("blur", function () { warpTarget = 0; });
+          btn.addEventListener("click", function () { flash = 1; warp = 0; z = 0; });
+
+          function draw(timeVal) {
+            resize();
+            gl.uniform2f(uRes, canvas.width, canvas.height);
+            gl.uniform1f(uTime, timeVal);
+            gl.uniform1f(uWarp, warp);
+            gl.uniform1f(uFlash, flash);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+          }
+
+          if (reduced) {
+            /* one static frame, exactly as the source does (t = 4.0) */
+            draw(4.0);
+            window.addEventListener("resize", function () { draw(4.0); });
+            return;
+          }
+
+          function frame(now) {
+            rafId = null;
+            if (!visible) return;
+            var dt = Math.min(0.05, (now - last) / 1000);
+            last = now;
+            warp += (warpTarget - warp) * Math.min(1, dt * 2.6);
+            flash *= Math.exp(-4.5 * dt);
+            z += dt * (0.05 + warp * 1.35);
+            draw(z);
+            rafId = requestAnimationFrame(frame);
+          }
+          function start() {
+            if (rafId !== null || !visible) return;
+            last = performance.now();
+            rafId = requestAnimationFrame(frame);
+          }
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+              visible = entries[0].isIntersecting;
+              if (visible) start();
+              else if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+            }, { threshold: 0.05 }).observe(btn);
+          }
+          window.addEventListener("resize", resize);
+          start();
+        }
+
+        document.querySelectorAll(".ignition-btn").forEach(initButton);
+      })();
+    </script>
+  </body>
+</html>

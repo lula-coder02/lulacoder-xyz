@@ -1,0 +1,36 @@
+# Lula Coder
+
+> Lula Coder is a web developer who builds modern websites for businesses and creators, and Telegram bots for automation. Skills: Python, JavaScript, HTML, CSS.
+
+## About
+
+- Web Developer based in India, working with clients online
+- Builds business websites, portfolios, online stores and restaurant websites
+- Also builds Telegram automation bots (channel management, captions, file work)
+- Runs the ANIME SHIT Telegram network (main channel @Anime_Shit_main)
+
+## Services
+
+- Business websites: fast, modern, mobile-first sites for businesses and creators
+- Portfolio websites: personal portfolios with custom animations and effects
+- Online stores and restaurant websites
+- Telegram bots: AI chatbots, channel-management and automation bots
+
+## Projects
+
+- [Robin — Telegram channel-management bot](https://github.com/lula-coder02/robin-bot): an AI-driven Telegram bot (Nico Robin persona) that manages channels, handles files up to ~2 GB, generates thumbnails, and answers with web and image tools
+- Auto Caption Bot: a Telegram bot that automatically writes formatted captions for anime channel posts
+- WhatsApp Bot: a Robin-style AI auto-reply and group-management bot on WhatsApp
+- FlowBitWeb: a business website with login, signup and account pages
+- ANIME SHIT network: a network of Hindi anime Telegram channels; main channel https://t.me/Anime_Shit_main
+
+## Contact
+
+- Telegram: [@dr_nginx](https://t.me/dr_nginx) — fastest way to start a project
+- GitHub: [lula-coder02](https://github.com/lula-coder02)
+- Instagram: [@theysay_alrin](https://www.instagram.com/theysay_alrin)
+
+## Links
+
+- Portfolio: https://lulacoder.xyz/
+- GitHub profile: https://github.com/lula-coder02
