@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#ece5cf" />
+    <meta name="theme-color" content="#F7F7F5" />
     <title>Lula Coder — Web Developer | Websites &amp; Telegram Bots</title>
     <meta name="description" content="Lula Coder is a web developer who builds modern websites for businesses &amp; creators, and Telegram bots for automation. Python • JavaScript • HTML • CSS." />
     <meta name="keywords" content="Lula Coder, web developer, website developer, Telegram bot developer, Python, JavaScript, HTML, CSS, business websites, portfolio websites, online stores, restaurant websites, automation bots" />
@@ -75,1282 +75,765 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Archivo+Black&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 
     <style>
       :root {
-        --bg: #ece5cf;
-        --bg-raise: #ded3b3;
-        --bg-card: #f5f0de;
-        --ink: #1d3325;
-        --ink-dim: #4b5a48;
-        --ink-faint: #7f8b74;
-        --line: rgba(29, 51, 37, 0.18);
-        --line-strong: rgba(29, 51, 37, 0.4);
-        --accent: #a87c14;
-        --accent-ink: #f4f2df;
-        --radius: 14px;
+        --bg: #F7F7F5;
+        --ink: #0A0A0B;
+        --ink-dim: #55585E;
+        --ink-faint: #767A81;
+        --line: rgba(10, 10, 11, 0.14);
+        --red: #E10600;
+        --violet: rgb(67, 69, 174);
+        --blue: rgb(5, 99, 145);
+        --glass: linear-gradient(180deg, #2b323c 0%, #171c23 55%, #10141a 100%);
+        --glass-rim: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(0,0,0,0.55), 0 18px 40px rgba(10,12,16,0.28);
         --pad: clamp(20px, 5vw, 72px);
         --font: "Archivo", system-ui, sans-serif;
         --serif: "Instrument Serif", Georgia, serif;
         --display: "Archivo Black", "Archivo", sans-serif;
-        --hand: "Caveat", cursive;
         --mono: "IBM Plex Mono", ui-monospace, monospace;
+        --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       }
-
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
-      section[id] { scroll-margin-top: 84px; }
+      section[id] { scroll-margin-top: 96px; }
       html, body { background: var(--bg); }
       body {
-        margin: 0;
-        color: var(--ink);
-        font-family: var(--font);
-        font-size: 17px;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
-        overflow-x: clip; /* clip (not hidden) keeps position: sticky working for the horizontal explore panel */
+        margin: 0; color: var(--ink); font-family: var(--font);
+        font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
       }
-      ::selection { background: var(--accent); color: var(--accent-ink); }
-      ::-webkit-scrollbar { width: 10px; }
-      ::-webkit-scrollbar-track { background: var(--bg); }
-      ::-webkit-scrollbar-thumb { background: #a9b294; border-radius: 6px; border: 2px solid var(--bg); }
+      ::selection { background: var(--ink); color: #fff; }
       a { color: inherit; }
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+      img { max-width: 100%; display: block; }
 
-      /* ---------- grain ---------- */
-      .grain {
-        position: fixed; inset: -50%;
-        width: 200%; height: 200%;
-        pointer-events: none;
-        z-index: 60;
-        opacity: 0.05;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        animation: grain-shift 9s steps(6) infinite;
-      }
-      @keyframes grain-shift {
-        0%,100% { transform: translate(0,0); }
-        20% { transform: translate(-2%,1%); }
-        40% { transform: translate(1%,-2%); }
-        60% { transform: translate(-1%,2%); }
-        80% { transform: translate(2%,-1%); }
-      }
-
-      /* ---------- opening: reel 3's drop sequence, the animation only,
-         full-screen on black — a ball drops and settles, a stick drops
-         in above-left of it (together a tilted "!"), letters tumble in
-         around it, the "!" straightens and merges away leaving the
-         clean name, the name scrambles into PORTFOLIO, and a small
-         role line lands underneath. Click/tap skips it. ---------- */
+      /* ---------- boot intro: max 1s, tap/scroll skip ---------- */
       .boot {
-        position: fixed; inset: 0;
-        z-index: 100;
-        background: #050607;
-        color: #ffffff;
-        display: flex; align-items: center; justify-content: center;
-        overflow: hidden;
-        cursor: pointer;
-        transition: opacity 0.8s ease, visibility 0.8s;
+        position: fixed; inset: 0; z-index: 100; background: #050607; color: #fff;
+        display: flex; align-items: center; justify-content: center; cursor: pointer;
+        transition: opacity 0.35s ease, visibility 0.35s;
       }
-      /* faint soft grey spotlight sitting in the centre of the black */
-      .boot-glow {
-        position: absolute; left: 50%; top: 50%;
-        width: 74vmin; height: 74vmin;
-        transform: translate(-50%, -50%);
-        background: radial-gradient(circle, rgba(198,210,222,0.20), rgba(198,210,222,0.05) 52%, rgba(0,0,0,0) 72%);
-        pointer-events: none;
-        animation: boot-breathe 3.8s ease-in-out infinite;
-      }
-      @keyframes boot-breathe {
-        0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.9; }
-        50% { transform: translate(-50%,-50%) scale(1.07); opacity: 1; }
-      }
-      /* warm gold halo pooled low + a faint dot field drifting down */
-      .boot-halo {
-        position: absolute; left: 50%; top: 56%;
-        width: 112vmin; height: 112vmin;
-        transform: translate(-50%, -50%);
-        background: radial-gradient(circle, rgba(168,124,20,0.14), rgba(168,124,20,0.03) 55%, rgba(0,0,0,0) 72%);
-        pointer-events: none;
-      }
-      .boot-dots {
-        position: absolute; inset: -60px;
-        background-image: radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1.6px);
-        background-size: 26px 26px;
-        -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, black 0%, transparent 70%);
-        mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, black 0%, transparent 70%);
-        opacity: 0.5;
-        animation: boot-dots-drift 6s linear infinite;
-        pointer-events: none;
-      }
-      @keyframes boot-dots-drift {
-        from { transform: translateY(0); }
-        to { transform: translateY(26px); }
-      }
-      .boot::after {
-        content: ""; position: absolute; inset: 0;
-        box-shadow: inset 0 0 22vmin rgba(0,0,0,0.85);
-        pointer-events: none;
-      }
-      /* the one tiny white dot near the right edge, gone once things fall */
-      .boot-dot {
-        position: absolute; right: 9%; top: 46%;
-        width: 5px; height: 5px; border-radius: 50%;
-        background: #ffffff; opacity: 0.85;
-        animation: boot-dot 2.2s ease forwards;
-      }
-      @keyframes boot-dot { to { opacity: 0; } }
-      .boot-stage {
-        position: relative;
-        display: flex; flex-direction: column; align-items: center;
-        padding: 0 16px;
-      }
+      .boot.done { opacity: 0; visibility: hidden; pointer-events: none; }
       .boot-name {
-        display: flex; align-items: flex-start; justify-content: center;
-        font-family: var(--display); font-weight: 400;
-        text-transform: uppercase; line-height: 1;
-        font-size: clamp(42px, 9vw, 118px);
-        letter-spacing: 0.01em;
-        filter: drop-shadow(0 0 26px rgba(190,205,220,0.30));
-        transition: transform 1s cubic-bezier(0.22,1,0.36,1);
+        font-family: var(--display); text-transform: uppercase; line-height: 1;
+        font-size: clamp(34px, 8vw, 96px); letter-spacing: 0.01em; text-align: center;
+        animation: boot-in 0.55s var(--spring) both;
+      }
+      .boot-name .rdot { color: var(--red); }
+      .boot-role {
+        margin-top: 14px; text-align: center; font-size: 12px; letter-spacing: 0.32em;
+        text-transform: uppercase; color: rgba(255,255,255,0.6);
+        animation: boot-in 0.55s 0.12s var(--spring) both;
+      }
+      @keyframes boot-in { from { opacity: 0; transform: translateY(26px) scale(0.97); } to { opacity: 1; transform: none; } }
+      body.no-boot .boot { display: none; }
+
+      /* ---------- floating smoked-glass nav ---------- */
+      .site-nav {
+        position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+        z-index: 90; display: flex; align-items: center; gap: clamp(10px, 2.5vw, 30px);
+        padding: 8px 10px 8px 22px; border-radius: 999px;
+        background: var(--glass); color: #fff;
+        box-shadow: var(--glass-rim);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        max-width: calc(100vw - 24px);
+        transition: padding 0.45s var(--spring);
+      }
+      .site-nav.shrunk { padding-top: 5px; padding-bottom: 5px; }
+      .wordmark { font-family: var(--display); font-size: 17px; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; }
+      .wordmark span { color: var(--red); }
+      .nav-links { display: flex; gap: 2px; }
+      .nav-links a {
+        text-decoration: none; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.85);
+        padding: 9px 13px; border-radius: 999px; overflow: hidden; display: block;
+      }
+      .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.10); }
+      /* Text Roll */
+      .roll { display: block; overflow: hidden; height: 1.35em; line-height: 1.35em; }
+      .roll > span { display: block; transition: transform 0.4s ease-in-out; }
+      .nav-links a:hover .roll > span, .nav-links a:focus-visible .roll > span { transform: translateY(-1.35em); }
+      .nav-status {
+        display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500;
+        color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.10);
+        padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+      }
+      .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #E10600; box-shadow: 0 0 8px rgba(225,6,0,0.75); }
+      @media (max-width: 760px) {
+        .nav-links a:nth-child(3) { display: none; }
+        .nav-links a { padding: 9px 9px; font-size: 13.5px; }
+        .nav-status .st-text { display: none; }
+        .nav-status { padding: 10px 12px; }
+        .site-nav { padding-left: 18px; gap: 6px; }
+      }
+
+      /* ---------- buttons: Magnetic+Spotlight primary, Liquid Fill secondary ---------- */
+      .btn-primary {
+        position: relative; display: inline-flex; align-items: center; gap: 10px;
+        padding: 16px 32px; border-radius: 999px; text-decoration: none;
+        background: linear-gradient(180deg, #333a44 0%, #171c23 60%, #10141a 100%);
+        color: #fff; font-size: 15px; font-weight: 600; letter-spacing: 0.01em;
+        border: 1px solid #4a515b; overflow: hidden; isolation: isolate;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 16px 34px rgba(10,12,16,0.30);
         will-change: transform;
       }
-      .boot-name .bl {
-        background: linear-gradient(180deg, #b7c9da 0%, #e8eef3 55%, #ffffff 100%);
-        -webkit-background-clip: text; background-clip: text;
-        color: transparent;
-        animation: letter-in 0.55s cubic-bezier(0.22,1,0.36,1) backwards;
-        animation-delay: var(--d, 3.2s);
-      }
-      .boot-name .bl.sp { width: 0.34em; animation: none; background: none; }
-      @keyframes letter-in {
-        0% { transform: translateY(-58vh) rotate(-46deg); }
-        55% { transform: translateY(0) rotate(7deg); }
-        75% { transform: translateY(-0.06em) rotate(-3deg); }
-        100% { transform: translateY(0) rotate(0deg); }
-      }
-      /* the "!" — stick + ball, dropped in two beats */
-      .boot-bang {
-        position: relative; flex: none;
-        width: 0.5em; height: 0.92em;
-        transition: width 0.6s cubic-bezier(0.22,1,0.36,1), opacity 0.45s ease;
-      }
-      .bang-ball {
-        position: absolute; left: calc(50% - 0.085em); bottom: 0;
-        width: 0.17em; height: 0.17em; border-radius: 50%;
-        background: linear-gradient(180deg, #d5e0ea, #ffffff);
-        animation: ball-drop 0.8s cubic-bezier(0.28,0.6,0.4,1) 0.25s backwards;
+      .btn-primary::before {
+        content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0;
+        background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.28), transparent 70%);
         transition: opacity 0.3s ease;
       }
-      @keyframes ball-drop {
-        0% { transform: translateY(-62vh) scale(1,1); }
-        52% { transform: translateY(0) scale(1,1); }
-        66% { transform: translateY(0.012em) scale(1.32,0.68); }
-        82% { transform: translateY(-0.025em) scale(0.93,1.07); }
-        100% { transform: translateY(0) scale(1,1); }
+      .btn-primary:hover::before { opacity: 1; }
+      .btn-primary:active { transform: scale(0.97); }
+      .btn-liquid {
+        position: relative; display: inline-flex; align-items: center; gap: 10px;
+        padding: 16px 32px; border-radius: 999px; text-decoration: none; overflow: hidden;
+        border: 1.5px solid var(--ink); background: var(--ink); color: #fff;
+        font-size: 15px; font-weight: 600; isolation: isolate;
+        transition: color 0.45s ease;
       }
-      .bang-stick {
-        position: absolute; left: calc(50% - 0.08em); bottom: 0.30em;
-        width: 0.16em; height: 0.58em;
-        background: linear-gradient(180deg, #c3d2df, #ffffff);
-        transform: rotate(38deg);
-        animation: stick-drop 0.6s cubic-bezier(0.28,0.6,0.4,1) 0.8s backwards;
-        transition: transform 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.45s ease;
+      .btn-liquid::before {
+        content: ""; position: absolute; left: -10%; right: -10%; top: 100%; height: 220%;
+        background: #fff; z-index: -1; border-radius: 42% 58% 0 0 / 12% 14% 0 0;
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      @keyframes stick-drop {
-        0% { transform: translateY(-62vh) rotate(38deg); }
-        62% { transform: translateY(0) rotate(38deg); }
-        80% { transform: translateY(-0.03em) rotate(33deg); }
-        100% { transform: translateY(0) rotate(38deg); }
-      }
-      /* the "!" straightens upright, its dot vanishes, then the mark
-         crossfades into the real letter "L" — the second L of LULA —
-         the way the reel's "!" becomes the "I" in ADITHYA. Nothing
-         vanishes and no gap closes: the settled name reads LULA CODER */
-      .bang-letter {
-        position: absolute; left: 50%; top: 0;
-        transform: translateX(-50%);
-        line-height: 1;
-        background: linear-gradient(180deg, #b7c9da 0%, #e8eef3 55%, #ffffff 100%);
-        -webkit-background-clip: text; background-clip: text;
-        color: transparent;
-        opacity: 0;
-        transition: opacity 0.45s ease;
-      }
-      .boot.p-straight .bang-stick { transform: rotate(0deg); }
-      .boot.p-straight .bang-ball { opacity: 0; }
-      .boot.p-merge .boot-bang { width: 0.5em; opacity: 1; }
-      .boot.p-merge .bang-stick { opacity: 0; }
-      .boot.p-merge .bang-ball { opacity: 0; }
-      .boot.p-merge .bang-letter { opacity: 1; }
-      /* scramble: the name is cut, the word takes its place */
-      .boot.p-scramble .boot-name { display: none; }
-      .boot-word-wrap { display: none; text-align: left; }
-      .boot.p-scramble .boot-word-wrap { display: inline-block; }
-      .boot-word {
-        font-family: var(--display); font-weight: 400;
-        text-transform: uppercase; line-height: 0.95;
-        font-size: clamp(52px, 13vw, 168px);
-        letter-spacing: 0.01em; white-space: nowrap;
-        background: linear-gradient(180deg, #b7c9da 0%, #e8eef3 55%, #ffffff 100%);
-        -webkit-background-clip: text; background-clip: text;
-        color: transparent;
-        filter: drop-shadow(0 0 26px rgba(190,205,220,0.30));
-      }
-      .boot-word.tumble { animation: word-tumble 0.32s ease; }
-      @keyframes word-tumble {
-        0% { transform: translateY(-0.18em) rotate(-2.5deg); }
-        55% { transform: translateY(0.05em) rotate(1.2deg); }
-        100% { transform: translateY(0) rotate(0deg); }
-      }
-      .boot-role {
-        margin-top: 16px;
-        font-family: var(--font); font-size: clamp(15px, 2vw, 23px);
-        color: #ffffff; line-height: 1.2;
-        opacity: 0; transform: translateY(10px);
-        transition: opacity 0.6s ease, transform 0.6s ease;
-      }
-      .boot-role strong { font-weight: 800; }
-      .boot-role em { font-style: italic; font-weight: 400; opacity: 0.72; }
-      .boot.p-role .boot-role { opacity: 1; transform: translateY(0); }
-      .boot-skip {
-        position: absolute; right: 22px; bottom: 20px;
-        font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
-        text-transform: uppercase; color: rgba(255,255,255,0.45);
-        opacity: 0; animation: skip-in 1s ease 1.1s forwards;
-      }
-      @keyframes skip-in { to { opacity: 1; } }
-      .boot.done { opacity: 0; visibility: hidden; pointer-events: none; }
+      .btn-liquid:hover, .btn-liquid:focus-visible { color: var(--ink); }
+      .btn-liquid:hover::before, .btn-liquid:focus-visible::before { transform: translateY(-58%) rotate(-2deg); }
+      .btn-liquid:active { transform: scale(0.97); }
 
-      /* hero starts dark, lights up — the black boot overlay covers it
-         while it waits, and the light-up itself is a brightness ramp,
-         so the content is never opacity-gated */
-      body.lit .site-nav { animation: rise-in 1s cubic-bezier(0.22,1,0.36,1) 0.3s both; }
-      body.lit .portrait { animation: canvas-in 1.7s ease 0.25s both; }
-      body.lit .hero-inner { animation: rise-in 1.15s cubic-bezier(0.22,1,0.36,1) 0.2s both; }
-      @keyframes rise-in {
-        from { transform: translateY(46px); filter: brightness(0) blur(6px); }
-        to { transform: translateY(0); filter: brightness(1) blur(0); }
-      }
-      @keyframes canvas-in {
-        from { filter: brightness(0); }
-        to { filter: brightness(1); }
-      }
-      body.no-boot .boot { display: none; }
-      body.no-boot .hero-inner, body.no-boot .site-nav, body.no-boot .portrait { animation: none; }
-
-      /* ---------- nav ---------- */
-      .site-nav {
-        position: fixed; top: 0; left: 0; right: 0;
-        z-index: 50;
-        display: flex; align-items: center; justify-content: space-between;
-        padding: 14px var(--pad);
-        background: rgba(236, 229, 207, 0.88);
-        backdrop-filter: blur(8px);
-        border-bottom: 1px solid var(--line);
-      }
-      .wordmark {
-        font-family: var(--display); font-weight: 400; font-size: 21px; letter-spacing: 0.03em;
-        text-transform: uppercase; text-decoration: none; line-height: 1;
-        padding: 8px 0;
-      }
-      .wordmark span { color: var(--accent); }
-      .nav-links { display: flex; gap: 34px; align-items: center; }
-      .nav-links a {
-        font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
-        text-transform: uppercase; text-decoration: none; color: var(--ink);
-        padding: 10px 2px; position: relative;
-      }
-      .nav-links a::after {
-        content: ""; position: absolute; left: 0; bottom: 4px;
-        width: 100%; height: 1px; background: var(--ink);
-        transform: scaleX(0); transform-origin: right;
-        transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
-      }
-      .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
-      .nav-status {
-        display: flex; align-items: center; gap: 9px;
-        font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-      .status-dot {
-        width: 8px; height: 8px; border-radius: 50%;
-        background: #3e7d4e;
-        box-shadow: 0 0 0 0 rgba(62,125,78,0.45);
-        animation: pulse 2.4s ease infinite;
-      }
-      @keyframes pulse {
-        0% { box-shadow: 0 0 0 0 rgba(62,125,78,0.4); }
-        70% { box-shadow: 0 0 0 9px rgba(62,125,78,0); }
-        100% { box-shadow: 0 0 0 0 rgba(62,125,78,0); }
-      }
-      @media (max-width: 760px) {
-        .nav-links { display: none; }
-      }
-
-      /* ---------- hero: print-poster composition ---------- */
-      .hero {
-        position: relative;
-        min-height: 100svh;
-        display: flex; flex-direction: column;
-        padding: 104px var(--pad) 0;
-        overflow: hidden;
-      }
-      /* halftone dot field, pooled behind the portrait */
-      .hero-dots {
-        position: absolute; inset: 0; z-index: 0; pointer-events: none;
-        background-image: radial-gradient(rgba(29,51,37,0.17) 1.1px, transparent 1.7px);
-        background-size: 15px 15px;
-        -webkit-mask-image: radial-gradient(ellipse 62% 58% at 76% 34%, black 0%, transparent 68%);
-        mask-image: radial-gradient(ellipse 62% 58% at 76% 34%, black 0%, transparent 68%);
-        opacity: 0.55;
-      }
-      .hero-vignette {
-        position: absolute; inset: 0; z-index: 1; pointer-events: none;
-        background:
-          radial-gradient(ellipse 75% 60% at 78% 36%, transparent 42%, rgba(29,51,37,0.10) 100%),
-          linear-gradient(to top, var(--bg) 2%, transparent 26%);
-      }
-      .hero-inner {
-        position: relative; z-index: 2;
-        flex: 1; display: flex; flex-direction: column;
-      }
-      .hero-stage {
-        position: relative;
-        flex: 1;
-        display: flex; align-items: center;
-        min-height: 340px;
-      }
-      /* giant stacked PORT / FOLIO */
-      .mega {
-        margin: 0;
-        position: relative; z-index: 1;
-        font-family: var(--display);
-        font-weight: 400;
-        text-transform: uppercase;
-        line-height: 0.84;
-        letter-spacing: 0.005em;
-        font-size: clamp(100px, 20.5vw, 300px);
-        text-shadow: 5px 5px 0 rgba(168, 124, 20, 0.30);
-        will-change: transform;
-      }
-      .mega .mrow { display: block; }
-      .mega .mrow-outline {
-        color: transparent;
-        -webkit-text-stroke: 3px var(--ink);
-      }
-      .mega .mdot { color: var(--accent); -webkit-text-stroke: 0; }
-      /* the portrait, now a real photograph taped into the poster */
-      .portrait {
-        position: absolute; z-index: 2;
-        right: clamp(6px, 3vw, 54px);
-        bottom: 2%;
-        width: clamp(280px, 30vw, 440px);
-        max-width: 88vw;
-        margin: 0;
-        will-change: transform;
-        pointer-events: none;
-      }
-      .photo-frame {
-        position: relative;
-        background: var(--bg-card);
-        border: 1px solid var(--line-strong);
-        padding: 10px 10px 46px;
-        box-shadow: 12px 16px 0 rgba(29, 51, 37, 0.16);
-        transform: rotate(2.5deg);
-      }
-      .photo-frame img {
-        display: block; width: 100%;
-        aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%;
-        /* the hero print is the manga portrait — already pure B/W,
-           so no sepia toning here; it stays crisp black-and-white */
-        filter: none;
-      }
-      .photo-tape {
-        position: absolute; top: -13px; left: 50%;
-        width: 118px; height: 27px;
-        transform: translateX(-50%) rotate(-3deg);
-        background: rgba(168, 124, 20, 0.38);
-        border-left: 1px dashed rgba(29, 51, 37, 0.25);
-        border-right: 1px dashed rgba(29, 51, 37, 0.25);
-      }
-      .photo-caption {
-        position: absolute; left: 16px; bottom: 9px;
-        font-family: var(--hand); font-weight: 600;
-        font-size: 21px; color: var(--ink-dim);
-        transform: rotate(-1.5deg);
-      }
-      .hero-nameplate {
-        position: absolute; z-index: 3;
-        left: 0; bottom: 4%;
-        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-      }
-      .np-name {
-        font-family: var(--hand); font-weight: 700;
-        font-size: clamp(38px, 4.6vw, 62px);
-        letter-spacing: 0.01em; line-height: 1;
-        transform: rotate(-2deg);
-      }
-      .np-tag {
-        background: var(--accent); color: var(--accent-ink);
-        font-family: var(--mono); font-weight: 600;
-        font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase;
-        padding: 7px 12px;
-        border-radius: 3px;
-        transform: rotate(-3deg);
-      }
-      .hand-note {
-        font-family: var(--hand); font-weight: 600;
-        font-size: clamp(21px, 2.4vw, 27px);
-        color: var(--accent);
-        transform: rotate(-3deg);
-        white-space: nowrap;
-      }
-      @media (max-width: 760px) {
-        .hero { padding-top: 92px; }
-        .hero-stage { min-height: 400px; align-items: flex-start; padding-top: 14px; }
-        .mega { font-size: 26vw; }
-        .mega .mrow-outline { -webkit-text-stroke-width: 2px; }
-        .portrait { width: 57vw; right: -3vw; bottom: 9%; }
-        .photo-frame { padding-bottom: 38px; }
-        .photo-caption { font-size: 17px; bottom: 7px; }
-        .hero-nameplate { bottom: 0; max-width: 58%; }
-        .np-name { font-size: 27px; }
-        .hand-note { display: none; }
-      }
+      /* ---------- hero ---------- */
+      .hero { padding: clamp(120px, 16vh, 170px) var(--pad) 0; position: relative; }
       .hero-top {
-        display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
-        margin-bottom: clamp(18px, 3vh, 34px);
+        display: flex; justify-content: space-between; align-items: center; gap: 16px;
+        font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--ink-dim); margin-bottom: clamp(20px, 4vh, 44px);
       }
       .role-pill {
-        display: inline-flex; align-items: center; gap: 10px;
-        border: 1.5px solid var(--ink);
-        border-radius: 3px;
-        padding: 9px 18px 9px 14px;
-        font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em;
-        text-transform: uppercase;
-        background: var(--bg-card);
-        box-shadow: 3px 3px 0 rgba(29, 51, 37, 0.85);
-        min-height: 40px;
-        transform: rotate(-1.2deg);
+        display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px;
+        border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.55);
+        backdrop-filter: blur(8px);
       }
-      .role-pill .dot {
-        width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none;
+      .role-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+      .hero-stage {
+        display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(24px, 5vw, 72px);
+        align-items: center;
       }
-      .role-text { display: inline-block; }
-      .role-text.swap { animation: role-swap 0.45s cubic-bezier(0.22,1,0.36,1); }
-      @keyframes role-swap {
-        0% { opacity: 0; transform: translateY(10px); filter: blur(3px); }
-        100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+      .mega {
+        margin: 0; font-family: var(--display); text-transform: uppercase;
+        font-size: clamp(64px, 13.5vw, 196px); line-height: 0.92; letter-spacing: -0.01em;
       }
-      .hero-coords {
-        font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em;
-        color: var(--ink-faint); text-transform: uppercase;
-      }
-      .hero-sub {
-        display: flex; justify-content: space-between; align-items: flex-end;
-        gap: 32px; flex-wrap: wrap;
-        margin-top: clamp(26px, 4vh, 44px);
-        padding-bottom: clamp(30px, 5vh, 54px);
-      }
-      .hero-tagline {
-        max-width: 540px;
-        font-family: var(--serif);
-        font-size: clamp(21px, 2.4vw, 27px);
-        line-height: 1.42; font-weight: 500;
-        margin: 0;
-      }
-      .hero-tagline em { font-style: italic; color: var(--accent); }
-      .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-      .btn {
-        display: inline-flex; align-items: center; gap: 10px;
-        font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.14em;
-        text-transform: uppercase; text-decoration: none;
-        padding: 15px 26px; border-radius: 3px;
-        min-height: 48px;
-        transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      }
-      .btn-solid { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); box-shadow: 4px 4px 0 rgba(168, 124, 20, 0.55); }
-      .btn-solid:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: translate(-1px,-1px); box-shadow: 6px 6px 0 rgba(29, 51, 37, 0.35); }
-      .btn-ghost { border: 1px solid var(--line-strong); color: var(--ink); background: transparent; }
-      .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
-      .btn-solid:hover { transform: translateY(-2px); box-shadow: 6px 6px 0 rgba(168, 124, 20, 0.55); }
-      .btn:active { transform: translateY(1px); }
-      .btn-solid:active { box-shadow: 1px 1px 0 rgba(168, 124, 20, 0.55); }
-      .btn-solid { position: relative; overflow: hidden; }
-      .btn-solid::after {
-        content: ""; position: absolute; inset: 0;
-        background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.16) 50%, transparent 60%);
-        transform: translateX(-130%); transition: transform 0.6s ease;
+      .mega { position: relative; width: fit-content; max-width: 100%; }
+      .mega .mrow { display: block; position: relative; z-index: 1; }
+      .mega .katana {
+        position: absolute; z-index: 2; left: 54%; top: 47%; width: 52%; height: clamp(5px, 0.8vw, 10px);
+        background: var(--red); transform: rotate(-16deg); transform-origin: left center;
+        clip-path: polygon(0 38%, 88% 0, 100% 50%, 88% 100%, 0 62%);
         pointer-events: none;
       }
-      .btn-solid:hover::after { transform: translateX(130%); }
-      .btn:focus-visible, a:focus-visible, button:focus-visible {
-        outline: 2px solid var(--accent); outline-offset: 3px;
+      .mega .mrow-outline { color: transparent; -webkit-text-stroke: 2.5px var(--ink); }
+      .mega .mdot { color: var(--red); -webkit-text-stroke: 0; }
+      .portrait { margin: 0; justify-self: end; width: min(380px, 100%); }
+      .photo-frame {
+        border-radius: 28px; overflow: hidden; position: relative;
+        box-shadow: 0 30px 60px rgba(10,12,16,0.22), inset 0 1px 0 rgba(255,255,255,0.5);
+        border: 1px solid rgba(10,10,11,0.12); background: #fff;
       }
-
-      /* ---------- Ignition shader button (from the user's pasted
-         @designcodeio/threeui "Ignition" source, ignition-terminal.html)
-         Config as pasted: variant ignition-button, mode dark,
-         hue 0, saturation 1, brightness 1 — so no colour filter.
-         The dark machined housing + inner WebGL portal canvas are the
-         component's own styles, ported from its Tailwind classes to
-         plain CSS. If WebGL cannot run, the housing and label below
-         are already a complete static dark button. ---------- */
-      .ignition-btn {
-        display: block; flex: none;
-        width: 264px; max-width: 100%; height: 78px;
-        padding: 7px; border: 0; border-radius: 24px;
-        text-decoration: none; cursor: pointer; outline: none;
-        background: linear-gradient(180deg, #3c3f46 0%, #15171b 55%, #2a2d33 100%);
-        box-shadow: 0 26px 52px rgba(15,12,10,.35), 0 3px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.14);
-        transition: transform 0.3s cubic-bezier(.34,1.4,.5,1), box-shadow 0.3s cubic-bezier(.34,1.4,.5,1);
-        -webkit-tap-highlight-color: transparent;
+      .photo-frame img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+      .photo-caption {
+        position: absolute; left: 14px; bottom: 14px; padding: 6px 14px; border-radius: 999px;
+        background: var(--glass); color: #fff; font-size: 12.5px; font-weight: 500;
+        box-shadow: var(--glass-rim);
       }
-      .ignition-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 32px 64px rgba(160,60,12,.30), 0 4px 12px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.16);
+      .hero-nameplate {
+        display: flex; gap: 18px; align-items: baseline; margin-top: 22px;
+        font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim);
       }
-      .ignition-btn:active { transform: translateY(1px) scale(0.985); }
-      .ignition-btn:focus-visible { outline: 2px solid #d43d17; outline-offset: 5px; }
-      .ignition-inner {
-        position: relative; display: flex; align-items: center; justify-content: center;
-        width: 100%; height: 100%;
-        border-radius: 17px; overflow: hidden;
-        background: #06050a;
-        box-shadow: inset 0 2px 8px rgba(0,0,0,.9);
+      .hero-nameplate .np-name { font-family: var(--display); font-size: 20px; letter-spacing: 0.02em; color: var(--ink); text-transform: none; }
+      .hero-sub {
+        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+        gap: 28px; margin: clamp(36px, 6vh, 64px) 0 clamp(40px, 7vh, 72px);
       }
-      .ignition-gl { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-      .ignition-label {
-        position: relative; z-index: 1; pointer-events: none;
-        font-family: var(--font); font-weight: 500;
-        font-size: 12.5px; letter-spacing: 0.22em; text-indent: 0.22em;
-        text-transform: uppercase; white-space: nowrap;
-        color: #fdf6ee;
-        text-shadow: 0 0 14px rgba(255,170,100,.55), 0 1px 6px rgba(0,0,0,.9);
-      }
-      .contact-cta { margin-top: clamp(34px, 5vh, 48px); }
-      @media (max-width: 520px) {
-        .ignition-btn { width: min(264px, 100%); }
-        .hero-cta .ignition-btn { width: min(264px, calc(100vw - 40px)); }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .ignition-btn { transition: none; }
-        .ignition-btn:hover, .ignition-btn:active { transform: none; }
-      }
+      .hero-tagline { margin: 0; font-size: clamp(21px, 2.6vw, 30px); line-height: 1.35; font-weight: 500; max-width: 560px; }
+      .hero-tagline em { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.12em; }
+      .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
       .hero-foot {
-        position: relative; z-index: 2;
+        display: flex; justify-content: space-between; gap: 16px; padding: 18px 0;
         border-top: 1px solid var(--line);
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 16px 0 20px;
-        font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
-        text-transform: uppercase; color: var(--ink-faint);
+        font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim);
       }
-      .scroll-cue { display: flex; align-items: center; gap: 10px; }
-      .scroll-cue .arrow { animation: cue 1.8s ease infinite; display: inline-block; }
-      @keyframes cue { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
-
-      /* ---------- marquee ---------- */
-      .marquee {
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        overflow: hidden;
-        padding: 20px 0;
-        white-space: nowrap;
-        user-select: none;
+      @media (max-width: 860px) {
+        .hero-stage { grid-template-columns: 1fr; }
+        .portrait { justify-self: start; width: min(320px, 82vw); }
+        .hero-coords { display: none; }
       }
-      .marquee-track {
-        display: inline-flex; gap: 0;
-        animation: marquee 30s linear infinite;
-        will-change: transform;
-      }
-      .marquee span {
-        font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em;
-        font-size: clamp(27px, 4vw, 47px); line-height: 1;
-        padding: 0 28px;
-      }
-      .marquee span.hollow { color: transparent; -webkit-text-stroke: 1.5px var(--ink-dim); }
-      .marquee .sep { color: var(--accent); -webkit-text-stroke: 0; padding: 0; align-self: center; font-size: 20px; }
-      @keyframes marquee { to { transform: translateX(-50%); } }
 
       /* ---------- sections ---------- */
-      section { padding: clamp(84px, 12vh, 150px) var(--pad); position: relative; }
-      .section-head {
-        display: flex; align-items: baseline; gap: 20px;
-        border-top: 1px solid var(--line);
-        padding-top: 22px; margin-bottom: clamp(44px, 7vh, 76px);
-      }
-      .section-num {
-        font-family: var(--hand); font-size: 27px; color: var(--accent);
-        font-weight: 700; line-height: 1;
-        transform: rotate(-4deg);
-      }
-      .section-title {
-        margin: 0; font-family: var(--display);
-        font-size: clamp(25px, 3vw, 36px); font-weight: 400;
-        letter-spacing: 0.02em; text-transform: uppercase;
-      }
-      .section-head .rule-note {
-        margin-left: auto; font-family: var(--mono); font-size: 11.5px;
-        letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);
-      }
-      @media (max-width: 640px) { .section-head .rule-note { display: none; } }
+      section { padding: clamp(72px, 11vh, 130px) var(--pad); position: relative; }
+      .section-head { display: flex; align-items: baseline; gap: 20px; margin-bottom: clamp(36px, 6vh, 60px); flex-wrap: wrap; }
+      .section-num { font-family: var(--mono); font-size: 13px; color: var(--red); font-weight: 600; }
+      .section-title { margin: 0; font-family: var(--display); text-transform: uppercase; font-size: clamp(38px, 6vw, 72px); line-height: 1; }
+      .rule-note { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin-left: auto; }
 
-      .reveal { opacity: 0; transform: translateY(38px) scale(0.985); filter: blur(6px); transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1), filter 0.9s cubic-bezier(0.22,1,0.36,1); }
-      .reveal[data-dir="left"] { transform: translateX(-56px); }
-      .reveal[data-dir="right"] { transform: translateX(56px); }
-      .reveal.in { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-
-      /* ---------- scroll-driven dressing (reel 2's moving type) ---------- */
-      .progress {
-        position: fixed; top: 0; left: 0; z-index: 80;
-        width: 0; height: 3px;
-        background: var(--accent);
-      }
-      section { overflow: hidden; }
-      .ghost {
-        position: absolute; top: 18px; left: -10px; z-index: 0;
-        font-family: var(--display); font-weight: 400;
-        font-size: clamp(120px, 17vw, 250px);
-        line-height: 1; text-transform: uppercase; white-space: nowrap;
-        color: transparent;
-        -webkit-text-stroke: 1.5px rgba(29, 51, 37, 0.10);
-        pointer-events: none;
-        will-change: transform;
-      }
-      .ghost-r { left: auto; right: -10px; }
-      .section-head, .about-grid, .service-list, .projects-grid, .contact-inner {
-        position: relative; z-index: 1;
-      }
-      .reveal[data-delay="1"] { transition-delay: 0.08s; }
-      .reveal[data-delay="2"] { transition-delay: 0.16s; }
-      .reveal[data-delay="3"] { transition-delay: 0.24s; }
-      .reveal[data-delay="4"] { transition-delay: 0.32s; }
-
-      /* ---------- about ---------- */
-      .about-grid {
-        display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(40px, 6vw, 96px);
-      }
-      @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
-      .about-lede {
-        font-family: var(--serif);
-        font-size: clamp(28px, 3.7vw, 47px);
-        line-height: 1.24; font-weight: 500; letter-spacing: -0.01em;
-        margin: 0;
-      }
+      .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 6vw, 90px); }
+      .about-lede { margin: 0 0 28px; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.3; font-weight: 500; }
       .about-lede .dim { color: var(--ink-faint); }
-      .about-lede .acc {
-        color: var(--ink);
-        background-image: linear-gradient(to top, rgba(168,124,20,0.38) 26%, transparent 26%);
-      }
-      .about-body { color: var(--ink-dim); font-size: 17.5px; margin: 30px 0 0; max-width: 56ch; }
-      .about-body strong { color: var(--ink); font-weight: 600; }
-      .about-photo { margin: 0 0 36px; }
-      .about-photo .tilt {
-        position: relative;
-        background: var(--bg-card);
-        border: 1px solid var(--line-strong);
-        padding: 9px 9px 42px;
-        box-shadow: 9px 12px 0 rgba(29, 51, 37, 0.14);
-        transform: rotate(-1.6deg);
-      }
-      .about-photo img {
-        display: block; width: 100%;
-        aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
-        filter: grayscale(0.85) contrast(1.06) sepia(0.26);
-      }
-      .about-photo figcaption {
-        position: absolute; left: 14px; bottom: 9px;
-        font-family: var(--hand); font-weight: 600;
-        font-size: 20px; color: var(--ink-dim);
-        transform: rotate(-1deg);
-      }
-      .stack-title {
-        font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.2em;
-        text-transform: uppercase; color: var(--ink-faint); margin: 0 0 8px;
-      }
+      .about-lede .acc { font-family: var(--serif); font-style: italic; font-weight: 400; }
+      .about-body { color: var(--ink-dim); max-width: 620px; }
+      .about-body strong { color: var(--ink); }
+      .stack-title { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 12px; }
       .stack-list { list-style: none; margin: 0; padding: 0; }
       .stack-list li {
-        display: flex; justify-content: space-between; align-items: baseline;
-        padding: 17px 2px;
-        border-bottom: 1px solid var(--line);
-        font-size: 21px; font-weight: 700; letter-spacing: -0.01em;
-        transition: padding-left 0.3s ease, color 0.3s ease;
+        display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+        padding: 13px 2px; border-top: 1px solid var(--line); font-weight: 600; font-size: 18px;
       }
-      .stack-list li:first-child { border-top: 1px solid var(--line); }
-      .stack-list li:hover { padding-left: 12px; color: var(--accent); }
-      .stack-list li small {
-        font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
-        color: var(--ink-faint); text-transform: uppercase; font-weight: 400;
-      }
+      .stack-list small { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--ink-faint); }
+      @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
 
-      /* ---------- services ---------- */
       .service-list { border-top: 1px solid var(--line); }
       .service {
-        display: grid;
-        grid-template-columns: 72px 1fr 1.1fr 40px;
-        gap: clamp(16px, 3vw, 40px);
-        align-items: baseline;
-        padding: clamp(26px, 4vh, 40px) 6px;
-        border-bottom: 1px solid var(--line);
-        position: relative;
-        transition: background 0.35s ease;
+        display: grid; grid-template-columns: 70px 1fr 1.2fr; gap: clamp(14px, 3vw, 40px);
+        align-items: baseline; padding: 26px 10px; border-bottom: 1px solid var(--line);
       }
-      .service::before {
-        content: ""; position: absolute; inset: 0;
-        background: var(--bg-raise);
-        transform: scaleY(0); transform-origin: bottom;
-        transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
-        z-index: 0;
-      }
-      .service:hover::before { transform: scaleY(1); }
-      .service > * { position: relative; z-index: 1; }
-      .service-num { font-family: var(--mono); font-size: 13px; color: var(--ink-faint); }
-      .service h3 {
-        margin: 0; font-family: var(--display);
-        font-size: clamp(25px, 3.3vw, 42px); font-weight: 400;
-        letter-spacing: 0.01em; line-height: 1.05; text-transform: uppercase;
-        transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), color 0.35s ease;
-      }
-      .service:hover h3 { transform: translateX(10px); color: var(--accent); }
-      .service p { margin: 0; color: var(--ink-dim); font-size: 16px; max-width: 44ch; }
-      .service .go {
-        font-size: 22px; color: var(--ink-faint); text-align: right;
-        transition: transform 0.35s ease, color 0.35s ease;
-      }
-      .service:hover .go { transform: translate(3px,-3px); color: var(--ink); }
+      .service-num { font-family: var(--mono); font-size: 13px; color: var(--red); font-weight: 600; }
+      .service h3 { margin: 0; font-size: clamp(20px, 2.4vw, 27px); font-weight: 700; letter-spacing: -0.01em; }
+      .service p { margin: 0; color: var(--ink-dim); font-size: 16px; }
       @media (max-width: 760px) {
-        .service { grid-template-columns: 44px 1fr 28px; }
+        .service { grid-template-columns: 48px 1fr; }
         .service p { grid-column: 2 / 3; }
-        .service .go { grid-row: 1; grid-column: 3; }
       }
 
-      /* ---------- projects ---------- */
-      .projects-grid {
-        display: grid; grid-template-columns: repeat(2, 1fr);
-        gap: clamp(18px, 2.4vw, 30px);
-        perspective: 1200px;
+      /* ---------- typographic card visuals ---------- */
+      .visual { height: 190px; position: relative; overflow: hidden; flex: none; }
+      .vis-dark { background: var(--glass); color: #fff; }
+      .vis-robin { display: flex; align-items: center; justify-content: center; }
+      .vis-robin .big {
+        font-family: var(--display); font-size: 84px; line-height: 1; color: transparent;
+        -webkit-text-stroke: 2px rgba(255,255,255,0.85);
       }
-      @media (max-width: 820px) { .projects-grid { grid-template-columns: 1fr; } }
+      .vis-robin .big i { font-style: normal; color: var(--red); -webkit-text-stroke: 0; }
+      .vis-robin .tag {
+        position: absolute; left: 18px; bottom: 16px; font-family: var(--mono); font-size: 11px;
+        letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.65);
+      }
+      .vis-linux img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .vis-linux img.logo { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); height: 96px; width: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,0.5)); }
+      .vis-linux .chip {
+        position: absolute; left: 16px; bottom: 14px; padding: 5px 12px; border-radius: 999px;
+        background: rgba(10,12,16,0.55); color: #fff; font-family: var(--mono); font-size: 11px;
+        letter-spacing: 0.12em; backdrop-filter: blur(6px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+      }
+      .vis-receipt { background: #EDEDEA; display: flex; align-items: center; justify-content: center; }
+      .bill {
+        background: #fff; width: 210px; padding: 16px 18px 20px; font-family: var(--mono); font-size: 12.5px;
+        color: #222; transform: rotate(-2deg); box-shadow: 0 16px 34px rgba(10,12,16,0.18);
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), 95% 100%, 90% calc(100% - 7px), 85% 100%, 80% calc(100% - 7px), 75% 100%, 70% calc(100% - 7px), 65% 100%, 60% calc(100% - 7px), 55% 100%, 50% calc(100% - 7px), 45% 100%, 40% calc(100% - 7px), 35% 100%, 30% calc(100% - 7px), 25% 100%, 20% calc(100% - 7px), 15% 100%, 10% calc(100% - 7px), 5% 100%, 0 calc(100% - 7px));
+      }
+      .bill-head { font-family: var(--display); font-size: 14px; text-align: center; letter-spacing: 0.06em; margin-bottom: 10px; }
+      .bill .row { display: flex; align-items: baseline; gap: 6px; padding: 3px 0; }
+      .bill .row i { flex: 1; border-bottom: 1px dotted #bbb; }
+      .bill .row.total { border-top: 1.5px dashed #999; margin-top: 7px; padding-top: 8px; font-weight: 600; }
+      .vis-queue { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 10px; font-family: var(--mono); font-size: 13px; }
+      .qrow { display: flex; justify-content: space-between; gap: 14px; color: rgba(255,255,255,0.85); }
+      .qrow .st { color: rgba(255,255,255,0.5); }
+      .qrow .st.done { color: #E10600; }
+      .qbar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.15); overflow: hidden; margin-top: 4px; }
+      .qbar i { display: block; height: 100%; width: 78%; background: #fff; border-radius: 99px; }
+      .vis-scan { padding: 22px; }
+      .ports { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 12.5px; }
+      .ports span, .ports b {
+        padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22);
+        color: rgba(255,255,255,0.55); font-weight: 400;
+      }
+      .ports b { color: #fff; border-color: rgba(255,255,255,0.6); font-weight: 600; }
+      .ports .open { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+      .vis-caption { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 10px; font-family: var(--mono); font-size: 13px; }
+      .cap-line { display: flex; gap: 10px; align-items: baseline; color: rgba(255,255,255,0.85); }
+      .cap-line .k { color: rgba(255,255,255,0.45); min-width: 74px; }
+      .cap-line .hl { color: #fff; font-weight: 600; }
+      .vis-chat { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+      .bubble {
+        max-width: 78%; padding: 9px 16px; border-radius: 20px; font-size: 13.5px; line-height: 1.45;
+        background: rgba(255,255,255,0.12); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+      }
+      .bubble.me { align-self: flex-end; background: #fff; color: var(--ink); border-bottom-right-radius: 6px; }
+      .bubble.them { align-self: flex-start; border-bottom-left-radius: 6px; }
+      .vis-browser { background: #EDEDEA; display: flex; align-items: center; justify-content: center; }
+      .browser {
+        width: 250px; background: #fff; border-radius: 14px; overflow: hidden;
+        box-shadow: 0 18px 38px rgba(10,12,16,0.20); transform: rotate(1.5deg);
+      }
+      .browser-bar { display: flex; gap: 6px; align-items: center; padding: 9px 12px; background: #F7F7F5; border-bottom: 1px solid #DDDDDA; }
+      .browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #C9C9C7; }
+      .browser-bar i:first-child { background: var(--red); }
+      .browser-bar .url { margin-left: 8px; font-family: var(--mono); font-size: 10.5px; color: #74777D; }
+      .browser-body { padding: 16px 18px 20px; }
+      .browser-body .t { color: var(--ink); font-family: var(--display); font-size: 16px; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.05; }
+      .browser-body .t span { color: var(--red); }
+      .browser-body .ln { height: 7px; border-radius: 99px; background: #DEDEDB; margin-top: 10px; }
+      .browser-body .ln.short { width: 58%; }
+      .browser-body .pill { margin-top: 14px; width: 96px; height: 26px; border-radius: 999px; background: var(--ink); }
+      .vis-network { display: flex; align-items: center; justify-content: center; }
+      .vis-network .big {
+        font-family: var(--display); font-size: clamp(40px, 4.5vw, 58px); line-height: 0.95; text-align: center;
+        text-transform: uppercase; color: #fff;
+      }
+      .vis-network .big span { color: transparent; -webkit-text-stroke: 2px #fff; }
+      .vis-network .tag {
+        position: absolute; left: 18px; bottom: 16px; font-family: var(--mono); font-size: 11px;
+        letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.65);
+      }
+
+      /* ---------- work: black section, glass cards ---------- */
+      #work { background: #050607; color: #fff; }
+      #work .rule-note { color: rgba(255,255,255,0.45); }
+      .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
       .project {
-        background: var(--bg-card);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        --card-pad: clamp(26px, 3vw, 40px);
-        padding: var(--card-pad);
-        position: relative;
-        overflow: hidden;
-        transform-style: preserve-3d;
-        will-change: transform;
-        display: flex; flex-direction: column;
-        min-height: 300px;
+        position: relative; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       }
-      .project::after {
-        content: ""; position: absolute; inset: 0; pointer-events: none;
-        background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(168,124,20,0.12), transparent 65%);
-        opacity: 0; transition: opacity 0.35s ease;
+      .project.wide { grid-column: 1 / -1; }
+      .project.wide .visual { height: 220px; }
+      .project-body { padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; position: relative; z-index: 1; }
+      .project-top { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+      .project-idx { color: var(--red); font-weight: 600; white-space: nowrap; flex: none; }
+      .status {
+        margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+        padding: 5px 13px; border-radius: 999px; background: rgba(255,255,255,0.09);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.22); color: rgba(255,255,255,0.9);
+        font-size: 11px; letter-spacing: 0.1em; white-space: nowrap; flex: none;
       }
-      .project:hover::after { opacity: 1; }
-      .project.wide { grid-column: 1 / -1; min-height: 260px; }
-      /* real photo across the top of each card, drifting on scroll */
-      .project-photo {
-        margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 24px;
-        height: 190px;
-        overflow: hidden;
-        border-bottom: 1px solid var(--line);
-        transform: translateZ(10px);
-      }
-      .project.wide .project-photo { height: 250px; }
-      .project-photo img {
-        display: block; width: 100%; height: 120%;
-        position: relative; top: -10%;
-        object-fit: cover;
-        filter: grayscale(0.85) contrast(1.06) sepia(0.26);
-        will-change: transform;
-      }
-      @media (max-width: 820px) {
-        .project-photo { height: 170px; }
-        .project.wide .project-photo { height: 190px; }
-      }
-      .project-top {
-        display: flex; justify-content: space-between; align-items: flex-start;
-        transform: translateZ(34px);
-      }
-      .project-idx {
-        font-family: var(--mono); font-size: 12px; color: var(--ink-faint); letter-spacing: 0.1em;
-      }
-      .project-kind {
-        font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
-        text-transform: uppercase; color: var(--accent);
-        border: 1px solid rgba(168,124,20,0.55); border-radius: 3px;
-        padding: 5px 12px;
-      }
-      .project h3 {
-        margin: auto 0 0; padding-top: 44px;
-        font-family: var(--display);
-        font-size: clamp(32px, 3.8vw, 50px); font-weight: 400;
-        letter-spacing: 0.01em; line-height: 0.98; text-transform: uppercase;
-        transform: translateZ(46px);
-      }
-      .project p {
-        margin: 14px 0 0; color: var(--ink-dim); font-size: 16px; max-width: 52ch;
-        transform: translateZ(28px);
-      }
-      .project-meta {
-        display: flex; justify-content: space-between; align-items: center; gap: 16px;
-        margin-top: 26px; padding-top: 20px;
-        border-top: 1px solid var(--line);
-        transform: translateZ(22px);
-      }
-      .project-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+      .status i { width: 7px; height: 7px; border-radius: 50%; background: #9aa0a8; }
+      .status.live i { background: #E10600; box-shadow: 0 0 8px rgba(225,6,0,0.75); }
+      .status.progress i { background: #FFFFFF; box-shadow: 0 0 8px rgba(255,255,255,0.55); }
+      .project h3 { margin: 0; font-family: var(--display); text-transform: uppercase; font-size: clamp(24px, 2.7vw, 33px); line-height: 1.05; letter-spacing: -0.01em; }
+      .project p { margin: 0; color: rgba(255,255,255,0.68); font-size: 16px; flex: 1; max-width: 640px; }
+      .project-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-top: 6px; }
+      .project-tags { display: flex; flex-wrap: wrap; gap: 7px; }
       .project-tags span {
-        font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
-        text-transform: uppercase; color: var(--ink-dim);
-        border: 1px solid var(--line); border-radius: 3px; padding: 5px 11px;
+        font-family: var(--mono); font-size: 11.5px; padding: 5px 12px; border-radius: 999px;
+        border: 1px solid rgba(255,255,255,0.20); color: rgba(255,255,255,0.75);
       }
-      .project-link {
-        font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em;
-        text-transform: uppercase; text-decoration: none; white-space: nowrap;
-        padding: 10px 4px; display: inline-flex; align-items: center; gap: 7px;
-      }
-      .project-link:hover { color: var(--accent); }
-      .project-link .arr { transition: transform 0.3s ease; }
-      .project-link:hover .arr { transform: translate(3px,-3px); }
-
-      /* ---------- horizontal explore (reel 2): the page keeps
-         scrolling down, the work slides sideways ---------- */
-      .hscroll {
-        padding: 0;
-        height: 340vh;
-        overflow: visible;
-        background: #1d3325;
-      }
-      .hscroll-sticky {
-        position: sticky; top: 0;
-        height: 100svh;
-        display: flex; flex-direction: column; justify-content: center;
-        gap: clamp(20px, 3.5vh, 36px);
-        overflow: hidden;
-        color: #eef0dd;
-        padding: 84px 0 34px;
-      }
-      .hscroll-head {
-        padding: 0 var(--pad);
-        display: flex; align-items: flex-end; justify-content: space-between;
-        gap: 24px; flex-wrap: wrap;
-      }
-      .hscroll-kicker {
-        font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.2em;
-        text-transform: uppercase; color: #bcc4a6; margin: 0 0 12px;
-        display: flex; align-items: center; gap: 12px;
-      }
-      .hscroll-kicker::before { content: ""; width: 34px; height: 1px; background: var(--accent); }
-      .hscroll-title {
-        margin: 0; font-family: var(--display); font-weight: 400;
-        text-transform: uppercase; line-height: 0.9;
-        font-size: clamp(46px, 8.5vw, 118px);
-      }
-      .hscroll-title .outline { color: transparent; -webkit-text-stroke: 2px #eef0dd; }
-      .hscroll-hint {
-        font-family: var(--hand); font-weight: 600;
-        font-size: clamp(22px, 2.6vw, 30px); color: var(--accent);
-        transform: rotate(-2.5deg); white-space: nowrap;
-        padding-bottom: 10px;
-      }
-      /* arc carousel: the cards sit on a wide circular arc inside
-         this stage; scroll progress rotates the arc (set from JS)
-         so each card swings through the centre in turn */
-      .hscroll-viewport {
-        position: relative; width: 100%;
-        height: clamp(500px, 60vh, 620px);
-        overflow: hidden;
-      }
-      .hscroll-track { position: absolute; inset: 0; }
-      .hcard {
-        position: absolute; left: 50%; top: 40%;
-        width: clamp(300px, 34vw, 470px);
-        background: var(--bg-card); color: var(--ink);
-        border: 1px solid rgba(238,240,221,0.25);
-        border-radius: var(--radius);
-        overflow: hidden;
-        display: flex; flex-direction: column;
-        box-shadow: 0 26px 50px rgba(8, 18, 12, 0.38);
-        will-change: transform, opacity;
-      }
-      .hcard-photo { height: clamp(150px, 22vh, 230px); overflow: hidden; flex: none; }
-      .hcard-photo img {
-        display: block; width: 100%; height: 100%; object-fit: cover;
-        filter: grayscale(0.85) contrast(1.06) sepia(0.26);
-      }
-      .hcard-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-      .hcard-top {
-        display: flex; justify-content: space-between; align-items: center;
-        font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
-        text-transform: uppercase; color: var(--accent);
-      }
-      .hcard-top .idx { color: var(--ink-faint); }
-      .hcard h3 {
-        margin: 2px 0 0; font-family: var(--display); font-weight: 400;
-        text-transform: uppercase; line-height: 0.98;
-        font-size: clamp(28px, 3vw, 40px);
-      }
-      .hcard p { margin: 0; color: var(--ink-dim); font-size: 15.5px; line-height: 1.55; }
-      .hcard .hcard-link {
-        margin-top: auto; padding-top: 12px;
-        font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em;
-        text-transform: uppercase; text-decoration: none;
-        display: inline-flex; align-items: center; gap: 7px;
-      }
-      .hcard .hcard-link:hover { color: var(--accent); }
-      .hscroll-progress {
-        margin: 0 var(--pad);
-        height: 3px; background: rgba(238,240,221,0.18);
-      }
-      .hscroll-progress span {
-        display: block; height: 100%; width: 100%;
-        background: var(--accent);
-        transform: scaleX(0); transform-origin: left;
-      }
-      @media (max-width: 760px) {
-        .hscroll { height: 300vh; }
-        .hcard { width: 80vw; }
-        .hscroll-viewport { height: 540px; }
-        .hscroll-hint { display: none; }
-        .hscroll-sticky { padding-top: 76px; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        /* arc off: the cards rest in a plain sideways scroll row */
-        .hscroll { height: auto; }
-        .hscroll-sticky { position: static; height: auto; padding: 72px 0 48px; }
-        .hscroll-viewport { overflow-x: auto; height: auto; }
-        .hscroll-track {
-          position: static; display: flex; gap: 16px;
-          width: max-content; padding: 6px var(--pad) 12px;
-        }
-        .hcard {
-          position: static; flex: 0 0 80vw;
-          transform: none !important; opacity: 1 !important;
-          filter: none !important; pointer-events: auto !important;
-        }
-        .hscroll-progress { display: none; }
-      }
+      .project-links { display: flex; gap: 20px; }
+      .project-link { font-weight: 600; font-size: 14.5px; text-decoration: none; color: #fff; }
+      .project-link .arr { color: var(--red); }
+      .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+      @media (max-width: 860px) { .projects-grid { grid-template-columns: 1fr; } }
 
       /* ---------- contact ---------- */
-      .contact {
-        background: #1d3325;
-        color: #eef0dd;
-        --ink: #eef0dd;
-        --ink-dim: #bcc4a6;
-        --ink-faint: #8b987c;
-        --line: rgba(238, 240, 221, 0.18);
-        --line-strong: rgba(238, 240, 221, 0.34);
-        border-top: 1px solid var(--line);
-        overflow: hidden;
-      }
-      .contact-glow {
-        position: absolute; inset: 0; pointer-events: none;
-        background: radial-gradient(ellipse 60% 45% at 50% 110%, rgba(201,154,31,0.20), transparent 70%);
-      }
-      .contact-inner { position: relative; }
-      .contact-kicker {
-        font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.12em;
-        text-transform: uppercase; color: var(--ink-dim);
-        display: flex; align-items: center; gap: 12px; margin: 0 0 26px;
-      }
-      .contact-kicker::before { content: ""; width: 34px; height: 1px; background: var(--accent); }
+      .contact { text-align: left; background: #050607; color: #fff; }
+      .contact-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); font-weight: 600; margin: 0 0 18px; }
       .contact h2 {
-        margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase;
-        font-size: clamp(54px, 10.5vw, 158px);
-        line-height: 0.92; letter-spacing: 0.005em;
+        margin: 0 0 26px; font-family: var(--display); text-transform: uppercase;
+        font-size: clamp(52px, 10vw, 132px); line-height: 0.95;
       }
-      .contact h2 .outline { color: transparent; -webkit-text-stroke: 2px var(--ink); }
-      .contact-sub {
-        margin: 30px 0 0; font-size: clamp(19px, 2.2vw, 25px); font-weight: 500;
-        color: var(--ink-dim); max-width: 46ch;
+      .contact h2 .outline { color: transparent; -webkit-text-stroke: 2.5px #fff; }
+      .contact h2 .rdot { color: var(--red); -webkit-text-stroke: 0; }
+      .contact-sub { max-width: 560px; color: rgba(255,255,255,0.68); font-size: 18px; margin: 0 0 40px; }
+      .contact-sub strong { color: #fff; }
+      .contact-actions > .btn-primary { margin-top: 54px; }
+      .contact-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 22px; }
+
+      /* Liquid Copy capsule */
+      .liquid-copy-wrap { position: relative; padding-top: 54px; }
+      .liquid-copy {
+        position: relative; display: flex; align-items: stretch; cursor: pointer; border: none;
+        border-radius: 999px; background: var(--glass); color: #fff; padding: 0; overflow: visible;
+        box-shadow: var(--glass-rim); font-family: var(--font);
+        transition: transform 0.5s var(--spring), background 0.4s ease;
+        min-height: 58px;
       }
-      .contact-sub strong { color: var(--ink); }
-      .contact-links {
-        display: grid; grid-template-columns: repeat(3, 1fr);
-        gap: clamp(14px, 2vw, 24px);
-        margin-top: clamp(48px, 7vh, 72px);
+      .liquid-copy .lc-icon {
+        display: flex; align-items: center; padding: 0 20px;
+        border-right: 1px solid rgba(255,255,255,0.16);
       }
-      @media (max-width: 820px) { .contact-links { grid-template-columns: 1fr; } }
-      .contact-link {
-        display: block; text-decoration: none;
-        border: 1px solid var(--line); border-radius: var(--radius);
-        padding: 26px 28px;
-        background: rgba(244,242,237,0.02);
-        transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+      .liquid-copy .lc-handle {
+        display: flex; align-items: center; padding: 0 30px 0 24px;
+        font-size: 19px; font-weight: 600; letter-spacing: 0.01em; user-select: text;
       }
-      .contact-link:hover { border-color: var(--accent); background: rgba(201,154,31,0.10); transform: translateY(-4px); }
-      .contact-link .cl-label {
-        font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em;
-        text-transform: uppercase; color: var(--ink-faint);
-        display: flex; justify-content: space-between; align-items: center;
+      .liquid-copy .lc-check { display: none; align-items: center; gap: 8px; padding: 0 30px 0 24px; font-size: 17px; font-weight: 600; }
+      .liquid-copy.copied { background: linear-gradient(180deg, rgba(67,69,174,0.92), rgba(46,48,128,0.95)); transform: scaleX(0.94) scaleY(1.05); }
+      .liquid-copy.copied .lc-handle { display: none; }
+      .liquid-copy.copied .lc-check { display: flex; }
+      .lc-chip {
+        position: absolute; left: 50%; top: 0; transform: translate(-50%, 16px) scale(0.6);
+        opacity: 0; pointer-events: none; white-space: nowrap;
+        display: flex; align-items: center; gap: 8px;
+        padding: 9px 18px; border-radius: 999px; background: var(--glass); color: #fff;
+        font-size: 14px; font-weight: 600; box-shadow: var(--glass-rim);
+        transition: transform 0.65s var(--spring), opacity 0.3s ease;
       }
-      .contact-link .cl-label .arr { font-size: 16px; color: var(--ink-dim); transition: transform 0.3s ease, color 0.3s ease; }
-      .contact-link:hover .cl-label .arr { transform: translate(3px,-3px); color: var(--accent); }
-      .contact-link .cl-value {
-        display: block; margin-top: 14px;
-        font-size: clamp(21px, 2.4vw, 27px); font-weight: 800; letter-spacing: -0.015em;
+      .lc-chip .cdot { width: 9px; height: 9px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 3px rgba(67,69,174,0.35); }
+      .lc-chip small {
+        position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+        font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.55);
       }
+      .liquid-copy-wrap.copied .lc-chip { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      .lc-bubble {
+        position: absolute; border-radius: 50%; pointer-events: none; opacity: 0;
+        background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.95), rgba(67,69,174,0.55) 70%);
+      }
+      .liquid-copy-wrap.copied .lc-bubble { animation: bubble-up 1s ease-out forwards; }
+      @keyframes bubble-up {
+        0% { opacity: 0; transform: translateY(6px) scale(0.5); }
+        25% { opacity: 1; }
+        100% { opacity: 0; transform: translate(14px, -46px) scale(1); }
+      }
+      .lc-hint { margin: 14px 4px 0; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+
+      /* Share Bloom */
+      .share-wrap { position: relative; padding-top: 54px; }
+      .share-pill {
+        display: inline-flex; align-items: center; gap: 9px; cursor: pointer; border: none;
+        padding: 17px 30px; border-radius: 999px; background: var(--glass); color: #fff;
+        font-family: var(--font); font-size: 15px; font-weight: 600;
+        box-shadow: var(--glass-rim); min-height: 58px;
+        transition: transform 0.5s var(--spring), background 0.4s ease;
+      }
+      .share-pill:active { transform: scale(0.96); }
+      .share-pill.confirmed { background: linear-gradient(180deg, rgba(5,99,145,0.92), rgba(4,70,104,0.95)); transform: scaleX(0.92) scaleY(1.06); }
+      .share-orbs { position: absolute; left: 50%; bottom: calc(100% - 44px); width: 0; height: 0; }
+      .orb {
+        position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--glass); color: #fff; text-decoration: none;
+        box-shadow: var(--glass-rim);
+        transform: translate(-50%, 10px) scale(0.3); opacity: 0; pointer-events: none;
+        transition: transform 0.6s var(--spring), opacity 0.25s ease;
+      }
+      .orb svg { width: 22px; height: 22px; fill: currentColor; }
+      .share-wrap.open .orb { opacity: 1; pointer-events: auto; }
+      .share-wrap.open .orb:nth-child(1) { transform: translate(calc(-50% - 74px), -34px) scale(1); transition-delay: 0s; }
+      .share-wrap.open .orb:nth-child(2) { transform: translate(-50%, -58px) scale(1); transition-delay: 0.07s; }
+      .share-wrap.open .orb:nth-child(3) { transform: translate(calc(-50% + 74px), -34px) scale(1); transition-delay: 0.14s; }
+      .orb:hover { color: #fff; filter: brightness(1.35); }
 
       footer {
-        border-top: 1px solid rgba(238, 240, 221, 0.18);
-        padding: 26px var(--pad) 34px;
-        display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-        font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
-        text-transform: uppercase; color: #8b987c;
-        background: #1d3325;
+        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+        padding: 30px var(--pad); background: #050607; color: rgba(255,255,255,0.65); border-top: 1px solid rgba(255,255,255,0.12);
+        font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
       }
-      footer a { text-decoration: none; padding: 6px 0; }
-      footer a:hover { color: #eef0dd; }
-
-      .parallax { will-change: transform; }
+      footer a { color: #fff; text-decoration: none; }
+      footer a:hover { color: var(--red); }
 
       @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
         html { scroll-behavior: auto; }
-        .reveal { opacity: 1; transform: none; filter: none; }
-        .hero-inner, .site-nav, .portrait { opacity: 1; }
         .boot { display: none; }
+        .roll > span, .btn-liquid::before, .orb, .lc-chip, .liquid-copy, .share-pill { transition: none; }
+        .liquid-copy-wrap.copied .lc-bubble { animation: none; }
       }
-      /* ---------- v3: layered paper washes, lit hero, dark work ---------- */
-      body {
-        background-image:
-          radial-gradient(1100px 620px at 88% -5%, rgba(168,124,20,0.09), rgba(168,124,20,0) 60%),
-          radial-gradient(900px 700px at -12% 34%, rgba(29,51,37,0.07), rgba(29,51,37,0) 55%);
-        background-attachment: fixed;
-      }
-      #top {
-        background:
-          radial-gradient(1000px 560px at 78% 8%, rgba(168,124,20,0.13), rgba(168,124,20,0) 55%),
-          radial-gradient(760px 520px at 8% 92%, rgba(29,51,37,0.10), rgba(29,51,37,0) 60%);
-      }
-      #work {
-        background:
-          radial-gradient(900px 480px at 82% 0%, rgba(168,124,20,0.16), rgba(168,124,20,0) 55%),
-          linear-gradient(180deg, #14231a 0%, #1d3325 100%);
-        color: #ece5cf;
-      }
-      #work .section-title { color: #ece5cf; }
-      #work .section-num { color: rgba(236,229,207,0.55); }
-      #work .section-head p, #work .rule-note { color: rgba(236,229,207,0.66); }
-      #work .ghost { color: rgba(236,229,207,0.05); }
-      #work .project {
-        background: #22382a;
-        border-color: rgba(236,229,207,0.16);
-        color: #ece5cf;
-      }
-      #work .project h3, #work .project h4 { color: #ece5cf; }
-      #work .project p { color: rgba(236,229,207,0.78); }
-      #work .project-meta { border-top-color: rgba(236,229,207,0.16); }
-      #work .project-tags span { color: rgba(236,229,207,0.62); }
-      #work .project a { color: #ece5cf; }
-
-      /* ---------- typographic project visuals (no fake screenshots) ---------- */
-      .project-visual {
-        margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 24px;
-        height: 190px; overflow: hidden; position: relative;
-        border-bottom: 1px solid var(--line);
-        transform: translateZ(10px);
-        font-family: var(--mono);
-      }
-      .hcard-visual { height: clamp(150px, 22vh, 230px); overflow: hidden; position: relative; flex: none; font-family: var(--mono); }
-      @media (max-width: 820px) { .project-visual { height: 170px; } }
-      .project-links { display: flex; gap: 18px; flex-wrap: wrap; }
-
-      /* Munafa Mitra — printed kirana bill */
-      .vis-receipt { background: #ded3b3; display: flex; align-items: center; justify-content: center; }
-      .vis-receipt .bill {
-        width: min(250px, 72%); background: #fffdf2; color: #1d3325;
-        padding: 16px 18px 20px; transform: rotate(-2deg);
-        box-shadow: 0 14px 28px rgba(20,35,26,0.28);
-        clip-path: polygon(0 0,100% 0,100% calc(100% - 7px),95% 100%,90% calc(100% - 7px),85% 100%,80% calc(100% - 7px),75% 100%,70% calc(100% - 7px),65% 100%,60% calc(100% - 7px),55% 100%,50% calc(100% - 7px),45% 100%,40% calc(100% - 7px),35% 100%,30% calc(100% - 7px),25% 100%,20% calc(100% - 7px),15% 100%,10% calc(100% - 7px),5% 100%,0 calc(100% - 7px));
-      }
-      .vis-receipt .bill-head { text-align: center; font-size: 11px; letter-spacing: 0.22em; padding-bottom: 9px; border-bottom: 1px dashed rgba(29,51,37,0.4); margin-bottom: 9px; }
-      .vis-receipt .row { display: flex; align-items: baseline; gap: 6px; font-size: 11.5px; line-height: 1.9; }
-      .vis-receipt .row i { flex: 1; border-bottom: 1px dotted rgba(29,51,37,0.45); }
-      .vis-receipt .row.total { border-top: 1px dashed rgba(29,51,37,0.4); margin-top: 7px; padding-top: 7px; font-weight: 700; letter-spacing: 0.08em; }
-      .vis-receipt .row.total b { color: #a87c14; }
-
-      /* Alrin Linux — real wallpaper + logo */
-      .vis-linux { background: #14090b; }
-      .vis-linux .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 38%; filter: grayscale(0.32) contrast(1.05); }
-      .vis-linux .logo { position: absolute; left: 16px; bottom: 12px; height: 76px; width: auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55)); }
-      .vis-linux .chip { position: absolute; right: 14px; bottom: 14px; background: #14231a; color: #ece5cf; font-size: 10px; letter-spacing: 0.18em; padding: 6px 10px; }
-
-      /* Anime Auto Downloader — queue */
-      .vis-download { background: #16281d; color: #ece5cf; display: flex; align-items: center; gap: clamp(18px, 4vw, 38px); padding: 0 clamp(22px, 4vw, 44px); }
-      .vis-download .arrow { font-family: var(--display); font-size: clamp(84px, 10vw, 118px); line-height: 1; color: #c99a1f; }
-      .vis-download .queue { flex: 1; min-width: 0; font-size: 12px; letter-spacing: 0.06em; }
-      .vis-download .qrow { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px solid rgba(236,229,207,0.16); white-space: nowrap; overflow: hidden; }
-      .vis-download .qrow .st { color: #a9b294; }
-      .vis-download .qrow .st.done { color: #c99a1f; }
-      .vis-download .bar { height: 5px; background: rgba(236,229,207,0.18); margin-top: 12px; }
-      .vis-download .bar i { display: block; height: 100%; width: 78%; background: #c99a1f; }
-
-      /* Port scanner — sweep over ports */
-      .vis-scan { background: #101d15; color: rgba(236,229,207,0.55); }
-      .vis-scan .ports { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); align-content: center; gap: 14px 10px; padding: 0 clamp(20px, 4vw, 42px); font-size: 13px; letter-spacing: 0.08em; }
-      .vis-scan .ports b { color: #ece5cf; font-weight: 400; }
-      .vis-scan .ports .open { color: #14231a; background: #c99a1f; padding: 1px 6px; justify-self: start; font-weight: 700; }
-      .vis-scan .sweep { position: absolute; top: 0; bottom: 0; left: 63%; width: 2px; background: #c99a1f; box-shadow: 0 0 18px 3px rgba(201,154,31,0.55); }
-      .vis-scan .ring { position: absolute; right: -70px; top: 50%; transform: translateY(-50%); border: 1px solid rgba(236,229,207,0.22); border-radius: 50%; }
-      .vis-scan .ring.r1 { width: 190px; height: 190px; }
-      .vis-scan .ring.r2 { width: 300px; height: 300px; border-color: rgba(236,229,207,0.12); }
-
-      /* ZeroTrace Root — paper + outlined zero */
-      .vis-zero { background: #ece5cf; color: #1d3325; }
-      .vis-zero .zero { position: absolute; right: clamp(8px, 3vw, 34px); top: 50%; transform: translateY(-52%); font-family: var(--display); font-size: clamp(150px, 17vw, 205px); line-height: 1; color: transparent; -webkit-text-stroke: 3px #1d3325; }
-      .vis-zero .lines { position: absolute; left: clamp(22px, 4vw, 44px); top: 50%; transform: translateY(-50%); font-size: 13px; letter-spacing: 0.1em; line-height: 2.1; }
-      .vis-zero .lines b { color: #a87c14; font-weight: 700; }
     </style>
   </head>
   <body>
 
-    <!-- Opening: reel 3's drop sequence, animation only, full-screen
-         on black — ball, stick, tilted "!", tumbling letters, the name,
-         a scramble into PORTFOLIO, then the role line. Tap to skip. -->
+    <!-- Boot intro: under a second, tap or scroll to skip -->
     <div class="boot" id="boot" aria-hidden="true" title="Skip intro">
-      <div class="boot-glow"></div>
-      <div class="boot-halo"></div>
-      <div class="boot-dots"></div>
-      <div class="boot-dot"></div>
-      <div class="boot-stage">
-        <div class="boot-name" id="bootName">
-          <span class="bl" style="--d:1.02s">L</span><span class="bl" style="--d:1.13s">U</span><span class="boot-bang" id="bootBang"><span class="bang-stick"></span><span class="bang-ball"></span><span class="bang-letter">L</span></span><span class="bl" style="--d:1.52s">A</span><span class="bl sp"> </span><span class="bl" style="--d:1.63s">C</span><span class="bl" style="--d:1.70s">O</span><span class="bl" style="--d:1.77s">D</span><span class="bl" style="--d:1.84s">E</span><span class="bl" style="--d:1.91s">R</span>
-        </div>
-        <div class="boot-word-wrap">
-          <div class="boot-word" id="bootWord">PORTCODER</div>
-          <div class="boot-role"><strong>Web</strong> <em>Developer</em></div>
-        </div>
+      <div>
+        <div class="boot-name">Lula Coder<span class="rdot">.</span></div>
+        <div class="boot-role">Web Developer</div>
       </div>
-      <div class="boot-skip">Tap to skip</div>
     </div>
 
-    <div class="grain" aria-hidden="true"></div>
-    <div class="progress" id="progress" aria-hidden="true"></div>
-
-    <nav class="site-nav">
+    <nav class="site-nav" id="siteNav" aria-label="Main">
       <a class="wordmark" href="#top">Lula<span>.</span>Coder</a>
       <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#explore">Explore</a>
-        <a href="#work">Work</a>
-        <a href="#contact">Contact</a>
+        <a href="#work"><span class="roll"><span>Work</span><span>Work</span></span></a>
+        <a href="#services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+        <a href="#about"><span class="roll"><span>About</span><span>About</span></span></a>
+        <a href="#contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
       </div>
-      <div class="nav-status"><span class="status-dot"></span> Open for projects</div>
+      <div class="nav-status"><span class="status-dot"></span><span class="st-text">Open for projects</span></div>
     </nav>
 
     <!-- ============ HERO ============ -->
     <header class="hero" id="top">
-      <div class="hero-dots" aria-hidden="true"></div>
-      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-top">
+        <span class="role-pill"><span class="dot"></span><span id="roleText">Web Developer</span></span>
+        <span class="hero-coords">Folio — 2026 / Websites &amp; Bots</span>
+      </div>
 
-      <div class="hero-inner">
-        <div class="hero-top">
-          <div class="role-pill">
-            <span class="dot"></span>
-            <span class="role-text" id="roleText">Web Developer</span>
-          </div>
-          <span class="hero-coords">Folio — 2026 / Websites &amp; Bots</span>
-        </div>
-
-        <div class="hero-stage">
-          <h1 class="mega" aria-label="Portfolio — Lula Coder">
-            <span class="mrow">Port</span>
-            <span class="mrow mrow-outline">Folio<span class="mdot">.</span></span>
+      <div class="hero-stage">
+        <div>
+          <h1 class="mega" aria-label="Lula Coder">
+            <span class="mrow">Lula</span>
+            <span class="mrow mrow-outline">Coder<span class="mdot">.</span></span>
+            <span class="katana" aria-hidden="true"></span>
           </h1>
-          <figure class="portrait">
-            <div class="photo-frame">
-              <span class="photo-tape" aria-hidden="true"></span>
-              <img fetchpriority="high" decoding="async" src="assets/img-a7417668248e.webp" alt="Black-and-white manga portrait of Lula Coder — a boy with messy black hair and a scarf, drawn in screentone" />
-              <span class="photo-caption">off duty, briefly.</span>
-            </div>
-          </figure>
           <div class="hero-nameplate">
-            <span class="np-name">Lula Coder</span>
-            <span class="np-tag">Vol. 01 — 2026</span>
-            <span class="hand-note">← that's me, hi.</span>
+            <span class="np-name">Web Developer</span>
+            <span>Vol. 01 — 2026</span>
           </div>
         </div>
-
-        <div class="hero-sub">
-          <p class="hero-tagline">
-            I build modern websites for <em>businesses &amp; creators</em>, and
-            Telegram bots for automation.
-          </p>
-          <div class="hero-cta">
-            <a class="ignition-btn" href="#work" data-shader-button="ignition" data-mode="dark" data-hue="0" data-saturation="1" data-brightness="1" aria-label="See the work">
-              <span class="ignition-inner">
-                <canvas class="ignition-gl" aria-hidden="true"></canvas>
-                <span class="ignition-label">See the work</span>
-              </span>
-            </a>
-            <a class="btn btn-ghost" href="#contact">Start a project</a>
+        <figure class="portrait">
+          <div class="photo-frame">
+            <img fetchpriority="high" decoding="async" src="assets/img-a7417668248e.webp" alt="Black-and-white manga portrait of Lula Coder — a boy with messy black hair and a scarf, drawn in screentone" />
+            <span class="photo-caption">that's me, hi.</span>
           </div>
+        </figure>
+      </div>
+
+      <div class="hero-sub">
+        <p class="hero-tagline">
+Websites for businesses and <em>creators</em>, plus Telegram bots for automation.
+        </p>
+        <div class="hero-cta">
+          <a class="btn-primary magnetic" href="#work"><span class="btn-label">See the work</span></a>
+          <a class="btn-liquid" href="#contact"><span>Start a project</span></a>
         </div>
       </div>
 
       <div class="hero-foot">
-        <span class="scroll-cue">Scroll <span class="arrow">↓</span></span>
+        <span>Scroll ↓</span>
         <span>Python · JavaScript · HTML · CSS</span>
       </div>
     </header>
 
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marqueeTrack">
-        <span>Websites</span><span class="sep">✦</span>
-        <span class="hollow">Telegram Bots</span><span class="sep">✦</span>
-        <span>Automation</span><span class="sep">✦</span>
-        <span class="hollow">Online Stores</span><span class="sep">✦</span>
-        <span>UI Design</span><span class="sep">✦</span>
+    <!-- ============ SELECTED WORK ============ -->
+    <section id="work">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2 class="section-title">Selected Work</h2>
+        <span class="rule-note">Built &amp; running</span>
       </div>
-    </div>
+
+      <div class="projects-grid">
+        <article class="project wide">
+          <div class="visual vis-dark vis-robin" aria-hidden="true"><span class="big">Robin<i>.</i></span><span class="tag">AI assistant · ~50 channels · one chat</span></div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-idx">P—01</span><span>AI Bot · Flagship</span>
+              <span class="status"><i></i>Private</span>
+            </div>
+            <h3>Robin</h3>
+            <p>An AI Telegram bot that manages my ~50-channel ANIME SHIT network from one private chat — scheduling and posting daily content, renaming and captioning files, generating thumbnails, searching the web and creating images, all through plain conversation. Open source, with a multi-provider AI fallback chain.</p>
+            <div class="project-meta">
+              <div class="project-tags"><span>Python</span><span>aiogram</span><span>LLM tools</span><span>SQLite</span></div>
+              <div class="project-links"><a class="project-link" href="https://github.com/lula-coder02/robin-bot" target="_blank" rel="noopener">Source <span class="arr">↗</span></a></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="visual vis-linux"><img class="bg" loading="lazy" decoding="async" src="assets/alrin-linux-wallpaper.webp" alt="Alrin Linux wallpaper — a samurai silhouette under a red moon" /><img class="logo" loading="lazy" decoding="async" src="assets/alrin-linux-logo.webp" alt="Alrin Linux logo" /><span class="chip">DEBIAN · XFCE</span></div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-idx">P—02</span><span>Linux Distro</span>
+              <span class="status progress"><i></i>In progress</span>
+            </div>
+            <h3>Alrin Linux</h3>
+            <p>My own lightweight Linux distribution — a Mac-style desktop on Debian trixie with XFCE and a Calamares installer, tuned to stay fast on modest hardware.</p>
+            <div class="project-meta">
+              <div class="project-tags"><span>Debian</span><span>XFCE</span><span>Calamares</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="visual vis-receipt" aria-hidden="true"><div class="bill">
+            <div class="bill-head">MUNAFA MITRA</div>
+            <div class="row"><span>Atta 10kg</span><i></i><span>420</span></div>
+            <div class="row"><span>Chai patti</span><i></i><span>140</span></div>
+            <div class="row"><span>Udhaar khata</span><i></i><span>—</span></div>
+            <div class="row total"><span>TOTAL</span><i></i><b>₹560</b></div>
+          </div></div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-idx">P—03</span><span>Web App</span>
+              <span class="status live"><i></i>Live</span>
+            </div>
+            <h3>Munafa Mitra</h3>
+            <p>A billing and profit tracker built for small kirana shops — barcode billing, cash, UPI and udhaar payments, stock and daily profit in one phone-friendly web app. Built in 48 hours for the Rack It Up 2026 hackathon, and live now.</p>
+            <div class="project-meta">
+              <div class="project-tags"><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
+              <div class="project-links">
+                <a class="project-link" href="https://munafa-mitra.onrender.com" target="_blank" rel="noopener">Live <span class="arr">↗</span></a>
+                <a class="project-link" href="https://github.com/lula-coder02/Munafa_mitra" target="_blank" rel="noopener">Source <span class="arr">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="visual vis-dark vis-queue" aria-hidden="true">
+            <div class="qrow"><span>/dl episode 12</span><span class="st">720p</span></div>
+            <div class="qrow"><span>downloading…</span><span class="st">78%</span></div>
+            <div class="qrow"><span>sent to your channel</span><span class="st done">done ✓</span></div>
+            <div class="qbar"><i></i></div>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-idx">P—04</span><span>Telegram Bot</span>
+              <span class="status"><i></i>Private</span>
+            </div>
+            <h3>Anime Auto Downloader</h3>
+            <p>A Telegram bot that fetches anime episodes on manual command — pick 480p, 720p or 1080p and it delivers the file straight to your own per-user channel. Auto-download stays off; you ask, it fetches.</p>
+            <div class="project-meta">
+              <div class="project-tags"><span>Python</span><span>Pyrogram</span><span>Telegram</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="visual vis-dark vis-scan" aria-hidden="true"><div class="ports"><span>21</span><b>22</b><span>25</span><span>53</span><b>80</b><span>110</span><span>143</span><span class="open">443</span><span>993</span><span>3306</span><span>5432</span><b>8080</b><span>8443</span><span>27017</span><span>3389</span><span>5900</span><span>6379</span><span>9000</span></div></div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-idx">P—05</span><span>Security Tool</span>
+              <span class="status"><i></i>Private</span>
+            </div>
+            <h3>Alrin Port Scanner</h3>
+            <p>A fast port scanner with two faces — a scriptable command-line tool and a PySide6 desktop GUI — for checking what is open on a host in seconds.</p>
+            <div class="project-meta">
+              <div class="project-tags"><span>Python</span><span>PySide6</span><span>CLI + GUI</span></div>
+            </div>
+          </div>
+        </article>
+
+
+        <article class="project">
+          <div class="visual vis-dark vis-caption" aria-hidden="true">
+            <div class="cap-line"><span class="k">SERIES</span><span class="hl">Naruto Shippuden</span></div>
+            <div class="cap-line"><span class="k">EPISODE</span><span>S21 · E431</span></div>
+            <div class="cap-line"><span class="k">QUALITY</span><span>1080p · Hindi</span></div>
+            <div class="cap-line"><span class="k">COVER</span><span class="hl">attached ✓</span></div>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-idx">P—06</span><span>Telegram Bot</span>
+              <span class="status"><i></i>Private</span>
+            </div>
+            <h3>Auto Caption Bot</h3>
+            <p>Watches configured channels and automatically rewrites episode captions into a consistent branded format — series, season, episode, quality, language — and attaches the channel's cover art to native videos.</p>
+            <div class="project-meta">
+              <div class="project-tags"><span>Python</span><span>Automation</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="visual vis-dark vis-chat" aria-hidden="true">
+            <div class="bubble them">bhai sticker bana de is photo ka</div>
+            <div class="bubble me">ho gaya, bhej diya ✓</div>
+            <div class="bubble them">voice note bhi text kar de</div>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-idx">P—07</span><span>WhatsApp Bot</span>
+              <span class="status"><i></i>Private</span>
+            </div>
+            <h3>WhatsApp Bot</h3>
+            <p>An AI assistant on WhatsApp with a Hinglish personality: auto-replies when the owner is busy, manages groups, makes stickers, transcribes voice notes, fetches photos and files, and runs scheduled repeat messages.</p>
+            <div class="project-meta">
+              <div class="project-tags"><span>JavaScript</span><span>Node.js</span><span>Baileys</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="visual vis-browser" aria-hidden="true"><div class="browser">
+            <div class="browser-bar"><i></i><i></i><i></i><span class="url">flowbitweb</span></div>
+            <div class="browser-body">
+              <div class="t">Flow<span>Bit</span>Web</div>
+              <div class="ln"></div><div class="ln short"></div>
+              <div class="pill"></div>
+            </div>
+          </div></div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-idx">P—08</span><span>Website</span>
+              <span class="status"><i></i>Private</span>
+            </div>
+            <h3>FlowBitWeb</h3>
+            <p>A complete website build with a homepage, login and signup flows, and user account pages — front end and server working together as one product.</p>
+            <div class="project-meta">
+              <div class="project-tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="visual vis-dark vis-network" aria-hidden="true"><span class="big">Anime<br /><span>Shit</span></span><span class="tag">~50 channels · main channel ~1.5K subscribers</span></div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-idx">P—09</span><span>Network</span>
+              <span class="status live"><i></i>Live</span>
+            </div>
+            <h3>ANIME SHIT</h3>
+            <p>The Telegram network behind the bots: around 50 channels for anime releases, movies and schedules. The main channel, @Anime_Shit_main, sits at roughly 1.5K subscribers — and it's the live testing ground every tool above was built for.</p>
+            <div class="project-meta">
+              <div class="project-tags"><span>Telegram</span><span>~50 channels</span></div>
+              <div class="project-links"><a class="project-link" href="https://t.me/Anime_Shit_main" target="_blank" rel="noopener">Channel <span class="arr">↗</span></a></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Services</h2>
+        <span class="rule-note">What you can hire me for</span>
+      </div>
+
+      <div class="service-list">
+        <article class="service">
+          <span class="service-num">/01</span>
+          <h3>Business Websites</h3>
+          <p>Fast, clear pages with services and contact one tap away.</p>
+        </article>
+        <article class="service">
+          <span class="service-num">/02</span>
+          <h3>Portfolio Sites</h3>
+          <p>Your projects up front, built around your work — not a template.</p>
+        </article>
+        <article class="service">
+          <span class="service-num">/03</span>
+          <h3>Online Stores</h3>
+          <p>Clean catalogues, clear pricing, and a simple checkout path.</p>
+        </article>
+        <article class="service">
+          <span class="service-num">/04</span>
+          <h3>Restaurant Sites</h3>
+          <p>Readable menus, photos, timings, location and ordering up front.</p>
+        </article>
+        <article class="service">
+          <span class="service-num">/05</span>
+          <h3>Telegram Bots &amp; Automation</h3>
+          <p>Bots for channels, captions, posting and repetitive work.</p>
+        </article>
+      </div>
+    </section>
 
     <!-- ============ ABOUT ============ -->
     <section id="about">
-      <div class="ghost" data-drift="70" aria-hidden="true">Profile</div>
-      <div class="section-head reveal" data-dir="left">
-        <span class="section-num">01</span>
+      <div class="section-head">
+        <span class="section-num">03</span>
         <h2 class="section-title">About</h2>
         <span class="rule-note">The developer</span>
       </div>
 
       <div class="about-grid">
         <div>
-          <p class="about-lede reveal">
-            Websites that load fast and look expensive. Bots that quietly do
-            the boring work. <span class="dim">That is the whole pitch —</span>
-            everything else is <span class="acc">proof of work.</span>
+          <p class="about-lede">
+Websites that load fast. Bots that quietly do the boring work.
+            Everything else is <span class="acc">proof.</span>
           </p>
-          <p class="about-body reveal" data-delay="1">
-            I'm <strong>Lula Coder</strong>, a web developer who builds sites for
-            businesses and creators — and automation on the side that turned into
-            a second specialty. My bots run real infrastructure: one AI assistant
-            manages a network of <strong>around 50 Telegram channels</strong> from a
-            single chat, and my channel network, <strong>ANIME SHIT</strong>, reaches
-            an audience of roughly <strong>1.5K subscribers</strong> on its main channel.
+          <p class="about-body">
+I'm <strong>Lula Coder</strong>, a web developer building websites for
+            businesses and creators, and Telegram bots for automation.
           </p>
-          <p class="about-body reveal" data-delay="2">
-            The same standard applies to both halves of the work: clean code,
-            deliberate design, and nothing shipped until it holds up on a phone
-            screen as well as it does on a monitor.
+          <p class="about-body">
+Clean code, deliberate design, and nothing shipped until it holds up
+            on a phone as well as on a monitor.
           </p>
         </div>
 
-        <div class="reveal" data-delay="1">
-          <figure class="about-photo">
-            <div class="tilt">
-              <img loading="lazy" decoding="async" src="assets/img-e888c78fa716.webp" alt="A young man in a cream sweatshirt standing in a narrow cobblestone alley between old stone buildings" />
-              <figcaption>out &amp; about, mostly</figcaption>
-            </div>
-          </figure>
+        <div >
           <p class="stack-title">Core stack</p>
           <ul class="stack-list">
             <li>Python <small>bots · automation</small></li>
@@ -1362,325 +845,51 @@
       </div>
     </section>
 
-    <!-- ============ SERVICES ============ -->
-    <section id="services">
-      <div class="ghost ghost-r" data-drift="-70" aria-hidden="true">Craft</div>
-      <div class="section-head reveal" data-dir="left">
-        <span class="section-num">02</span>
-        <h2 class="section-title">Services</h2>
-        <span class="rule-note">What you can hire me for</span>
-      </div>
-
-      <div class="service-list">
-        <article class="service reveal" data-dir="left">
-          <span class="service-num">/01</span>
-          <h3>Business Websites</h3>
-          <p>A fast, credible home for your business — clear pages, your services up front, and contact details one tap away on any device.</p>
-          <span class="go">↗</span>
-        </article>
-        <article class="service reveal" data-dir="right">
-          <span class="service-num">/02</span>
-          <h3>Portfolio Sites</h3>
-          <p>A personal site that makes your work look as good as it is — built around your projects, not around a template.</p>
-          <span class="go">↗</span>
-        </article>
-        <article class="service reveal" data-dir="left">
-          <span class="service-num">/03</span>
-          <h3>Online Stores</h3>
-          <p>Product pages that sell: clean catalogues, clear pricing, and a checkout path with no friction in it.</p>
-          <span class="go">↗</span>
-        </article>
-        <article class="service reveal" data-dir="right">
-          <span class="service-num">/04</span>
-          <h3>Restaurant Sites</h3>
-          <p>Menus people can actually read on a phone, photos up front, and timings, location and ordering impossible to miss.</p>
-          <span class="go">↗</span>
-        </article>
-        <article class="service reveal" data-dir="left">
-          <span class="service-num">/05</span>
-          <h3>Telegram Bots &amp; Automation</h3>
-          <p>Custom bots that manage channels, caption and post content, answer people, and take repetitive work off your plate — running around the clock.</p>
-          <span class="go">↗</span>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ EXPLORE — arc carousel ============
-         Keep scrolling down; this panel pins and the five cards,
-         fanned along a circular arc, swing through the centre
-         one by one as the arc rotates with the scroll. -->
-    <section class="hscroll" id="explore" aria-label="Explore the work — scroll to swing the cards around the arc">
-      <div class="hscroll-sticky">
-        <div class="hscroll-head">
-          <div>
-            <p class="hscroll-kicker">Selected work — the tour</p>
-            <h2 class="hscroll-title">Explore<br /><span class="outline">Sideways</span></h2>
-          </div>
-          <span class="hscroll-hint">keep scrolling — they swing round the arc →</span>
-        </div>
-
-        <div class="hscroll-viewport">
-          <div class="hscroll-track" id="hscrollTrack">
-            <article class="hcard">
-              <div class="hcard-photo"><img loading="lazy" decoding="async" src="assets/img-826aded16147.webp" alt="Close-up of hands typing on a smartphone" /></div>
-              <div class="hcard-body">
-                <div class="hcard-top"><span>AI Bot · Flagship</span><span class="idx">01 / 05</span></div>
-                <h3>Robin</h3>
-                <p>One AI assistant running a ~50-channel Telegram network from a single chat — posting, captions, thumbnails and web search.</p>
-                <a class="hcard-link" href="https://github.com/lula-coder02/robin-bot" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-
-            <article class="hcard">
-              <div class="hcard-visual vis-receipt" aria-hidden="true"><div class="bill">
-            <div class="bill-head">MUNAFA MITRA</div>
-            <div class="row"><span>Atta 10kg</span><i></i><span>420</span></div>
-            <div class="row"><span>Chai patti</span><i></i><span>140</span></div>
-            <div class="row"><span>Udhaar khata</span><i></i><span>—</span></div>
-            <div class="row total"><span>TOTAL</span><i></i><b>₹560</b></div>
-          </div></div>
-              <div class="hcard-body">
-                <div class="hcard-top"><span>Web App · Live</span><span class="idx">02 / 05</span></div>
-                <h3>Munafa Mitra</h3>
-                <p>Billing, udhaar khata and daily profit for small kirana shops — barcode billing and UPI payments in one phone-friendly web app.</p>
-                <a class="hcard-link" href="https://munafa-mitra.onrender.com" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-
-            <article class="hcard">
-              <div class="hcard-visual vis-linux"><img class="bg" loading="lazy" decoding="async" src="assets/alrin-linux-wallpaper.webp" alt="Alrin Linux wallpaper — a samurai silhouette under a red moon" /><img class="logo" loading="lazy" decoding="async" src="assets/alrin-linux-logo.webp" alt="Alrin Linux logo" /><span class="chip">DEBIAN · XFCE</span></div>
-              <div class="hcard-body">
-                <div class="hcard-top"><span>Linux Distro</span><span class="idx">03 / 05</span></div>
-                <h3>Alrin Linux</h3>
-                <p>My own lightweight Linux distribution — a Mac-style desktop on Debian with XFCE, fast on modest hardware.</p>
-              </div>
-            </article>
-
-            <article class="hcard">
-              <div class="hcard-visual vis-download" aria-hidden="true"><span class="arrow">↓</span><div class="queue">
-            <div class="qrow"><span>new episode found</span><span class="st">queued</span></div>
-            <div class="qrow"><span>downloading…</span><span class="st">78%</span></div>
-            <div class="qrow"><span>saved to library</span><span class="st done">done ✓</span></div>
-            <div class="bar"><i></i></div>
-          </div></div>
-              <div class="hcard-body">
-                <div class="hcard-top"><span>Telegram Bot</span><span class="idx">04 / 05</span></div>
-                <h3>Anime Auto Downloader</h3>
-                <p>A Telegram bot that watches for new anime episodes and downloads them automatically — no manual hunting.</p>
-              </div>
-            </article>
-
-            <article class="hcard">
-              <div class="hcard-photo"><img loading="lazy" decoding="async" src="assets/img-a8be0e7e46c9.webp" alt="A lit glass cabinet packed with anime figurines" /></div>
-              <div class="hcard-body">
-                <div class="hcard-top"><span>Network</span><span class="idx">05 / 05</span></div>
-                <h3>ANIME SHIT</h3>
-                <p>Around 50 Telegram channels for anime releases, movies and schedules — the live testing ground every tool here was built for.</p>
-                <a class="hcard-link" href="https://t.me/Anime_Shit_main" target="_blank" rel="noopener">Channel <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="hscroll-progress" aria-hidden="true"><span id="hscrollBar"></span></div>
-      </div>
-    </section>
-
-    <!-- ============ PROJECTS ============ -->
-    <section id="work">
-      <div class="ghost" data-drift="70" aria-hidden="true">Selected</div>
-      <div class="section-head reveal" data-dir="left">
-        <span class="section-num">03</span>
-        <h2 class="section-title">Selected Work</h2>
-        <span class="rule-note">Built &amp; running</span>
-      </div>
-
-      <div class="projects-grid">
-        <article class="project wide reveal" data-tilt>
-          <div class="project-photo"><img loading="lazy" decoding="async" data-plx-img src="assets/img-826aded16147.webp" alt="Close-up of hands typing on a smartphone" /></div>
-          <div class="project-top">
-            <span class="project-idx">P—01</span>
-            <span class="project-kind">AI Bot · Flagship</span>
-          </div>
-          <h3>Robin</h3>
-          <p>An AI Telegram bot that manages my ~50-channel ANIME SHIT network from one private chat — scheduling and posting daily content, renaming and captioning files, generating thumbnails, searching the web and creating images, all through plain conversation. Open source, with a multi-provider AI fallback chain.</p>
-          <div class="project-meta">
-            <div class="project-tags"><span>Python</span><span>aiogram</span><span>LLM tools</span><span>SQLite</span></div>
-            <a class="project-link" href="https://github.com/lula-coder02/robin-bot" target="_blank" rel="noopener">Source <span class="arr">↗</span></a>
-          </div>
-        </article>
-
-        <article class="project reveal" data-tilt>
-          <div class="project-visual vis-receipt" aria-hidden="true"><div class="bill">
-            <div class="bill-head">MUNAFA MITRA</div>
-            <div class="row"><span>Atta 10kg</span><i></i><span>420</span></div>
-            <div class="row"><span>Chai patti</span><i></i><span>140</span></div>
-            <div class="row"><span>Udhaar khata</span><i></i><span>—</span></div>
-            <div class="row total"><span>TOTAL</span><i></i><b>₹560</b></div>
-          </div></div>
-          <div class="project-top">
-            <span class="project-idx">P—02</span>
-            <span class="project-kind">Web App · Live</span>
-          </div>
-          <h3>Munafa Mitra</h3>
-          <p>A billing and profit tracker built for small kirana shops — barcode billing, cash, UPI and udhaar payments, stock and daily profit in one phone-friendly web app. Built in 48 hours for the Rack It Up 2026 hackathon, and live now.</p>
-          <div class="project-meta">
-            <div class="project-tags"><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
-            <div class="project-links">
-              <a class="project-link" href="https://munafa-mitra.onrender.com" target="_blank" rel="noopener">Live <span class="arr">↗</span></a>
-              <a class="project-link" href="https://github.com/lula-coder02/Munafa_mitra" target="_blank" rel="noopener">Source <span class="arr">↗</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project reveal" data-delay="1" data-tilt>
-          <div class="project-visual vis-linux"><img class="bg" loading="lazy" decoding="async" src="assets/alrin-linux-wallpaper.webp" alt="Alrin Linux wallpaper — a samurai silhouette under a red moon" /><img class="logo" loading="lazy" decoding="async" src="assets/alrin-linux-logo.webp" alt="Alrin Linux logo" /><span class="chip">DEBIAN · XFCE</span></div>
-          <div class="project-top">
-            <span class="project-idx">P—03</span>
-            <span class="project-kind">Linux Distro</span>
-          </div>
-          <h3>Alrin Linux</h3>
-          <p>My own lightweight Linux distribution — a Mac-style desktop on Debian trixie with XFCE, tuned to stay fast on modest hardware, with a Calamares installer so anyone can set it up in minutes.</p>
-          <div class="project-meta">
-            <div class="project-tags"><span>Debian</span><span>XFCE</span><span>Calamares</span></div>
-          </div>
-        </article>
-
-        <article class="project reveal" data-tilt>
-          <div class="project-visual vis-download" aria-hidden="true"><span class="arrow">↓</span><div class="queue">
-            <div class="qrow"><span>new episode found</span><span class="st">queued</span></div>
-            <div class="qrow"><span>downloading…</span><span class="st">78%</span></div>
-            <div class="qrow"><span>saved to library</span><span class="st done">done ✓</span></div>
-            <div class="bar"><i></i></div>
-          </div></div>
-          <div class="project-top">
-            <span class="project-idx">P—04</span>
-            <span class="project-kind">Telegram Bot</span>
-          </div>
-          <h3>Anime Auto Downloader</h3>
-          <p>A Telegram bot that watches for new anime episodes and downloads them automatically, so the library stays current without anyone hunting for files by hand.</p>
-          <div class="project-meta">
-            <div class="project-tags"><span>Python</span><span>Pyrogram</span><span>Telegram</span></div>
-          </div>
-        </article>
-
-        <article class="project reveal" data-delay="1" data-tilt>
-          <div class="project-visual vis-scan" aria-hidden="true"><div class="ports"><span>21</span><b>22</b><span>25</span><span>53</span><b>80</b><span>110</span><span>143</span><span class="open">443</span><span>993</span><span>3306</span><span>5432</span><b>8080</b><span>8443</span><span>27017</span><span>3389</span><span>5900</span><span>6379</span><span>9000</span></div><span class="ring r2"></span><span class="ring r1"></span><span class="sweep"></span></div>
-          <div class="project-top">
-            <span class="project-idx">P—05</span>
-            <span class="project-kind">Security Tool</span>
-          </div>
-          <h3>Alrin Port Scanner</h3>
-          <p>A fast port scanner with two faces — a scriptable command-line tool and a PySide6 desktop GUI — for checking what is open on a host in seconds.</p>
-          <div class="project-meta">
-            <div class="project-tags"><span>Python</span><span>PySide6</span><span>CLI + GUI</span></div>
-          </div>
-        </article>
-
-        <article class="project reveal" data-tilt>
-          <div class="project-visual vis-zero" aria-hidden="true"><div class="lines">~/root<br /><b>zero</b> trace.<br />no clutter.</div><span class="zero">0</span></div>
-          <div class="project-top">
-            <span class="project-idx">P—06</span>
-            <span class="project-kind">Website</span>
-          </div>
-          <h3>ZeroTrace Root</h3>
-          <p>A dark, terminal-styled website — sharp typography, zero clutter, built and shipped as a complete front-end piece.</p>
-          <div class="project-meta">
-            <div class="project-tags"><span>Website</span><span>UI Design</span></div>
-            <a class="project-link" href="https://muse.ai/s/zerotrace-root-txa7fmsxl8wdxr/mLbtebWxzCrsnIw4FFoj4g7dW9F6BHiivAd1AgTNfSM" target="_blank" rel="noopener">Live <span class="arr">↗</span></a>
-          </div>
-        </article>
-
-
-        <article class="project reveal" data-delay="1" data-tilt>
-          <div class="project-photo"><img loading="lazy" decoding="async" data-plx-img src="assets/img-fffa8c9625cb.webp" alt="A professional cinema camera on a film set, in black and white" /></div>
-          <div class="project-top">
-            <span class="project-idx">P—07</span>
-            <span class="project-kind">Telegram Bot</span>
-          </div>
-          <h3>Auto Caption Bot</h3>
-          <p>Watches configured channels and automatically rewrites episode captions into a consistent branded format — series, season, episode, quality, language — and attaches the channel's cover art to native videos.</p>
-          <div class="project-meta">
-            <div class="project-tags"><span>Python</span><span>Automation</span></div>
-          </div>
-        </article>
-
-        <article class="project reveal" data-tilt>
-          <div class="project-photo"><img loading="lazy" decoding="async" data-plx-img src="assets/img-94553d6b9df3.webp" alt="A young man on a wet city sidewalk at night, looking at his phone" /></div>
-          <div class="project-top">
-            <span class="project-idx">P—08</span>
-            <span class="project-kind">WhatsApp Bot</span>
-          </div>
-          <h3>WhatsApp Bot</h3>
-          <p>An AI assistant on WhatsApp with a Hinglish personality: auto-replies when the owner is busy, manages groups, makes stickers, transcribes voice notes, fetches photos and files, and runs scheduled repeat messages.</p>
-          <div class="project-meta">
-            <div class="project-tags"><span>JavaScript</span><span>Node.js</span><span>Baileys</span></div>
-          </div>
-        </article>
-
-        <article class="project reveal" data-delay="1" data-tilt>
-          <div class="project-photo"><img loading="lazy" decoding="async" data-plx-img src="assets/img-135899bbebed.webp" alt="Tokyo Tower lit up above the Tokyo skyline at twilight" /></div>
-          <div class="project-top">
-            <span class="project-idx">P—09</span>
-            <span class="project-kind">Website</span>
-          </div>
-          <h3>FlowBitWeb</h3>
-          <p>A complete website build with a homepage, login and signup flows, and user account pages — front end and server working together as one product.</p>
-          <div class="project-meta">
-            <div class="project-tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
-          </div>
-        </article>
-
-        <article class="project wide reveal" data-tilt>
-          <div class="project-photo"><img loading="lazy" decoding="async" data-plx-img src="assets/img-a8be0e7e46c9.webp" alt="A lit glass cabinet packed with anime figurines" /></div>
-          <div class="project-top">
-            <span class="project-idx">P—10</span>
-            <span class="project-kind">Network</span>
-          </div>
-          <h3>ANIME SHIT</h3>
-          <p>The Telegram network behind the bots: around 50 channels for anime releases, movies and schedules. The main channel, @Anime_Shit_main, sits at roughly 1.5K subscribers — and it's the live testing ground every tool above was built for.</p>
-          <div class="project-meta">
-            <div class="project-tags"><span>Telegram</span><span>~50 channels</span></div>
-            <a class="project-link" href="https://t.me/Anime_Shit_main" target="_blank" rel="noopener">Channel <span class="arr">↗</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
     <!-- ============ CONTACT ============ -->
     <section class="contact" id="contact">
-      <div class="contact-glow" aria-hidden="true"></div>
-      <div class="contact-inner">
-        <p class="contact-kicker reveal">04 — Contact</p>
-        <h2 class="reveal" data-delay="1">Got a<br /><span class="outline">Project?</span></h2>
-        <p class="contact-sub reveal" data-delay="2">
-          <strong>Let's build it together.</strong> A website for your business,
-          a store, a portfolio — or a bot that does the work while you sleep.
-          Message me on any of these; Telegram is fastest.
-        </p>
+      <p class="contact-kicker">04 — Contact</p>
+      <h2 >Got a<br /><span class="outline">Project</span><span class="rdot">?</span></h2>
+      <p class="contact-sub">
+        <strong>Let's build it together.</strong> A website for your business,
+        a store, a portfolio — or a bot that does the work while you sleep.
+        Telegram is fastest.
+      </p>
 
-        <div class="contact-cta reveal" data-delay="2">
-          <a class="ignition-btn" href="https://t.me/dr_nginx" target="_blank" rel="noopener" data-shader-button="ignition" data-mode="dark" data-hue="0" data-saturation="1" data-brightness="1" aria-label="Start a project — message on Telegram">
-            <span class="ignition-inner">
-              <canvas class="ignition-gl" aria-hidden="true"></canvas>
-              <span class="ignition-label">Start a project</span>
+      <div class="contact-actions">
+        <a class="btn-primary magnetic" href="https://t.me/dr_nginx" target="_blank" rel="noopener"><span class="btn-label">Start a project ↗</span></a>
+
+        <div class="liquid-copy-wrap" id="liquidCopyWrap">
+          <span class="lc-chip" aria-hidden="true"><small>Clipboard ready</small><span class="cdot"></span>@dr_nginx</span>
+          <button class="liquid-copy" id="liquidCopy" type="button" aria-label="Copy Telegram handle @dr_nginx">
+            <span class="lc-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </span>
-          </a>
+            <span class="lc-handle">@dr_nginx</span>
+            <span class="lc-check" aria-hidden="true">✓ Copied</span>
+          </button>
+          <span class="lc-bubble" style="width:11px;height:11px;right:34px;top:44px" aria-hidden="true"></span>
+          <span class="lc-bubble" style="width:7px;height:7px;right:16px;top:52px;animation-delay:0.12s" aria-hidden="true"></span>
+          <span class="lc-bubble" style="width:8px;height:8px;right:52px;top:56px;animation-delay:0.22s" aria-hidden="true"></span>
+          <p class="lc-hint">Tap to copy · Telegram</p>
         </div>
 
-        <div class="contact-links">
-          <a class="contact-link reveal" href="https://t.me/dr_nginx" target="_blank" rel="noopener">
-            <span class="cl-label">Telegram <span class="arr">↗</span></span>
-            <span class="cl-value">@dr_nginx</span>
-          </a>
-          <a class="contact-link reveal" data-delay="1" href="https://github.com/lula-coder02" target="_blank" rel="noopener">
-            <span class="cl-label">GitHub <span class="arr">↗</span></span>
-            <span class="cl-value">lula-coder02</span>
-          </a>
-          <a class="contact-link reveal" data-delay="2" href="https://www.instagram.com/theysay_alrin" target="_blank" rel="noopener">
-            <span class="cl-label">Instagram <span class="arr">↗</span></span>
-            <span class="cl-value">@theysay_alrin</span>
-          </a>
+        <div class="share-wrap" id="shareWrap">
+          <div class="share-orbs">
+            <a class="orb" href="https://t.me/dr_nginx" target="_blank" rel="noopener" aria-label="Telegram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-5.6L20 5.5c.4-.4-.1-.6-.7-.2L6.6 12.4 1.2 10.7c-1.2-.4-1.2-1.2.2-1.7l21-8.1c1-.4 1.8.2 1.5 1.7Z"/></svg>
+            </a>
+            <a class="orb" href="https://github.com/lula-coder02" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+            </a>
+            <a class="orb" href="https://www.instagram.com/theysay_alrin" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg>
+            </a>
+          </div>
+          <button class="share-pill" id="sharePill" type="button" aria-expanded="false" aria-label="Show social links">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+            <span id="shareLabel">Socials</span>
+          </button>
+          <p class="lc-hint">Telegram · GitHub · Instagram</p>
         </div>
       </div>
     </section>
@@ -1695,449 +904,133 @@
       (function () {
         "use strict";
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var finePointer = window.matchMedia("(pointer: fine)").matches;
 
-        /* ---------- opening: reel 3's drop sequence ----------
-           0.0 black + glow + one tiny dot · 0.8 ball drops & settles ·
-           2.4 stick drops, tilted "!" complete · 3.2 "LU" tumbles in ·
-           4.0 the rest land around the "!" · 4.8 "!" straightens, dot
-           vanishes · 5.5 it merges away, clean name holds · 7.5 the
-           name scrambles into PORTFOLIO · 9.5 the role line lands ·
-           10.6 the page fades in. Click/tap skips. */
+        /* ---------- boot intro: max 1s, tap/scroll skip, once per session ---------- */
         var boot = document.getElementById("boot");
-        var seenBoot = false;
-        try { seenBoot = window.sessionStorage.getItem("lc-boot") === "1"; } catch (e) {}
-        if (reduced || seenBoot) {
-          document.body.classList.add("no-boot", "lit");
+        var seen = false;
+        try { seen = window.sessionStorage.getItem("lc-boot") === "1"; } catch (e) {}
+        if (reduced || seen || !boot) {
+          document.body.classList.add("no-boot");
+          if (boot) boot.remove();
         } else {
-          var bootTimers = [];
-          var bootEnded = false;
-          function at(ms, fn) { bootTimers.push(window.setTimeout(fn, ms)); }
-          function endBoot() {
-            if (bootEnded) return;
-            bootEnded = true;
+          var ended = false;
+          var endBoot = function () {
+            if (ended) return;
+            ended = true;
             try { window.sessionStorage.setItem("lc-boot", "1"); } catch (e) {}
-            bootTimers.forEach(function (t) { window.clearTimeout(t); });
-            document.body.classList.add("lit");
             boot.classList.add("done");
-            window.setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 900);
-          }
-          /* start with the "!" slot dead centre: shift the (invisible)
-             name line sideways by the bang's offset from screen centre,
-             then glide it back to centre as the letters land */
-          var nameEl = document.getElementById("bootName");
-          var bangEl = document.getElementById("bootBang");
-          if (nameEl && bangEl) {
-            nameEl.style.transition = "none";
-            var br = bangEl.getBoundingClientRect();
-            var dx = window.innerWidth / 2 - (br.left + br.width / 2);
-            nameEl.style.transform = "translateX(" + dx.toFixed(1) + "px)";
-            void nameEl.offsetWidth;
-            nameEl.style.transition = "";
-          }
-          at(1150, function () { if (nameEl) nameEl.style.transform = "translateX(0px)"; });
-          at(2050, function () { boot.classList.add("p-straight"); });
-          at(2350, function () { boot.classList.add("p-merge"); });
-          var wordEl = document.getElementById("bootWord");
-          function setWord(t) {
-            if (!wordEl) return;
-            wordEl.textContent = t;
-            wordEl.classList.remove("tumble");
-            void wordEl.offsetWidth;
-            wordEl.classList.add("tumble");
-          }
-          at(2650, function () { boot.classList.add("p-scramble"); setWord("PORTCODER"); });
-          at(2820, function () { setWord("PORTFODER"); });
-          at(2990, function () { setWord("PORTFOLIO"); });
-          at(3150, function () { boot.classList.add("p-role"); });
-          at(3750, endBoot);
-          /* safety: never trap the page behind the intro */
-          at(6000, endBoot);
+            window.setTimeout(function () { if (boot.parentNode) boot.remove(); }, 420);
+            window.removeEventListener("wheel", endBoot);
+            window.removeEventListener("touchmove", endBoot);
+          };
+          window.setTimeout(endBoot, 950);
           boot.addEventListener("click", endBoot);
+          window.addEventListener("wheel", endBoot, { passive: true });
+          window.addEventListener("touchmove", endBoot, { passive: true });
         }
 
-        /* ---------- rotating role pill ---------- */
-        var roles = ["Web Developer", "Bot Developer", "UI Designer"];
-        var roleEl = document.getElementById("roleText");
-        var ri = 0;
-        if (!reduced) {
-          window.setInterval(function () {
-            ri = (ri + 1) % roles.length;
-            roleEl.classList.remove("swap");
-            void roleEl.offsetWidth;
-            roleEl.textContent = roles[ri];
-            roleEl.classList.add("swap");
-          }, 2600);
-        }
+        /* ---------- nav shrink on scroll ---------- */
+        var nav = document.getElementById("siteNav");
+        var onScroll = function () {
+          if (nav) nav.classList.toggle("shrunk", window.scrollY > 60);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
 
-        /* ---------- marquee: duplicate track for a seamless loop ---------- */
-        var track = document.getElementById("marqueeTrack");
-        track.innerHTML += track.innerHTML;
-
-        /* ---------- scroll reveals ----------
-           IntersectionObserver drives them; a scroll listener covers
-           environments where IO callbacks don't fire (full-page captures,
-           print, embedded webviews), and a final safety pass guarantees
-           nothing can stay hidden. */
-        var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-        revealEls.forEach(function (el) {
-          var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList && c.classList.contains("reveal"); });
-          var idx = sibs.indexOf(el);
-          if (idx > 0) el.style.transitionDelay = Math.min(idx * 70, 350) + "ms";
-        });
-        function revealCheck() {
-          var vh = window.innerHeight || document.documentElement.clientHeight;
-          revealEls = revealEls.filter(function (el) {
-            var r = el.getBoundingClientRect();
-            if (r.top < vh * 0.92 && r.bottom > 0) { el.classList.add("in"); return false; }
-            return true;
-          });
-        }
-        if (!reduced) {
-          if ("IntersectionObserver" in window) {
-            var io = new IntersectionObserver(function (entries) {
-              entries.forEach(function (e) {
-                if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-              });
-            }, { threshold: 0.1, rootMargin: "0px 0px 12% 0px" });
-            revealEls.forEach(function (el) { io.observe(el); });
-          }
-          var revealTick = false;
-          window.addEventListener("scroll", function () {
-            if (revealTick) return;
-            revealTick = true;
-            requestAnimationFrame(function () { revealCheck(); revealTick = false; });
-          }, { passive: true });
-          revealCheck();
-          window.setTimeout(revealCheck, 1600);
-          window.setTimeout(function () {
-            revealEls.forEach(function (el) { el.classList.add("in"); });
-          }, 5000);
-        } else {
-          revealEls.forEach(function (el) { el.classList.add("in"); });
-        }
-
-        /* ---------- 3D tilt on project cards ---------- */
-        var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-        if (fine && !reduced) {
-          document.querySelectorAll("[data-tilt]").forEach(function (card) {
-            var raf = null;
-            card.addEventListener("mousemove", function (ev) {
-              var r = card.getBoundingClientRect();
-              var px = (ev.clientX - r.left) / r.width;
-              var py = (ev.clientY - r.top) / r.height;
-              card.style.setProperty("--mx", px * 100 + "%");
-              card.style.setProperty("--my", py * 100 + "%");
-              if (raf) return;
-              raf = requestAnimationFrame(function () {
-                card.style.transform =
-                  "rotateY(" + ((px - 0.5) * 7).toFixed(2) + "deg)" +
-                  " rotateX(" + ((0.5 - py) * 7).toFixed(2) + "deg)" +
-                  " translateY(-3px)";
-                raf = null;
-              });
-            });
-            card.addEventListener("mouseleave", function () {
-              card.style.transition = "transform 0.6s cubic-bezier(0.22,1,0.36,1)";
-              card.style.transform = "rotateY(0deg) rotateX(0deg)";
-              window.setTimeout(function () { card.style.transition = ""; }, 620);
-            });
-          });
-        }
-
-        /* ---------- scroll-driven motion, reel 2 style: a progress
-           bar, giant ghost type drifting sideways through each section,
-           photos parallaxing inside their cards, the hero dot field
-           sliding as the hero scrolls away ---------- */
-        if (!reduced) {
-          var progressEl = document.getElementById("progress");
-          var driftEls = Array.prototype.slice.call(document.querySelectorAll("[data-drift]"));
-          var plxImgs = Array.prototype.slice.call(document.querySelectorAll("[data-plx-img]"));
-          var glowEl = document.querySelector(".contact-glow");
-          var hsec = document.getElementById("explore");
-          var htrack = document.getElementById("hscrollTrack");
-          var hbar = document.getElementById("hscrollBar");
-          var hcards = htrack ? Array.prototype.slice.call(htrack.querySelectorAll(".hcard")) : [];
-          /* arc carousel: card i sits at angular offset (i - centre)
-             along a wide ellipse. centre travels 0 → n-1 with the
-             pinned section's scroll progress, so each card swings
-             through the middle in turn — largest, upright and fully
-             readable at centre; rotated, lower, smaller and dimmer
-             as it rides out along the arc. */
-          function layoutArc(hp) {
-            var n = hcards.length;
-            if (!n) return;
-            var vw = window.innerWidth || 1024;
-            var mobile = vw < 760;
-            var cardW = hcards[0].offsetWidth || 380;
-            var stepA = mobile ? 0.5 : 0.44;         /* radians between neighbours */
-            var R = (cardW * (mobile ? 0.82 : 0.8)) / Math.sin(stepA);
-            var Ry = R * (mobile ? 0.34 : 0.38);     /* gentler vertical drop */
-            var centre = hp * (n - 1);
-            for (var i = 0; i < n; i++) {
-              var off = i - centre;
-              var a = off * stepA;
-              var ao = Math.abs(off);
-              var x = Math.sin(a) * R;
-              var y = (1 - Math.cos(a)) * Ry;
-              var rot = a * 57.2958 * 0.75;
-              var sc = Math.max(0.72, 1 - ao * 0.11);
-              var op = ao <= 2.05 ? 1 : Math.max(0, 1 - (ao - 2.05) * 1.6);
-              var card = hcards[i];
-              card.style.transform =
-                "translate(-50%,-50%) translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)" +
-                " rotate(" + rot.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
-              card.style.opacity = op.toFixed(3);
-              card.style.zIndex = String(100 - Math.round(ao * 10));
-              card.style.pointerEvents = ao < 0.6 ? "auto" : "none";
-              card.style.filter = "brightness(" + Math.max(0.78, 1 - ao * 0.09).toFixed(3) + ")";
-            }
-          }
-          var dotsEl = document.querySelector(".hero-dots");
-          var fxTick = false;
-          function scrollFx() {
-            var vh = window.innerHeight || document.documentElement.clientHeight;
-            var y = window.scrollY || 0;
-            if (progressEl) {
-              var max = document.documentElement.scrollHeight - vh;
-              progressEl.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0).toFixed(2) + "%";
-            }
-            if (dotsEl && y < vh) {
-              dotsEl.style.backgroundPosition = "0 " + (y * 0.3).toFixed(1) + "px";
-            }
-            driftEls.forEach(function (el) {
-              var r = el.parentElement.getBoundingClientRect();
-              if (r.bottom < -100 || r.top > vh + 100) return;
-              var p = (r.top + r.height / 2 - vh / 2) / vh;
-              var speed = parseFloat(el.getAttribute("data-drift")) || 60;
-              el.style.transform = "translateX(" + (p * speed).toFixed(1) + "px)";
-            });
-            plxImgs.forEach(function (img) {
-              var r = img.parentElement.getBoundingClientRect();
-              if (r.bottom < -60 || r.top > vh + 60) return;
-              var p = (r.top + r.height / 2 - vh / 2) / vh;
-              img.style.transform = "translateY(" + (p * -16).toFixed(1) + "px)";
-            });
-            if (glowEl) {
-              var gr = glowEl.getBoundingClientRect();
-              if (gr.bottom > -200 && gr.top < vh + 200) {
-                glowEl.style.transform = "translateY(" + (y * -0.021).toFixed(1) + "px)";
-              }
-            }
-            /* arc explore: vertical scroll progress through the
-               pinned panel rotates the arc and fills the gold bar */
-            if (hsec && htrack) {
-              var hr = hsec.getBoundingClientRect();
-              var hTotal = hsec.offsetHeight - vh;
-              var hp = hTotal > 0 ? Math.min(1, Math.max(0, -hr.top / hTotal)) : 0;
-              layoutArc(hp);
-              if (hbar) hbar.style.transform = "scaleX(" + hp.toFixed(3) + ")";
-            }
-            fxTick = false;
-          }
-          window.addEventListener("scroll", function () {
-            if (fxTick) return;
-            fxTick = true;
-            requestAnimationFrame(scrollFx);
-          }, { passive: true });
-          window.addEventListener("resize", function () {
-            if (fxTick) return;
-            fxTick = true;
-            requestAnimationFrame(scrollFx);
-          }, { passive: true });
-          scrollFx();
-        }
-
-        /* ---------- hero depth: portrait and giant type drift apart
-           with the pointer — flat layers, no WebGL ---------- */
-        var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        /* ---------- Magnetic + Spotlight primary buttons ---------- */
         if (finePointer && !reduced) {
-          var mega = document.querySelector(".mega");
-          var portrait = document.querySelector(".portrait");
-          if (mega && portrait) {
-            var hx = 0, hy = 0, htx = 0, hty = 0, hRaf = null;
-            var heroLoop = function () {
-              hx += (htx - hx) * 0.06;
-              hy += (hty - hy) * 0.06;
-              portrait.style.transform = "translate3d(" + (hx * -14).toFixed(1) + "px," + (hy * -9).toFixed(1) + "px,0)";
-              mega.style.transform = "translate3d(" + (hx * 7).toFixed(1) + "px," + (hy * 5).toFixed(1) + "px,0)";
-              if (Math.abs(htx - hx) > 0.001 || Math.abs(hty - hy) > 0.001) {
-                hRaf = requestAnimationFrame(heroLoop);
-              } else { hRaf = null; }
+          document.querySelectorAll(".magnetic").forEach(function (btn) {
+            var label = btn.querySelector(".btn-label");
+            btn.addEventListener("pointermove", function (ev) {
+              var r = btn.getBoundingClientRect();
+              var x = ev.clientX - r.left, y = ev.clientY - r.top;
+              btn.style.setProperty("--mx", x + "px");
+              btn.style.setProperty("--my", y + "px");
+              var dx = (x / r.width - 0.5) * 12;   /* max ~6px pull */
+              var dy = (y / r.height - 0.5) * 10;
+              btn.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)";
+              if (label) label.style.transform = "translate(" + (dx * 0.35).toFixed(1) + "px," + (dy * 0.35).toFixed(1) + "px)";
+            });
+            btn.addEventListener("pointerleave", function () {
+              btn.style.transition = "transform 0.55s cubic-bezier(0.34,1.56,0.64,1)";
+              btn.style.transform = "";
+              if (label) { label.style.transition = "transform 0.55s cubic-bezier(0.34,1.56,0.64,1)"; label.style.transform = ""; }
+              window.setTimeout(function () {
+                btn.style.transition = "";
+                if (label) label.style.transition = "";
+              }, 580);
+            });
+          });
+        }
+
+        /* ---------- Liquid Copy: real clipboard, selectable fallback ---------- */
+        var copyWrap = document.getElementById("liquidCopyWrap");
+        var copyBtn = document.getElementById("liquidCopy");
+        if (copyBtn && copyWrap) {
+          var copyTimer = null;
+          copyBtn.addEventListener("click", function () {
+            var handle = "@dr_nginx";
+            var done = function () {
+              copyBtn.classList.add("copied");
+              copyWrap.classList.add("copied");
+              window.clearTimeout(copyTimer);
+              copyTimer = window.setTimeout(function () {
+                copyBtn.classList.remove("copied");
+                copyWrap.classList.remove("copied");
+              }, 1800);
             };
-            window.addEventListener("mousemove", function (ev) {
-              htx = (ev.clientX / window.innerWidth - 0.5) * 2;
-              hty = (ev.clientY / window.innerHeight - 0.5) * 2;
-              if (!hRaf) hRaf = requestAnimationFrame(heroLoop);
-            }, { passive: true });
-          }
+            var fallback = function () {
+              var ta = document.createElement("textarea");
+              ta.value = handle;
+              ta.style.position = "fixed"; ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); done(); }
+              catch (e) {
+                var range = document.createRange();
+                range.selectNodeContents(copyBtn.querySelector(".lc-handle"));
+                var sel = window.getSelection();
+                sel.removeAllRanges(); sel.addRange(range);
+              }
+              ta.remove();
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(handle).then(done, fallback);
+            } else { fallback(); }
+          });
         }
 
-      })();
-    </script>
-
-    <!-- Ignition shader buttons: the portal WebGL from the user's pasted
-         ignition-terminal.html, ported to vanilla JS for every
-         .ignition-btn on the page (hero + contact). Config as pasted:
-         dark mode, hue 0, saturation 1, brightness 1 (no filter).
-         Hover/focus primes the core (u_warp), click flashes (u_flash).
-         prefers-reduced-motion draws one static frame; no WebGL keeps
-         the static dark button underneath. Loops pause off-screen. -->
-    <script>
-      (function () {
-        "use strict";
-        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-        var FS = [
-          'precision highp float;',
-          'uniform vec2 u_res;',
-          'uniform float u_time;',
-          'uniform float u_warp;',
-          'uniform float u_flash;',
-          'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}',
-          'float noise(vec2 p){',
-          '  vec2 i=floor(p), f=fract(p);',
-          '  vec2 u=f*f*(3.0-2.0*f);',
-          '  return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),',
-          '             mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);',
-          '}',
-          'float fbm(vec2 p){',
-          '  float v=0.0; float a=0.5;',
-          '  for(int i=0;i<4;i++){ v+=a*noise(p); p=p*2.07+vec2(13.1,5.7); a*=0.5; }',
-          '  return v;',
-          '}',
-          'void main(){',
-          '  vec2 sc = gl_FragCoord.xy / u_res;',
-          '  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;',
-          '  float r = length(uv);',
-          '  float rr = max(r, 0.08);',
-          '  float a = atan(uv.y, uv.x);',
-          '  float t = u_time;',
-          '  vec3 col = vec3(0.012, 0.011, 0.014);',
-          '  float hz = fbm(uv * 2.6 + vec2(t * 0.35, 1.7));',
-          '  col += vec3(0.13, 0.06, 0.032) * hz * (0.7 + 0.6 * u_warp);',
-          '  for (int i = 0; i < 3; i++) {',
-          '    float fi = float(i);',
-          '    float ringN = 26.0 + fi * 9.0;',
-          '    vec2 sp = vec2((a / 6.28318 + 0.5) * ringN,',
-          '                   (0.3 + fi * 0.22) / rr + t * (2.0 + fi * 1.2));',
-          '    vec2 cell = floor(sp);',
-          '    vec2 f = fract(sp);',
-          '    float h = hash(cell + fi * 17.31);',
-          '    float on = step(0.68, h);',
-          '    vec2 c = vec2(0.2 + 0.6 * hash(cell + 4.7), 0.5);',
-          '    vec2 dlt = f - c;',
-          '    float sy = mix(130.0, 8.0, u_warp);',
-          '    float star = on * exp(-(dlt.x * dlt.x * 150.0 + dlt.y * dlt.y * sy));',
-          '    float tw = 0.7 + 0.3 * sin(h * 81.0 + t * 9.0);',
-          '    tw = mix(tw, 1.0, u_warp);',
-          '    vec3 sCol = mix(vec3(1.0, 0.94, 0.85), vec3(1.0, 0.6, 0.33), step(0.9, h));',
-          '    float fade = smoothstep(0.02, 0.25, r);',
-          '    col += sCol * star * tw * fade * (1.1 + 0.7 * u_warp);',
-          '  }',
-          '  col += vec3(1.0, 0.8, 0.58) * u_warp * 0.32 * exp(-r * 4.0);',
-          '  vec2 e = sc * (1.0 - sc);',
-          '  col *= 0.3 + 0.7 * pow(e.x * e.y * 16.0, 0.3);',
-          '  col = mix(col, vec3(1.0, 0.97, 0.92), clamp(u_flash, 0.0, 1.0));',
-          '  gl_FragColor = vec4(col, 1.0);',
-          '}'
-        ].join('\n');
-
-        function initButton(btn) {
-          var canvas = btn.querySelector(".ignition-gl");
-          if (!canvas) return;
-          var gl = null;
-          try { gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl"); } catch (e) { gl = null; }
-          if (!gl) { btn.classList.add("ignition-static"); return; }
-
-          function compile(type, src) {
-            var s = gl.createShader(type);
-            gl.shaderSource(s, src);
-            gl.compileShader(s);
-            return s;
-          }
-          var prog = gl.createProgram();
-          gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
-          gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
-          gl.linkProgram(prog);
-          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { btn.classList.add("ignition-static"); return; }
-          gl.useProgram(prog);
-
-          var buf = gl.createBuffer();
-          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-          var locP = gl.getAttribLocation(prog, "p");
-          gl.enableVertexAttribArray(locP);
-          gl.vertexAttribPointer(locP, 2, gl.FLOAT, false, 0, 0);
-
-          var uRes = gl.getUniformLocation(prog, "u_res");
-          var uTime = gl.getUniformLocation(prog, "u_time");
-          var uWarp = gl.getUniformLocation(prog, "u_warp");
-          var uFlash = gl.getUniformLocation(prog, "u_flash");
-
-          function resize() {
-            var dpr = Math.min(window.devicePixelRatio || 1, 2);
-            var w = Math.max(1, Math.round(canvas.clientWidth * dpr));
-            var h = Math.max(1, Math.round(canvas.clientHeight * dpr));
-            if (canvas.width !== w || canvas.height !== h) {
-              canvas.width = w; canvas.height = h;
-              gl.viewport(0, 0, w, h);
+        /* ---------- Share Bloom ---------- */
+        var shareWrap = document.getElementById("shareWrap");
+        var sharePill = document.getElementById("sharePill");
+        var shareLabel = document.getElementById("shareLabel");
+        if (shareWrap && sharePill) {
+          sharePill.addEventListener("click", function () {
+            var open = shareWrap.classList.toggle("open");
+            sharePill.setAttribute("aria-expanded", open ? "true" : "false");
+            if (shareLabel) shareLabel.textContent = open ? "Close" : "Socials";
+          });
+          shareWrap.querySelectorAll(".orb").forEach(function (orb) {
+            orb.addEventListener("click", function () {
+              shareWrap.classList.remove("open");
+              sharePill.setAttribute("aria-expanded", "false");
+              sharePill.classList.add("confirmed");
+              if (shareLabel) shareLabel.textContent = "✓ Opening";
+              window.setTimeout(function () {
+                sharePill.classList.remove("confirmed");
+                if (shareLabel) shareLabel.textContent = "Socials";
+              }, 1400);
+            });
+          });
+          document.addEventListener("click", function (ev) {
+            if (shareWrap.classList.contains("open") && !shareWrap.contains(ev.target)) {
+              shareWrap.classList.remove("open");
+              sharePill.setAttribute("aria-expanded", "false");
+              if (shareLabel) shareLabel.textContent = "Socials";
             }
-          }
-
-          var warp = 0, warpTarget = 0, flash = 0, z = 0;
-          var last = performance.now();
-          var visible = true, rafId = null;
-
-          btn.addEventListener("mouseenter", function () { warpTarget = 1; });
-          btn.addEventListener("mouseleave", function () { warpTarget = 0; });
-          btn.addEventListener("focus", function () { warpTarget = 1; });
-          btn.addEventListener("blur", function () { warpTarget = 0; });
-          btn.addEventListener("click", function () { flash = 1; warp = 0; z = 0; });
-
-          function draw(timeVal) {
-            resize();
-            gl.uniform2f(uRes, canvas.width, canvas.height);
-            gl.uniform1f(uTime, timeVal);
-            gl.uniform1f(uWarp, warp);
-            gl.uniform1f(uFlash, flash);
-            gl.drawArrays(gl.TRIANGLES, 0, 3);
-          }
-
-          if (reduced) {
-            /* one static frame, exactly as the source does (t = 4.0) */
-            draw(4.0);
-            window.addEventListener("resize", function () { draw(4.0); });
-            return;
-          }
-
-          function frame(now) {
-            rafId = null;
-            if (!visible) return;
-            var dt = Math.min(0.05, (now - last) / 1000);
-            last = now;
-            warp += (warpTarget - warp) * Math.min(1, dt * 2.6);
-            flash *= Math.exp(-4.5 * dt);
-            z += dt * (0.05 + warp * 1.35);
-            draw(z);
-            rafId = requestAnimationFrame(frame);
-          }
-          function start() {
-            if (rafId !== null || !visible) return;
-            last = performance.now();
-            rafId = requestAnimationFrame(frame);
-          }
-          if ("IntersectionObserver" in window) {
-            new IntersectionObserver(function (entries) {
-              visible = entries[0].isIntersecting;
-              if (visible) start();
-              else if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-            }, { threshold: 0.05 }).observe(btn);
-          }
-          window.addEventListener("resize", resize);
-          start();
+          });
         }
-
-        document.querySelectorAll(".ignition-btn").forEach(initButton);
       })();
     </script>
   </body>
