@@ -1149,6 +1149,64 @@
       #work .project-meta { border-top-color: rgba(236,229,207,0.16); }
       #work .project-tags span { color: rgba(236,229,207,0.62); }
       #work .project a { color: #ece5cf; }
+
+      /* ---------- typographic project visuals (no fake screenshots) ---------- */
+      .project-visual {
+        margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 24px;
+        height: 190px; overflow: hidden; position: relative;
+        border-bottom: 1px solid var(--line);
+        transform: translateZ(10px);
+        font-family: var(--mono);
+      }
+      .hcard-visual { height: clamp(150px, 22vh, 230px); overflow: hidden; position: relative; flex: none; font-family: var(--mono); }
+      @media (max-width: 820px) { .project-visual { height: 170px; } }
+      .project-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+      /* Munafa Mitra — printed kirana bill */
+      .vis-receipt { background: #ded3b3; display: flex; align-items: center; justify-content: center; }
+      .vis-receipt .bill {
+        width: min(250px, 72%); background: #fffdf2; color: #1d3325;
+        padding: 16px 18px 20px; transform: rotate(-2deg);
+        box-shadow: 0 14px 28px rgba(20,35,26,0.28);
+        clip-path: polygon(0 0,100% 0,100% calc(100% - 7px),95% 100%,90% calc(100% - 7px),85% 100%,80% calc(100% - 7px),75% 100%,70% calc(100% - 7px),65% 100%,60% calc(100% - 7px),55% 100%,50% calc(100% - 7px),45% 100%,40% calc(100% - 7px),35% 100%,30% calc(100% - 7px),25% 100%,20% calc(100% - 7px),15% 100%,10% calc(100% - 7px),5% 100%,0 calc(100% - 7px));
+      }
+      .vis-receipt .bill-head { text-align: center; font-size: 11px; letter-spacing: 0.22em; padding-bottom: 9px; border-bottom: 1px dashed rgba(29,51,37,0.4); margin-bottom: 9px; }
+      .vis-receipt .row { display: flex; align-items: baseline; gap: 6px; font-size: 11.5px; line-height: 1.9; }
+      .vis-receipt .row i { flex: 1; border-bottom: 1px dotted rgba(29,51,37,0.45); }
+      .vis-receipt .row.total { border-top: 1px dashed rgba(29,51,37,0.4); margin-top: 7px; padding-top: 7px; font-weight: 700; letter-spacing: 0.08em; }
+      .vis-receipt .row.total b { color: #a87c14; }
+
+      /* Alrin Linux — real wallpaper + logo */
+      .vis-linux { background: #14090b; }
+      .vis-linux .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 38%; filter: grayscale(0.32) contrast(1.05); }
+      .vis-linux .logo { position: absolute; left: 16px; bottom: 12px; height: 76px; width: auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55)); }
+      .vis-linux .chip { position: absolute; right: 14px; bottom: 14px; background: #14231a; color: #ece5cf; font-size: 10px; letter-spacing: 0.18em; padding: 6px 10px; }
+
+      /* Anime Auto Downloader — queue */
+      .vis-download { background: #16281d; color: #ece5cf; display: flex; align-items: center; gap: clamp(18px, 4vw, 38px); padding: 0 clamp(22px, 4vw, 44px); }
+      .vis-download .arrow { font-family: var(--display); font-size: clamp(84px, 10vw, 118px); line-height: 1; color: #c99a1f; }
+      .vis-download .queue { flex: 1; min-width: 0; font-size: 12px; letter-spacing: 0.06em; }
+      .vis-download .qrow { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px solid rgba(236,229,207,0.16); white-space: nowrap; overflow: hidden; }
+      .vis-download .qrow .st { color: #a9b294; }
+      .vis-download .qrow .st.done { color: #c99a1f; }
+      .vis-download .bar { height: 5px; background: rgba(236,229,207,0.18); margin-top: 12px; }
+      .vis-download .bar i { display: block; height: 100%; width: 78%; background: #c99a1f; }
+
+      /* Port scanner — sweep over ports */
+      .vis-scan { background: #101d15; color: rgba(236,229,207,0.55); }
+      .vis-scan .ports { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); align-content: center; gap: 14px 10px; padding: 0 clamp(20px, 4vw, 42px); font-size: 13px; letter-spacing: 0.08em; }
+      .vis-scan .ports b { color: #ece5cf; font-weight: 400; }
+      .vis-scan .ports .open { color: #14231a; background: #c99a1f; padding: 1px 6px; justify-self: start; font-weight: 700; }
+      .vis-scan .sweep { position: absolute; top: 0; bottom: 0; left: 63%; width: 2px; background: #c99a1f; box-shadow: 0 0 18px 3px rgba(201,154,31,0.55); }
+      .vis-scan .ring { position: absolute; right: -70px; top: 50%; transform: translateY(-50%); border: 1px solid rgba(236,229,207,0.22); border-radius: 50%; }
+      .vis-scan .ring.r1 { width: 190px; height: 190px; }
+      .vis-scan .ring.r2 { width: 300px; height: 300px; border-color: rgba(236,229,207,0.12); }
+
+      /* ZeroTrace Root — paper + outlined zero */
+      .vis-zero { background: #ece5cf; color: #1d3325; }
+      .vis-zero .zero { position: absolute; right: clamp(8px, 3vw, 34px); top: 50%; transform: translateY(-52%); font-family: var(--display); font-size: clamp(150px, 17vw, 205px); line-height: 1; color: transparent; -webkit-text-stroke: 3px #1d3325; }
+      .vis-zero .lines { position: absolute; left: clamp(22px, 4vw, 44px); top: 50%; transform: translateY(-50%); font-size: 13px; letter-spacing: 0.1em; line-height: 2.1; }
+      .vis-zero .lines b { color: #a87c14; font-weight: 700; }
     </style>
   </head>
   <body>
@@ -1374,29 +1432,41 @@
             </article>
 
             <article class="hcard">
-              <div class="hcard-photo"><img loading="lazy" decoding="async" src="assets/img-fffa8c9625cb.webp" alt="A professional cinema camera on a film set, in black and white" /></div>
+              <div class="hcard-visual vis-receipt" aria-hidden="true"><div class="bill">
+            <div class="bill-head">MUNAFA MITRA</div>
+            <div class="row"><span>Atta 10kg</span><i></i><span>420</span></div>
+            <div class="row"><span>Chai patti</span><i></i><span>140</span></div>
+            <div class="row"><span>Udhaar khata</span><i></i><span>—</span></div>
+            <div class="row total"><span>TOTAL</span><i></i><b>₹560</b></div>
+          </div></div>
               <div class="hcard-body">
-                <div class="hcard-top"><span>Telegram Bot</span><span class="idx">02 / 05</span></div>
-                <h3>Auto Caption Bot</h3>
-                <p>Rewrites episode captions into one branded format automatically — series, season, episode, quality, language, cover art attached.</p>
+                <div class="hcard-top"><span>Web App · Live</span><span class="idx">02 / 05</span></div>
+                <h3>Munafa Mitra</h3>
+                <p>Billing, udhaar khata and daily profit for small kirana shops — barcode billing and UPI payments in one phone-friendly web app.</p>
+                <a class="hcard-link" href="https://munafa-mitra.onrender.com" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
               </div>
             </article>
 
             <article class="hcard">
-              <div class="hcard-photo"><img loading="lazy" decoding="async" src="assets/img-94553d6b9df3.webp" alt="A young man on a wet city sidewalk at night, looking at his phone" /></div>
+              <div class="hcard-visual vis-linux"><img class="bg" loading="lazy" decoding="async" src="assets/alrin-linux-wallpaper.webp" alt="Alrin Linux wallpaper — a samurai silhouette under a red moon" /><img class="logo" loading="lazy" decoding="async" src="assets/alrin-linux-logo.webp" alt="Alrin Linux logo" /><span class="chip">DEBIAN · XFCE</span></div>
               <div class="hcard-body">
-                <div class="hcard-top"><span>WhatsApp Bot</span><span class="idx">03 / 05</span></div>
-                <h3>WhatsApp Bot</h3>
-                <p>A Hinglish AI assistant on WhatsApp — auto-replies, group management, stickers, voice-note transcription and scheduled repeats.</p>
+                <div class="hcard-top"><span>Linux Distro</span><span class="idx">03 / 05</span></div>
+                <h3>Alrin Linux</h3>
+                <p>My own lightweight Linux distribution — a Mac-style desktop on Debian with XFCE, fast on modest hardware.</p>
               </div>
             </article>
 
             <article class="hcard">
-              <div class="hcard-photo"><img loading="lazy" decoding="async" src="assets/img-135899bbebed.webp" alt="Tokyo Tower lit up above the Tokyo skyline at twilight" /></div>
+              <div class="hcard-visual vis-download" aria-hidden="true"><span class="arrow">↓</span><div class="queue">
+            <div class="qrow"><span>new episode found</span><span class="st">queued</span></div>
+            <div class="qrow"><span>downloading…</span><span class="st">78%</span></div>
+            <div class="qrow"><span>saved to library</span><span class="st done">done ✓</span></div>
+            <div class="bar"><i></i></div>
+          </div></div>
               <div class="hcard-body">
-                <div class="hcard-top"><span>Website</span><span class="idx">04 / 05</span></div>
-                <h3>FlowBitWeb</h3>
-                <p>A complete website product — homepage, login and signup flows, and user account pages, front end and server together.</p>
+                <div class="hcard-top"><span>Telegram Bot</span><span class="idx">04 / 05</span></div>
+                <h3>Anime Auto Downloader</h3>
+                <p>A Telegram bot that watches for new anime episodes and downloads them automatically — no manual hunting.</p>
               </div>
             </article>
 
@@ -1441,9 +1511,91 @@
         </article>
 
         <article class="project reveal" data-tilt>
-          <div class="project-photo"><img loading="lazy" decoding="async" data-plx-img src="assets/img-fffa8c9625cb.webp" alt="A professional cinema camera on a film set, in black and white" /></div>
+          <div class="project-visual vis-receipt" aria-hidden="true"><div class="bill">
+            <div class="bill-head">MUNAFA MITRA</div>
+            <div class="row"><span>Atta 10kg</span><i></i><span>420</span></div>
+            <div class="row"><span>Chai patti</span><i></i><span>140</span></div>
+            <div class="row"><span>Udhaar khata</span><i></i><span>—</span></div>
+            <div class="row total"><span>TOTAL</span><i></i><b>₹560</b></div>
+          </div></div>
           <div class="project-top">
             <span class="project-idx">P—02</span>
+            <span class="project-kind">Web App · Live</span>
+          </div>
+          <h3>Munafa Mitra</h3>
+          <p>A billing and profit tracker built for small kirana shops — barcode billing, cash, UPI and udhaar payments, stock and daily profit in one phone-friendly web app. Built in 48 hours for the Rack It Up 2026 hackathon, and live now.</p>
+          <div class="project-meta">
+            <div class="project-tags"><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
+            <div class="project-links">
+              <a class="project-link" href="https://munafa-mitra.onrender.com" target="_blank" rel="noopener">Live <span class="arr">↗</span></a>
+              <a class="project-link" href="https://github.com/lula-coder02/Munafa_mitra" target="_blank" rel="noopener">Source <span class="arr">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-delay="1" data-tilt>
+          <div class="project-visual vis-linux"><img class="bg" loading="lazy" decoding="async" src="assets/alrin-linux-wallpaper.webp" alt="Alrin Linux wallpaper — a samurai silhouette under a red moon" /><img class="logo" loading="lazy" decoding="async" src="assets/alrin-linux-logo.webp" alt="Alrin Linux logo" /><span class="chip">DEBIAN · XFCE</span></div>
+          <div class="project-top">
+            <span class="project-idx">P—03</span>
+            <span class="project-kind">Linux Distro</span>
+          </div>
+          <h3>Alrin Linux</h3>
+          <p>My own lightweight Linux distribution — a Mac-style desktop on Debian trixie with XFCE, tuned to stay fast on modest hardware, with a Calamares installer so anyone can set it up in minutes.</p>
+          <div class="project-meta">
+            <div class="project-tags"><span>Debian</span><span>XFCE</span><span>Calamares</span></div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-tilt>
+          <div class="project-visual vis-download" aria-hidden="true"><span class="arrow">↓</span><div class="queue">
+            <div class="qrow"><span>new episode found</span><span class="st">queued</span></div>
+            <div class="qrow"><span>downloading…</span><span class="st">78%</span></div>
+            <div class="qrow"><span>saved to library</span><span class="st done">done ✓</span></div>
+            <div class="bar"><i></i></div>
+          </div></div>
+          <div class="project-top">
+            <span class="project-idx">P—04</span>
+            <span class="project-kind">Telegram Bot</span>
+          </div>
+          <h3>Anime Auto Downloader</h3>
+          <p>A Telegram bot that watches for new anime episodes and downloads them automatically, so the library stays current without anyone hunting for files by hand.</p>
+          <div class="project-meta">
+            <div class="project-tags"><span>Python</span><span>Pyrogram</span><span>Telegram</span></div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-delay="1" data-tilt>
+          <div class="project-visual vis-scan" aria-hidden="true"><div class="ports"><span>21</span><b>22</b><span>25</span><span>53</span><b>80</b><span>110</span><span>143</span><span class="open">443</span><span>993</span><span>3306</span><span>5432</span><b>8080</b><span>8443</span><span>27017</span><span>3389</span><span>5900</span><span>6379</span><span>9000</span></div><span class="ring r2"></span><span class="ring r1"></span><span class="sweep"></span></div>
+          <div class="project-top">
+            <span class="project-idx">P—05</span>
+            <span class="project-kind">Security Tool</span>
+          </div>
+          <h3>Alrin Port Scanner</h3>
+          <p>A fast port scanner with two faces — a scriptable command-line tool and a PySide6 desktop GUI — for checking what is open on a host in seconds.</p>
+          <div class="project-meta">
+            <div class="project-tags"><span>Python</span><span>PySide6</span><span>CLI + GUI</span></div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-tilt>
+          <div class="project-visual vis-zero" aria-hidden="true"><div class="lines">~/root<br /><b>zero</b> trace.<br />no clutter.</div><span class="zero">0</span></div>
+          <div class="project-top">
+            <span class="project-idx">P—06</span>
+            <span class="project-kind">Website</span>
+          </div>
+          <h3>ZeroTrace Root</h3>
+          <p>A dark, terminal-styled website — sharp typography, zero clutter, built and shipped as a complete front-end piece.</p>
+          <div class="project-meta">
+            <div class="project-tags"><span>Website</span><span>UI Design</span></div>
+            <a class="project-link" href="https://muse.ai/s/zerotrace-root-txa7fmsxl8wdxr/mLbtebWxzCrsnIw4FFoj4g7dW9F6BHiivAd1AgTNfSM" target="_blank" rel="noopener">Live <span class="arr">↗</span></a>
+          </div>
+        </article>
+
+
+        <article class="project reveal" data-delay="1" data-tilt>
+          <div class="project-photo"><img loading="lazy" decoding="async" data-plx-img src="assets/img-fffa8c9625cb.webp" alt="A professional cinema camera on a film set, in black and white" /></div>
+          <div class="project-top">
+            <span class="project-idx">P—07</span>
             <span class="project-kind">Telegram Bot</span>
           </div>
           <h3>Auto Caption Bot</h3>
@@ -1453,10 +1605,10 @@
           </div>
         </article>
 
-        <article class="project reveal" data-delay="1" data-tilt>
+        <article class="project reveal" data-tilt>
           <div class="project-photo"><img loading="lazy" decoding="async" data-plx-img src="assets/img-94553d6b9df3.webp" alt="A young man on a wet city sidewalk at night, looking at his phone" /></div>
           <div class="project-top">
-            <span class="project-idx">P—03</span>
+            <span class="project-idx">P—08</span>
             <span class="project-kind">WhatsApp Bot</span>
           </div>
           <h3>WhatsApp Bot</h3>
@@ -1466,10 +1618,10 @@
           </div>
         </article>
 
-        <article class="project reveal" data-tilt>
+        <article class="project reveal" data-delay="1" data-tilt>
           <div class="project-photo"><img loading="lazy" decoding="async" data-plx-img src="assets/img-135899bbebed.webp" alt="Tokyo Tower lit up above the Tokyo skyline at twilight" /></div>
           <div class="project-top">
-            <span class="project-idx">P—04</span>
+            <span class="project-idx">P—09</span>
             <span class="project-kind">Website</span>
           </div>
           <h3>FlowBitWeb</h3>
@@ -1479,10 +1631,10 @@
           </div>
         </article>
 
-        <article class="project reveal" data-delay="1" data-tilt>
+        <article class="project wide reveal" data-tilt>
           <div class="project-photo"><img loading="lazy" decoding="async" data-plx-img src="assets/img-a8be0e7e46c9.webp" alt="A lit glass cabinet packed with anime figurines" /></div>
           <div class="project-top">
-            <span class="project-idx">P—05</span>
+            <span class="project-idx">P—10</span>
             <span class="project-kind">Network</span>
           </div>
           <h3>ANIME SHIT</h3>
