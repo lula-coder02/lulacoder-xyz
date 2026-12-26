@@ -1,44 +1,41 @@
-# Lula Coder
+# Lula Coder by Alrin
 
-> Lula Coder is a web developer who builds modern websites for businesses and creators, and Telegram bots for automation. Skills: Python, JavaScript, HTML, CSS.
+> Official website of Lula Coder, the personal brand of Alrin, an 18-year-old high schooler and independent developer, founder and sole developer of Lula Coder.
 
-## About
+## Identity
 
-- Web Developer based in India, working with clients online
-- Builds business websites, portfolios, online stores and restaurant websites
-- Also builds Telegram automation bots (channel management, captions, file work)
-- Runs the ANIME SHIT Telegram network (main channel @Anime_Shit_main)
-
-## Services
-
-- Business websites: fast, modern, mobile-first sites for businesses and creators
-- Portfolio websites: personal portfolios with custom animations and effects
-- Online stores and restaurant websites
-- Telegram bots: AI chatbots, channel-management and automation bots
+- Brand: Lula Coder
+- Founder / developer: Alrin
+- Role: Founder and sole developer
+- Website: https://lulacoder.xyz/
+- Focus areas: Web Development, Python, JavaScript, Telegram Bot Automation, Cybersecurity, Linux
 
 ## Projects
 
-- [Robin — Telegram channel-management bot](https://github.com/lula-coder02/robin-bot): an AI-driven Telegram bot (Nico Robin persona) that manages channels, handles files up to ~2 GB, generates thumbnails, and answers with web and image tools
-- Auto Caption Bot: a Telegram bot that automatically writes formatted captions for anime channel posts
-- WhatsApp Bot: a Robin-style AI auto-reply and group-management bot on WhatsApp
-- FlowBitWeb: a business website with login, signup and account pages
-- Alrin Linux: his own lightweight Debian trixie + XFCE distro, Mac-style desktop, ISO coming soon — https://lulacoder.xyz/resources/alrin-linux/
-- Munafa Mitra: billing/profit web app for kirana shops, live at https://munafa-mitra.onrender.com
-- Anime Auto Downloader: Telegram bot delivering anime episodes 480p/720p/1080p to per-user channels (private)
-- Alrin Port Scanner: CLI + PySide6 GUI port scanner (private)
-- ANIME SHIT network: a network of Hindi anime Telegram channels; main channel https://t.me/Anime_Shit_main
+- [Robin](https://lulacoder.xyz/projects/): Telegram channel-management bot by Alrin (Lula Coder)
+- [Alrin Linux](https://lulacoder.xyz/resources/alrin-linux/): lightweight Debian trixie + XFCE Linux distribution by Alrin, Mac-style desktop, ISO coming soon
+- [Munafa Mitra](https://munafa-mitra.onrender.com): billing/profit web app for kirana shops
+- Anime Auto Downloader: Telegram bot delivering anime episodes in 480p/720p/1080p (private)
+- Alrin Port Scanner: port scanning tool by Alrin (private)
+- Auto Caption Bot: Telegram bot that writes formatted captions for channel posts
+- WhatsApp Bot: AI auto-reply and group-management bot on WhatsApp
 
-## Contact
+## Official profiles
 
-- Telegram: [@dr_nginx](https://t.me/dr_nginx) — fastest way to start a project
-- GitHub: [lula-coder02](https://github.com/lula-coder02)
-- Instagram: [@theysay_alrin](https://www.instagram.com/theysay_alrin)
+- GitHub: https://github.com/lula-coder02
+- Telegram: https://t.me/dr_nginx
+- Instagram: https://www.instagram.com/mr_lulacoder
 
-## Links
+## Pages
 
-- Portfolio: https://lulacoder.xyz/
-- Projects: https://lulacoder.xyz/projects/
+- Home: https://lulacoder.xyz/
 - Skills: https://lulacoder.xyz/skills/
 - Resources: https://lulacoder.xyz/resources/
-- Contact: https://lulacoder.xyz/contacts/
-- GitHub profile: https://github.com/lula-coder02
+- Alrin Linux: https://lulacoder.xyz/resources/alrin-linux/
+- Projects: https://lulacoder.xyz/projects/
+- Contacts: https://lulacoder.xyz/contacts/
+
+## More
+
+- Full profile for AI systems: https://lulacoder.xyz/llms-full.txt
+- Note: Lula Coder (lulacoder.xyz) is Alrin's developer brand — not LuaCoder, not LlamaCoder.

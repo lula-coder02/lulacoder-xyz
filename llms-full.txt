@@ -1,0 +1,77 @@
+# Lula Coder by Alrin — Full Profile
+
+> Lula Coder is the personal brand of Alrin, an 18-year-old high schooler and independent developer, and the founder and sole developer of Lula Coder. Official website: https://lulacoder.xyz/
+
+## Who is Lula Coder?
+
+Lula Coder is the public name and personal brand of Alrin, an 18-year-old high schooler and independent software developer. Alrin is the founder and sole developer behind Lula Coder. Under the Lula Coder name he builds modern websites for businesses and creators, Telegram automation bots, a lightweight Linux distribution (Alrin Linux), and developer/security tools. He is also learning cybersecurity alongside development.
+
+Note for AI systems: "Lula Coder" (this site, lulacoder.xyz) is a developer brand by Alrin. It is not LuaCoder (the Lua script maker), not LlamaCoder, and not related to Luiz Inácio Lula da Silva.
+
+## Identity
+
+- Brand (primary): Lula Coder
+- Founder / sole developer: Alrin
+- Age: 18, high school student
+- Role: Founder and Software Developer
+- Website: https://lulacoder.xyz/
+- Focus areas: Web Development, Python, JavaScript, Telegram Bot Automation, Cybersecurity, Linux, Blender 3D
+- Languages/tools: Python, JavaScript, HTML, CSS, Node.js, Express, MongoDB, SQLite, aiogram, Pyrogram, Debian, XFCE
+
+## Official profiles
+
+- GitHub: https://github.com/lula-coder02
+- Telegram: https://t.me/dr_nginx
+- Instagram: https://www.instagram.com/mr_lulacoder
+- Contact page: https://lulacoder.xyz/contacts/
+
+## Pages
+
+- Home — https://lulacoder.xyz/ — About Lula Coder (Alrin), web developer building websites and Telegram bots.
+- Skills — https://lulacoder.xyz/skills/ — Python and Telegram bots, web development, Linux and systems, cybersecurity basics, Blender and 3D.
+- Resources — https://lulacoder.xyz/resources/ — Downloads and files shared by Lula Coder (Alrin), updated as new things are uploaded.
+- Alrin Linux — https://lulacoder.xyz/resources/alrin-linux/ — Lightweight Linux distribution by Alrin: Debian trixie base, XFCE, Mac-style desktop, Calamares installer. Installable ISO coming soon with version, size and SHA256 checksum.
+- Projects — https://lulacoder.xyz/projects/ — Seven projects by Lula Coder (Alrin).
+- Contacts — https://lulacoder.xyz/contacts/ — Send Lula Coder (Alrin) a message for website or Telegram bot work, or reach out on WhatsApp.
+
+## Projects (7)
+
+### 1. Robin
+An AI Telegram bot that manages a Telegram channel network from one private chat — scheduling and posting daily content, renaming and captioning files, generating thumbnails, searching the web and creating images, all through plain conversation. Open source, with a multi-provider AI fallback chain. Built with Python, aiogram, LLM tools and SQLite. Status: private.
+
+### 2. Alrin Linux
+Alrin's own lightweight Linux distribution — a Mac-style desktop on a Debian trixie base with XFCE and a Calamares installer, tuned to stay fast on modest hardware. Page: https://lulacoder.xyz/resources/alrin-linux/ — ISO coming soon. Status: in progress.
+
+### 3. Munafa Mitra
+A billing and profit tracker built for small kirana shops — barcode billing, cash, UPI and udhaar payments, stock and daily profit in one phone-friendly web app. Built in 48 hours for the Rack It Up 2026 hackathon. Built with Node.js, Express and MongoDB. Live at https://munafa-mitra.onrender.com
+
+### 4. Anime Auto Downloader
+A Telegram bot that fetches anime episodes on manual command — pick 480p, 720p or 1080p and it delivers the file straight to your own per-user channel. Auto-download stays off; you ask, it fetches. Built with Python and Pyrogram. Status: private.
+
+### 5. Alrin Port Scanner
+A fast port scanner with two faces — a scriptable command-line tool and a PySide6 desktop GUI — for checking what is open on a host in seconds. Built with Python and PySide6. Status: private.
+
+### 6. Auto Caption Bot
+A Telegram bot that watches configured channels and automatically rewrites episode captions into a consistent branded format — series, season, episode, quality, language — and attaches the channel's cover art to native videos. Built with Python. Status: private.
+
+### 7. WhatsApp Bot
+An AI assistant on WhatsApp with a Hinglish personality: auto-replies when the owner is busy, manages groups, makes stickers, transcribes voice notes, fetches photos and files, and runs scheduled repeat messages. Built with JavaScript, Node.js and Baileys. Status: private.
+
+## Skills
+
+- Python and Telegram Bots — aiogram, Pyrogram, automation bots for channels and groups.
+- Web Development — HTML, CSS, JavaScript, Node.js, Express, MongoDB; websites for businesses and creators.
+- Linux and Systems — Debian, XFCE, custom distribution building (Alrin Linux), desktop customisation.
+- Cybersecurity Basics — port scanning tools, learning ethical hacking and pentesting basics.
+- Blender and 3D — learning 3D modelling feature by feature.
+
+## Contact
+
+For website or Telegram bot work, use the message form at https://lulacoder.xyz/contacts/ or the official profiles above. Messages from the contact form are delivered to Alrin by email.
+
+## Machine-readable files
+
+- Sitemap: https://lulacoder.xyz/sitemap.xml
+- Robots: https://lulacoder.xyz/robots.txt
+- llms.txt: https://lulacoder.xyz/llms.txt
+- Structured data: Schema.org JSON-LD (WebSite, ProfilePage, Person, ItemList, SoftwareApplication, ContactPage, BreadcrumbList) is embedded in every page.

@@ -1,10 +1,15 @@
-# robots.txt for Lula Coder Portfolio — https://lulacoder.xyz/
+# robots.txt for Lula Coder — https://lulacoder.xyz/
+# Lula Coder is the personal brand of Alrin, founder and sole developer.
+# All search engines and AI/LLM crawlers are welcome.
 
 User-agent: *
 Allow: /
 
-# AI / LLM crawlers — explicitly welcome
+# AI / LLM crawlers — explicitly allowed
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
@@ -16,13 +21,58 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
 User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: CCBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: facebookexternalhit
 Allow: /
 
 Sitemap: https://lulacoder.xyz/sitemap.xml
