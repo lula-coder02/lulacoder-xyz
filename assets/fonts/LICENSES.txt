@@ -1,0 +1,6 @@
+Fonts selected via Fontesk (fontesk.com), all free for commercial use under SIL Open Font License 1.1:
+- Stack Sans Headline — display/headings — Fontesk: Free for commercial use, OFL
+- Aspekta by Ivo Dolenc — body/UI — Fontesk: Free for commercial use; OFL-1.1
+- SUSE Mono — mono labels/tags — Fontesk: Free for commercial use, OFL
+Full OFL 1.1 text: https://openfontlicense.org
+Font files self-hosted as woff2 (Fontsource CDN copies of the same OFL families).

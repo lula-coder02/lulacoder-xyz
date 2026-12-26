@@ -22,6 +22,10 @@
 - Auto Caption Bot: a Telegram bot that automatically writes formatted captions for anime channel posts
 - WhatsApp Bot: a Robin-style AI auto-reply and group-management bot on WhatsApp
 - FlowBitWeb: a business website with login, signup and account pages
+- Alrin Linux: his own lightweight Debian trixie + XFCE distro, Mac-style desktop, ISO coming soon — https://lulacoder.xyz/resources/alrin-linux/
+- Munafa Mitra: billing/profit web app for kirana shops, live at https://munafa-mitra.onrender.com
+- Anime Auto Downloader: Telegram bot delivering anime episodes 480p/720p/1080p to per-user channels (private)
+- Alrin Port Scanner: CLI + PySide6 GUI port scanner (private)
 - ANIME SHIT network: a network of Hindi anime Telegram channels; main channel https://t.me/Anime_Shit_main
 
 ## Contact
@@ -33,4 +37,8 @@
 ## Links
 
 - Portfolio: https://lulacoder.xyz/
+- Projects: https://lulacoder.xyz/projects/
+- Skills: https://lulacoder.xyz/skills/
+- Resources: https://lulacoder.xyz/resources/
+- Contact: https://lulacoder.xyz/contacts/
 - GitHub profile: https://github.com/lula-coder02
